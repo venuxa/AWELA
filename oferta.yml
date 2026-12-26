@@ -1,0 +1,38 @@
+name: Agregar oferta de Mercado Libre
+description: Llena los datos y la boleta se arma sola.
+title: Oferta
+body:
+  - type: input
+    id: producto
+    attributes:
+      label: Producto
+      placeholder: Lámpara de mesa
+    validations:
+      required: true
+  - type: input
+    id: antes
+    attributes:
+      label: Precio antes
+      placeholder: '19990'
+    validations:
+      required: true
+  - type: input
+    id: ahora
+    attributes:
+      label: Precio ahora
+      placeholder: '12990'
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link de afiliado
+    validations:
+      required: true
+  - type: textarea
+    id: foto
+    attributes:
+      label: Foto
+      description: Toca aquí y sube la foto del producto.
+    validations:
+      required: true
