@@ -133,6 +133,24 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T08:21:39Z",
+   "de": "mkt",
+   "f": "2026-12-27T08:21:39Z",
+   "t": "Productos tendencia y descuentos grandes para la casa",
+   "x": "Las pistas muestran productos ideales para videos cortos y rebajas fuertes antes de Navidad. Te recomiendo armar la grafica del personaje dibujado destacando ofertas con altos descuentos para capturar la atencion rapido.",
+   "h": "Publicar una historia en Instagram con la oferta mas llamativa del dia.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T07:58:30Z",
    "de": "mkt",
    "f": "2026-12-27T07:58:30Z",
@@ -533,24 +551,28 @@
      "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T05:02:15Z",
-   "de": "mkt",
-   "f": "2026-12-27T05:02:15Z",
-   "t": "Aprovecha descuentos navideños para la cuenta de casa",
-   "x": "La pista muestra chollos en Amazon antes de Navidad con grandes descuentos. Recomiendo armar carruseles con el personaje dibujado mostrando estas ofertas para atrapar a quienes buscan ahorrar en estas fechas.",
-   "h": "Publicar un carrusel con tres ofertas navideñas de la pista.",
-   "s": [
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de huella hídrica doméstica",
+   "d": "Ayuda a familias chilenas a estimar su consumo de agua comparado con promedios locales. Se monetiza mediante publicidad discreta o venta de guías sobre cómo ahorrar en la cuenta mensual usando técnicas de bajo costo.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Optimizador de compras para familias grandes",
+   "d": "Una herramienta que permite listar productos básicos y comparar formatos de ahorro para rendir el presupuesto mensual. Genera ingresos a través de enlaces de afiliados a supermercados online sin gestionar inventario ni ventas directas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Calculadora de eficiencia para calefacción económica",
+   "d": "Permite calcular cuánto calor se pierde por ventanas y puertas, sugiriendo mejoras caseras baratas según la zona del país. Se mantiene con publicidad y sirve para personas que buscan evitar gastos excesivos en invierno.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Simulador de repuestos para equipos antiguos",
    "d": "Ayuda a talleres y personas comunes en Chile a saber si vale la pena arreglar un equipo viejo o comprar uno nuevo, reduciendo la basura electrónica. Monetiza con enlaces de afiliados a tiendas de repuestos.",
@@ -674,24 +696,6 @@
   {
    "t": "Buscador de alertas por cortes de agua",
    "d": "Avisa a vecinos sobre cortes imprevistos y bajas de presión en la red de agua potable. Funciona sin servidores complejos usando datos abiertos. Se financia con pequeños aportes voluntarios de comunidades organizadas.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Organizador web de turnos y comercio local",
-   "d": "Ayuda a pequeños almacenes de barrio a publicar sus horarios y stock disponible en tiempo real. Resuelve la falta de visibilidad digital para vecinos. Se monetiza cobrando un monto mínimo mensual por destacar el negocio.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Directorio web de servicios veterinarios móviles",
-   "d": "Conecta a personas con cuidadores y veterinarios que atienden a domicilio en la comuna. Facilita encontrar ayuda rápida sin salir de casa. Genera ingresos mediante una suscripción accesible para los profesionales.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Alerta web comunitaria de calidad de agua",
-   "d": "Avisa a vecinos sobre alertas de agua potable o cortes en su zona. Ayuda a familias a organizarse ante emergencias usando datos públicos. Monetiza con banners de marcas locales de filtros y bidones.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
