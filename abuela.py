@@ -255,7 +255,7 @@ def mejor_previa(base):
             nav = pw.chromium.launch(); pag = nav.new_page()
             pag.goto(base, timeout=60000)
             x = pag.evaluate("""async()=>{for(let i=0;i<3&&dato.e!=='listo';i++){if(dato.e!=='busca')buscaDato();for(let j=0;j<60&&dato.e!=='listo'&&dato.e!=='error';j++)await new Promise(r=>setTimeout(r,500))}
-              if(dato.e!=='listo')return null;const f=m=>m&&({ap:m.ap,a:m.a,b:m.b,f:m.f,q:+m.q.toFixed(3),c:m.c||0}),b=combiP();return{m:f(mejorP()),k:b&&{c:+b.c.toFixed(2),q:+b.q.toFixed(3),l:b.l.map(f)}}}""")
+              if(dato.e!=='listo')return null;const f=m=>m&&({ap:m.ap.replace(' entre los dos',''),a:m.a,b:m.b,f:m.f,q:+m.q.toFixed(3),c:m.c||0}),b=combiP();return{m:f(mejorP()),k:b&&{c:+b.c.toFixed(2),q:+b.q.toFixed(3),l:b.l.map(f)}}}""")
             nav.close(); return x
     except Exception as e:
         print('  Previa no respondio:', str(e)[:120]); return None
