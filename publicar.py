@@ -153,7 +153,7 @@ def con_link(d):
         if not l or k in ya or not (tarde <= h <= HORA):
             continue
         web = f'https://{DUENA}.github.io/{REPO.split("/")[1]}/hoy/'
-        avisa(f'Toca subir {len(l)} con link' if len(l) > 1 else 'Toca subir una con link', 'súbela a mano, con el sticker de enlace:\n\n' + '\n'.join(f'- {o["n"]}, {o["p"]}: {o["u"]}' for o in l) + f'\n\nLa imagen está en {web}', 'con-link')
+        avisa('Toca subir una historia con link', 'súbela a mano, con el sticker de enlace. Links de hoy a esta hora:\n\n' + '\n'.join(f'- {o["n"]}, {o["p"]}: {o["u"]}' for o in l) + f'\n\nLa imagen está en {web}', 'con-link')
         ya.append(k)
     d['avisos'] = ya[-6:]
 

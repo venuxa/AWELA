@@ -521,6 +521,34 @@ def dato(tipo, f, l):
     return (1080, 1920, o + c(pie, y1 - 42, 34, '#5b4b52', False) + (f'<g transform="rotate(-10 215 300)"><circle cx="215" cy="300" r="135" fill="#D21F4B" stroke="#1a171d" stroke-width="8"/>' + t(f'-{x["pct"]}%', 215, 328, 88, '#FFF6E6', 'middle') + '</g>' if x.get('pct') else '') + sello(790 if im else 770, 60 if im else 120, 250))
 
 
+JUNTOS = {'bencina': 'BENCINA', 'cine': 'CINE', 'juegos': 'JUEGOS'}
+
+
+def dato_junto(tipo, f, l):
+    """Todos los descuentos del dia en una sola imagen."""
+    l = l[:3]; alto = 330; y0 = 560; y1 = y0 + 190 + alto * len(l) + 130; cabe = lambda s, z, w: min(z, w / max(1, len(s)) / .62)
+    o = fondo(1080, 1920, '#F6C65B', '#EDB53C') + papel(70, 1010, y0, y1)
+    o += '<circle cx="540" cy="360" r="215" fill="#FFF6E6" stroke="#D21F4B" stroke-width="14"/>' + icono(tipo, 540 - 150, 360 - 150, 300)
+    s = f'{JUNTOS[tipo]} {DIAS[f.weekday()].upper()}'; o += t(s, 540, y0 + 145, cabe(s, 92, 800), '#D21F4B', 'middle')
+    for i, x in enumerate(l):
+        y = y0 + 190 + i * alto; o += raya(130, 950, y)
+        m = x['donde'].split(',')[0].upper(); g = re.search(r'\$[\d.]+|\d+%|\d+x\d+|GRATIS', x['monto'])
+        n, d = (g[0], ' '.join((x['monto'][:g.start()] + ' ' + x['monto'][g.end():]).split()).strip(' ,')) if g else (x['monto'], '')
+        d = 'antes ' + x['antes'] if x.get('antes') else d; ls = parte_texto(m, 12)[:2] if tipo == 'juegos' else [m]; z = min(cabe(q, 66 if len(ls) == 1 else 54, 440) for q in ls); y2 = 0
+        for j, q in enumerate(ls):
+            o += t(q, 135, y + 92 + j * 58, z, INK); y2 = j * 54
+        o += t(n, 945, y + 128, cabe(n, 140, 340), '#D21F4B', 'end')
+        if d:
+            o += t(d, 945, y + 186, cabe(d, 44, 360), INK, 'end', negrita=False)
+        for j, q in enumerate(parte_texto(x['quien'], 17)[:2]):
+            o += t(q, 135, y + 156 + y2 + j * 50, cabe(q, 42, 430), INK, negrita=False)
+        q = '. '.join(z[:1].upper() + z[1:] for z in (x['donde'].partition(',')[2].strip(), x.get('dice', ''), x.get('nota', '')) if z)
+        if q:
+            o += t(q, 135, y + 284, cabe(q, 34, 810), '#5b4b52', negrita=False)
+    pie = f'{DIAS[f.weekday()]} {f.day}/{f.month}. ' + ('Precios vistos hoy, pueden cambiar.' if tipo == 'juegos' else 'Mire las condiciones de cada uno.')
+    return (1080, 1920, o + raya(130, 950, y1 - 120) + t(pie, 540, y1 - 55, 28, '#5b4b52', 'middle', negrita=False) + sello(770, 100, 250))
+
+
 ARRANQUE = [
     ('Qué va a ver aquí', ['DATOS', 'PARA LA', 'CASA'], 'qué va a ver aquí',
      [('OFERTAS DE HOGAR', 'Cosas útiles para la cocina, el dormitorio y el baño, con el precio de antes y el de ahora.'),
@@ -672,8 +700,8 @@ def pagina(ofs, laminas):
     ho = {'bencina': '08:00', 'cine': '19:30'}
     apr = lambda tipo, n, x='': f'<button class="ap_" data-ap="{f0 if n == 0 else f1}-{tipo}{x}" data-i="dato-{tipo}-{n}{x}.jpg" data-f_="{f0 if n == 0 else f1}" data-h="{ho.get(tipo, "21:00")}">Aprobar</button>'
     lk_ = lambda tipo, n, i=0: (lambda l: l[i].get('u') if tipo in ('casa', 'zapatillas', 'juegos') and i < len(l) else None)((bh if n == 0 else bm)[tipo])
-    acc = lambda tipo, n, i=0: (lambda x, u: copia('Copiar link', u, 'g') + bajar(f'hoy/dato-{tipo}-{n}{x}.jpg?{v}', f'{tipo}{x}-{f0 if n == 0 else f1}.jpg') if u else apr(tipo, n, x))(' bc'[i].strip(), lk_(tipo, n, i))
-    otras = lambda tipo, n: (lambda l: f'<details><summary>Otros {len(l)} de {"hoy" if n == 0 else "mañana"}</summary><div class="fila fiA">' + ''.join(f'<figure><img src="hoy/dato-{tipo}-{n}{x}.jpg?{v}" alt="{TIPOS[tipo]}" loading="lazy">{acc(tipo, n, ' bc'.index(x))}</figure>' for x in l) + '</div><button class="g" data-apt="1" hidden>Aprobar todas</button></details>' if l else '')(['bc'[i] for i in range(len((bh if n == 0 else bm)[tipo]) - 1)])
+    acc = lambda tipo, n, i=0: (lambda x, u: (''.join(copia('Link: ' + z['donde'], z['u'], 'g') for z in (bh if n == 0 else bm)[tipo] if z.get('u')) if tipo in JUNTOS else copia('Copiar link', u, 'g')) + bajar(f'hoy/dato-{tipo}-{n}{x}.jpg?{v}', f'{tipo}{x}-{f0 if n == 0 else f1}.jpg') if u else apr(tipo, n, x))(' bc'[i].strip(), lk_(tipo, n, i))
+    otras = lambda tipo, n: (lambda l: f'<details><summary>Otros {len(l)} de {"hoy" if n == 0 else "mañana"}</summary><div class="fila fiA">' + ''.join(f'<figure><img src="hoy/dato-{tipo}-{n}{x}.jpg?{v}" alt="{TIPOS[tipo]}" loading="lazy">{acc(tipo, n, ' bc'.index(x))}</figure>' for x in l) + '</div><button class="g" data-apt="1" hidden>Aprobar todas</button></details>' if l else '')([] if tipo in JUNTOS else ['bc'[i] for i in range(len((bh if n == 0 else bm)[tipo]) - 1)])
     dat = lambda tipo, n: f'<article><img src="hoy/dato-{tipo}-{n}.jpg?{v}" alt="Dato de {tipo}" loading="lazy"><div><h3>{TIPOS[tipo]}, {"hoy" if n == 0 else "mañana"}</h3>{'<p class="et ma_">Con link, súbela tú</p>' if lk_(tipo, n) else '<p class="et pr_">Sin link, la sube la Awela</p>'}{acc(tipo, n)}{otras(tipo, n)}{ver(tipo, n)}' + (tic(f"{f0 if n == 0 else f1}{tipo}", "Subida") if lk_(tipo, n) else '') + '</div></article>'
     ofe = lambda o: f'<article><img src="{o["img"]}?{v}" alt="{e(o["nombre"])}" loading="lazy"><div><h3>{e(o["nombre"][:70])}</h3><p class="et ma_">Súbela a mano, lleva link</p><p>{e(o["tienda"])}, {clp(o["ahora"])}</p>{bajar(o["img"] + f"?{v}", o["id"] + ".jpg")}{copia("Copiar link", o["link"])}{tic(HOY + o["id"], "Subida")}</div></article>'
     nada = lambda s: f'<p class="av">{s}</p>'
@@ -681,9 +709,9 @@ def pagina(ofs, laminas):
     m = (len(ofs) + 1) // 2
     prod = [k for k in ('casa', 'zapatillas', 'juegos') if bh[k]]; r0 = f0.toordinal() % len(prod) if prod else 0; prod = prod[r0:] + prod[:r0]
     ho.update({k: h for k, h in zip(prod, ('12:30', '19:30', '21:00'))}); ho.update({k: '15:00' for k in ('comida', 'cupones', 'super', 'farmacia')})
-    LINKS[:] = [{'h': '12:30' if i < m else '21:00', 'n': o['nombre'][:70], 'p': clp(o['ahora']), 'u': o['link']} for i, o in enumerate(ofs)] + [{'h': ho[k], 'n': bh[k][0]['donde'], 'p': bh[k][0]['monto'], 'u': lk_(k, 0)} for k in prod if lk_(k, 0)]
+    LINKS[:] = [{'h': '12:30' if i < m else '21:00', 'n': o['nombre'][:70], 'p': clp(o['ahora']), 'u': o['link']} for i, o in enumerate(ofs)] + [{'h': ho[k], 'n': z['donde'], 'p': z['monto'], 'u': z['u']} for k in prod if lk_(k, 0) for z in (bh[k] if k in JUNTOS else bh[k][:1]) if z.get('u')]
     hoy = '<h2>8:00, para partir el día</h2>' + (dat('bencina', 0) if bh['bencina'] else vence)
-    hoy += '<h2>12:30, los productos del día</h2>' + (''.join(ofe(o) for o in ofs[:m]) + (dat(prod[0], 0) if prod else '') or nada('Todavía no hay productos de hoy. Carga una oferta de Mercado Libre aquí abajo, o sube una de las publicaciones para partir.'))
+    hoy += '<h2>12:30, los productos del día</h2>' + (''.join(ofe(o) for o in ofs[:m]) + (dat(prod[0], 0) if prod else '') or nada('Todavía no hay productos de hoy. Carga una oferta de Mercado Libre aquí abajo, o sube una de las publicaciones que están en Público.'))
     hoy += '<h2>19:30, saliendo de la pega</h2>' + (dat(prod[1], 0) if len(prod) > 1 else '') + (dat('cine', 0) if bh['cine'] else vence)
     hoy += '<h2>21:00, la hora más fuerte</h2>' + ''.join(ofe(o) for o in ofs[m:]) + ''.join(dat(k, 0) for k in prod[2:]) + (dat('rata', 0) if bh['rata'] else '') + f'<p>Una historia con encuesta o caja de preguntas.</p>{copia("Copiar la pregunta", "¿Qué dato le sirve más? Cosas para la casa, zapatillas o juegos")}'
     ex = [k for k in ('comida', 'cupones', 'super', 'farmacia') if bh[k]]
@@ -705,6 +733,7 @@ def pagina(ofs, laminas):
         l = [f'hoy/cumple-{j}.jpg?{v}' for j in range(1, len(cu['paradas']) + 3)]
         txt = f'Ruta del cumpleaños {cu["anio"]}: regalos por estar de cumpleaños en Chile.\n\n' + '\n\n'.join(tit.capitalize() + '\n' + '\n'.join(f'· {n}: {g.lower()}. {d}.' for n, g, d, _ in p) for tit, p in cu['paradas']) + f'\n\nRevisado el {cu["revisado"][8:]}/{cu["revisado"][5:7]}/{cu["revisado"][:4]}. Las marcas pueden cambiarlo: confirme antes de ir y lleve su carnet.\n\nMándeselo a quien esté de cumpleaños. ¿Falta alguno? Escríbalo aquí.\n\n#cumpleaños #gratis #chile'
         parte += f'<section class="pub" id="cumple"><h3>Ruta del cumpleaños {cu["anio"]}</h3>{fila(l, "Ruta del cumpleaños")}{todas(l, "cumple")}{copia("Copiar el texto", txt)}<details><summary>De dónde salió</summary>{"<br>".join(f"<a href=\"{e(b)}\" target=\"_blank\" rel=\"noopener\">{e(a)}</a>" for a, b in cu["fuentes"])}</details>{tic("cumple" + cu["revisado"], "Ya la subí")}</section>'
+    parte = re.sub(r'<section class="pub"( id="cumple")?><h3>(.*?)</h3>', r'<details class="pub pz"\1><summary><b>\2</b></summary>', parte).replace('</section>', '</details>')
     perfil = (f'<h2>Foto y nombre</h2><article><img src="hoy/perfil.jpg" alt="Foto de perfil"><div>{bajar("hoy/perfil.jpg", "perfil.jpg")}{copia("Copiar el nombre", NOMBRE)}</div></article>'
               f'<p>Usuario, en este orden, el primero que esté libre:</p><div class="lk">{"".join(copia(u, u) for u in USUARIOS)}</div>'
               f'<h2>Presentación</h2><p class="bio">{e(BIO)}</p>{copia("Copiar la presentación", BIO, "g")}'
@@ -720,13 +749,15 @@ body{{margin:0 auto;max-width:680px;padding:12px 16px 80px;font:17px/1.5 system-
 article{{display:grid;grid-template-columns:40% 1fr;gap:16px;padding:16px 0;border-top:2px solid #F1C9D7}}img{{width:100%;border-radius:12px;display:block}}
 button,.bt,.lk a{{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:0 0 10px;padding:11px;border:2px solid {TE};border-radius:12px;background:#fff;color:{TO};font:600 16px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}}button.g,.bt{{background:{TE};color:#fff}}:focus-visible{{outline:3px solid #B4531A;outline-offset:2px}}
 nav{{position:sticky;top:0;z-index:2;display:flex;gap:6px;background:#FFF4F7;padding:8px 0}}nav button{{margin:0}}nav button[aria-selected=true]{{background:{INK};border-color:{INK};color:#fff}}.fila{{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px}}.fila img{{flex:0 0 160px;width:160px;height:200px;object-fit:cover}}
-button.ap_{{background:{TE};color:#fff}}button.ap_[aria-pressed=true]{{background:#d3f3e4;color:#0b5b3a}}button.ap_:disabled{{opacity:1;cursor:default;border-color:#b9d9cb}}article>div{{min-width:0}}.fiA figure{{flex:0 0 168px}}.fiA figure img{{width:168px;height:auto;aspect-ratio:9/16;border-radius:12px}}.fiA figure button{{font-size:15px;margin-top:8px}}#apb{{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;background:{INK};color:#fff;padding:12px 16px}}#apb[hidden],[data-apt][hidden]{{display:none}}#apb button{{width:auto;margin:0;padding:10px 20px;background:#F4B52E;border-color:#F4B52E;color:{INK}}}.et{{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}}.pr_{{background:#d3f3e4;color:#0b5b3a}}.ma_{{background:#ffe5b8;color:#6b4100}}.lk{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 8px}}.tic{{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}}.tic input{{width:24px;height:24px;flex:none;margin:0;accent-color:{TE}}}.tic input:checked+span{{color:#5b4b52;text-decoration:line-through}}.pub{{padding:16px 0;border-top:2px solid #F1C9D7}}.bio{{white-space:pre-line;background:#fff;border-radius:12px;padding:14px;color:{INK}}}.av{{background:#fff;border-radius:12px;padding:14px;color:{INK}}}.tres{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}figure{{margin:0}}figure img{{aspect-ratio:1;object-fit:cover;border-radius:50%}}figcaption{{text-align:center;margin:6px 0;font-weight:600}}figure button{{font-size:14px;padding:8px 4px}}form,form>div,label{{display:grid;gap:8px;min-width:0}}form{{gap:14px}}label{{font-weight:600;font-size:15px}}label.tic{{font-weight:400;font-size:17px}}input:not([type=checkbox]){{width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:2px solid #E3B6C6;border-radius:12px;background:#fff;color:{INK};font:16px system-ui,sans-serif}}.mli{{max-width:220px;margin:auto}}.dosc{{grid-template-columns:1fr 1fr}}summary{{min-height:44px;display:flex;align-items:center;color:{TO};font-weight:600;cursor:pointer}}#mll article:first-child{{margin-top:8px}}.emb>p:first-child,.emb nav,.emb h1{{display:none}}.emb main>h2:first-child,.emb main>section:first-child h2{{margin-top:14px}}[hidden]{{display:none!important}}</style></head><body data-hoy="{HOY}">
+button.ap_{{background:{TE};color:#fff}}button.ap_[aria-pressed=true]{{background:#d3f3e4;color:#0b5b3a}}button.ap_:disabled{{opacity:1;cursor:default;border-color:#b9d9cb}}article>div{{min-width:0}}.fiA figure{{flex:0 0 168px}}.fiA figure img{{width:168px;height:auto;aspect-ratio:9/16;border-radius:12px}}.fiA figure button{{font-size:15px;margin-top:8px}}#apb{{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:center;background:{INK};color:#fff;padding:12px 16px}}#apb[hidden],[data-apt][hidden]{{display:none}}#apb button{{width:auto;margin:0;padding:10px 20px;background:#F4B52E;border-color:#F4B52E;color:{INK}}}.pz{{padding:0}}.pz summary{{display:flex;align-items:center;gap:10px;min-height:52px;list-style:none;color:{INK}}}.pz summary::-webkit-details-marker{{display:none}}.pz summary b{{flex:1}}.pz summary::after{{content:'';width:9px;height:9px;margin:0 6px;border:solid {TE};border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}}.pz[open] summary::after{{transform:rotate(-135deg)}}.pz.hecha summary b{{color:#5b4b52;font-weight:600}}.pz.hecha summary b::after{{content:'Subida';margin-left:10px;padding:3px 10px;border-radius:99px;background:#d3f3e4;color:#0b5b3a;font-size:13px}}.et{{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}}.pr_{{background:#d3f3e4;color:#0b5b3a}}.ma_{{background:#ffe5b8;color:#6b4100}}.lk{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 8px}}.tic{{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}}.tic input{{width:24px;height:24px;flex:none;margin:0;accent-color:{TE}}}.tic input:checked+span{{color:#5b4b52;text-decoration:line-through}}.pub{{padding:16px 0;border-top:2px solid #F1C9D7}}.bio{{white-space:pre-line;background:#fff;border-radius:12px;padding:14px;color:{INK}}}.av{{background:#fff;border-radius:12px;padding:14px;color:{INK}}}.tres{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}figure{{margin:0}}figure img{{aspect-ratio:1;object-fit:cover;border-radius:50%}}figcaption{{text-align:center;margin:6px 0;font-weight:600}}figure button{{font-size:14px;padding:8px 4px}}form,form>div,label{{display:grid;gap:8px;min-width:0}}form{{gap:14px}}label{{font-weight:600;font-size:15px}}label.tic{{font-weight:400;font-size:17px}}input:not([type=checkbox]){{width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:2px solid #E3B6C6;border-radius:12px;background:#fff;color:{INK};font:16px system-ui,sans-serif}}.mli{{max-width:220px;margin:auto}}.dosc{{grid-template-columns:1fr 1fr}}summary{{min-height:44px;display:flex;align-items:center;color:{TO};font-weight:600;cursor:pointer}}#mll article:first-child{{margin-top:8px}}.emb>p:first-child,.emb nav,.emb h1{{display:none}}.emb main>h2:first-child,.emb main>section:first-child h2{{margin-top:14px}}[hidden]{{display:none!important}}</style></head><body data-hoy="{HOY}">
 <p><a href="./" style="display:inline-block;padding:10px 0">Volver a la oficina</a></p><h1>La carpeta de la Awela</h1><p>Datos del {HOY[8:]}/{HOY[5:7]}. Mira, aprueba y la Awela las sube.</p><p class="av" id="aps" hidden>Falta conectar Instagram. Por ahora puedes aprobar, pero todavía no se publica nada.</p>
 <nav role="tablist"><button role="tab" data-p="hoy">Hoy</button><button role="tab" data-p="perfil">Perfil</button><button role="tab" data-p="plan">Público</button></nav>
-<div id="apb" hidden><b></b><button id="apv">Enviar a la Awela</button></div><main id="p-hoy">{hoy}{meli}{parte}</main><main id="p-perfil" hidden>{perfil}</main><main id="p-plan" hidden>{plan}</main>
+<div id="apb" hidden><b></b><button id="apv">Enviar a la Awela</button></div><main id="p-hoy">{hoy}{meli}</main><main id="p-perfil" hidden>{perfil}</main><main id="p-plan" hidden>{parte}{plan}</main>
 <script>
 const K='carpeta-awela',lee=()=>{{try{{return JSON.parse(localStorage.getItem(K))||{{}}}}catch{{return {{}}}}}};let S=lee();
 document.querySelectorAll('[data-k]').forEach(c=>{{c.checked=!!S[c.dataset.k];c.onchange=()=>{{S[c.dataset.k]=c.checked;try{{localStorage.setItem(K,JSON.stringify(S))}}catch{{}}}}}});
+const pz=[...document.querySelectorAll('.pz')],hz=d=>d.querySelector('[data-k]').checked,verPz=()=>pz.forEach(d=>d.classList.toggle('hecha',hz(d))),sig=pz.find(d=>!hz(d));if(sig)sig.open=true;verPz();
+for(const d of pz)d.querySelector('[data-k]').addEventListener('change',()=>{{verPz();if(hz(d)){{d.open=false;d.scrollIntoView({{block:'center'}})}}}});
 const ir=p=>{{for(const b of document.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',b.dataset.p===p);for(const m of document.querySelectorAll('main'))m.hidden=m.id!=='p-'+p}};ir(['perfil','plan'].includes(location.hash.slice(1))?location.hash.slice(1):'hoy');
 addEventListener('hashchange',()=>{{const h=location.hash.slice(1);ir(['perfil','plan'].includes(h)?h:'hoy');if(h==='ml')document.getElementById('ml').scrollIntoView()}});if(self!==top){{document.body.classList.add('emb');document.addEventListener('click',e=>{{if(e.target.closest('a[href="./"]')){{e.preventDefault();top.document.getElementById('pcx')?.click()}}}})}}
 const avisa=(b,t)=>{{const a=b.dataset.a||(b.dataset.a=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=a,1800)}},trae=async(u,n)=>new File([await (await fetch(u)).blob()],n,{{type:'image/jpeg'}});
@@ -2322,11 +2353,13 @@ def main():
     trabajos += ruta_cumple()
     for n in (0, 1):
         f = datetime.date.fromisoformat(HOY) + datetime.timedelta(days=n)
-        trabajos += [(AQUI / f'hoy/dato-{k}-{n}{"" if i == 0 else "abc"[i]}.jpg', dato(k, f, [x])) for k, l in beneficios(f).items() if l and (n == 0 or k in ('bencina', 'cine')) for i, x in enumerate(l)]
+        trabajos += [(AQUI / f'hoy/dato-{k}-{n}{"" if i == 0 else "abc"[i]}.jpg', dato(k, f, [x])) for k, l in beneficios(f).items() if l and n == 0 and k not in JUNTOS for i, x in enumerate(l)]
+        trabajos += [(AQUI / f'hoy/dato-{k}-{n}.jpg', dato_junto(k, f, l)) for k, l in beneficios(f).items() if l and k in JUNTOS]
     if trabajos:
         fotografiar(trabajos)
     repo = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela')
     (carpeta / 'index.html').write_text(pagina(ofs, laminas).replace('@@FORM@@', f'https://github.com/{repo}/issues/new?template=oferta.yml'), encoding='utf-8')
+    (carpeta / 'links.json').write_text(json.dumps({'f': HOY, 'l': LINKS}, ensure_ascii=False), encoding='utf-8')
     (carpeta / 'links.json').write_text(json.dumps({'f': HOY, 'l': LINKS}, ensure_ascii=False), encoding='utf-8')
     (carpeta / 'rutina.html').write_text(RUTINA, encoding='utf-8')
     (carpeta / 'widget.html').write_text(WIDGET.replace('@@BASE@@', f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"), encoding='utf-8')
