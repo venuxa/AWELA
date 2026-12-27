@@ -304,12 +304,18 @@ CLASICOS = {'620': 'Portal 2', '413150': 'Stardew Valley', '367520': 'Hollow Kni
 
 
 def nota_steam(app):
-    try:
-        s = json.loads(pedir(f'https://store.steampowered.com/appreviews/{app}?json=1&language=all&purchase_type=all&num_per_page=0')[0])['query_summary']
-        return nota_juego(round(100 * s['total_positive'] / s['total_reviews']), s['total_reviews']) if s.get('total_reviews') else {}
-    except Exception as x:
-        print('  sin nota para', app, type(x).__name__)
-        return {}
+    for u in (f'https://store.steampowered.com/appreviews/{app}?json=1&language=all&purchase_type=all&num_per_page=1', f'https://store.steampowered.com/appreviewhistogram/{app}?l=english'):
+        c = b''
+        try:
+            c = pedir(u)[0]; d = json.loads(c.decode('utf-8-sig')); s = d.get('query_summary')
+            if s and s.get('total_reviews'):
+                return nota_juego(round(100 * s['total_positive'] / s['total_reviews']), s['total_reviews'])
+            r = (d.get('results') or {}).get('rollups') or []; a, b = sum(x['recommendations_up'] for x in r), sum(x['recommendations_down'] for x in r)
+            if a + b:
+                return nota_juego(round(100 * a / (a + b)), a + b)
+        except Exception as x:
+            print('  sin nota para', app, type(x).__name__, x, c[:90])
+    return {}
 
 
 def nota_epic(titulo):
@@ -1770,7 +1776,7 @@ function vive(w,dt){const oc=w.s==='corre'||w.s==='mal';w.t-=dt;if(w.e==='mesa')
 const gato=new T.Group();sc.add(gato);gato.position.set(-11.6,0,-5.7);gato.rotation.y=.6;{const m=S(.24,'#e08a3c',0,.17,0,gato,1,12);m.scale.set(1,.7,1.5);S(.16,'#e08a3c',0,.24,.36,gato,1,12);for(const a of[-.08,.08])mete(new T.ConeGeometry(.05,.1,6),'#e08a3c',a,.4,.36,gato,0)}const cola=new T.Group();cola.position.set(0,.18,-.32);gato.add(cola);{const m=mete(new T.CapsuleGeometry(.04,.35,3,8),'#c8742c',0,0,-.18,cola,0);m.rotation.x=1.57}
 const LUZ0=LUZ.length;
 // camara
-const VG=()=>sede==='t'?{a:.6,p:.9,d:cam.aspect<.7?78:cam.aspect<1?70:cam.aspect<1.35?48:39,c:V(-2.6,0,17.4)}:({a:.7,p:.82,d:cam.aspect<.7?152:cam.aspect<1?100:cam.aspect<1.35?80:69,c:V(-1.7,0,7.6)});let baja=0,act=null,meta=null,sigue=null,toca=0;const pt=new Map();
+const VG=()=>sede==='t'?{a:.6,p:.9,d:cam.aspect<.7?78:cam.aspect<1?70:cam.aspect<1.35?48:39,c:V(-2.6,0,17.4)}:({a:.7,p:.82,d:cam.aspect<.7?165:cam.aspect<1?100:cam.aspect<1.35?80:69,c:V(-1.7,0,7.6)});let baja=0,act=null,meta=null,sigue=null,toca=0;const pt=new Map();
 const enfoca=w=>{if(w.sd!==sede)iraSede(w.sd,1);sigue=w;meta={a:act.a,p:1.12,d:cam.aspect<1?13:9.5,c:V(w.px,.95,w.pz)};if(w.id==='yo'){sigue=null;meta={a:.16,p:1.05,d:cam.aspect<1?22:12.5,c:V(6.3,1.1,-6.7)}}},general=()=>{sigue=null;meta=VG()};
 cv.onpointerdown=e=>{cv.focus({preventScroll:true});pt.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId)}catch{}toca=0};
 const LI=(v,a,b)=>Math.min(b,Math.max(a,v)),DM=5,gira=v=>{meta.a+=v;if(quieto)cuadro(0,0)},enPiso=(x,y)=>{const r=cv.getBoundingClientRect(),q=new T.Raycaster();q.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),cam);const o=q.ray.origin,d=q.ray.direction;if(d.y>-.02)return null;return V(o.x-d.x*o.y/d.y,0,o.z-d.z*o.y/d.y)};
