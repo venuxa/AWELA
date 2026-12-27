@@ -5,7 +5,7 @@
    "i": "cola/2026-12-27-bencina-1677310b.jpg",
    "f": "2026-12-27",
    "h": "08:00",
-   "e": "lista"
+   "e": "enviando"
   },
   {
    "id": "2026-12-27-cine",
@@ -51,5 +51,6 @@
   }
  ],
  "ig": true,
- "avisos": []
+ "avisos": [],
+ "hist": {}
 }
