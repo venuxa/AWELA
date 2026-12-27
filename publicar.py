@@ -161,6 +161,7 @@ def con_link(d):
 def main():
     d = json.loads(COLA.read_text(encoding='utf-8')) if COLA.exists() else {'l': []}
     d['ig'] = bool(TOKEN)
+    h = d.setdefault('hist', {})
     vie = (AHORA.date() - datetime.timedelta(days=3)).isoformat(); d['l'] = [x for x in d['l'] if x['f'] >= vie]; hay = {x['i'] for x in d['l']}
     for p in DIR.glob('*.jpg') if DIR.exists() else []:
         if f'cola/{p.name}' not in hay:
@@ -170,7 +171,13 @@ def main():
             print('Cuenta encontrada, cupo:', pide(f'/{cuenta()}/content_publishing_limit?fields=quota_usage,config').get('data'), API[0])
         except RuntimeError as x:
             print('PRUEBA DE CONEXION:', x)
-    recibe(d); publica(d); con_link(d); guarda(d, 'Fila de historias')
+    recibe(d); publica(d); con_link(d)
+    for f in {x['f'] for x in d['l']}:
+        n = sum(x['e'] == 'publicada' for x in d['l'] if x['f'] == f)
+        if n:
+            h[f] = n
+    d['hist'] = dict(sorted(h.items())[-30:])
+    guarda(d, 'Fila de historias')
     print({e: sum(x['e'] == e for x in d['l']) for e in {x['e'] for x in d['l']}} or 'Fila vacía', 'Instagram conectado' if TOKEN else 'Sin clave de Instagram')
 
 
