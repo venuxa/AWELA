@@ -133,6 +133,34 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T04:59:29Z",
+   "de": "mkt",
+   "f": "2026-12-27T04:59:29Z",
+   "t": "exito viral de productos rosas en videos cortos",
+   "x": "los productos rosas triunfan porque se lucen perfecto en videos cortos de quince segundos. te recomiendo mostrar los artículos de casa con ese enfoque visual en el personaje dibujado para atrapar la atención altiro en instagram.",
+   "h": "graba un reel de quince segundos mostrando un producto de casa rosado con el personaje.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T04:59:29Z",
+   "de": "pegas",
+   "f": "2026-12-27T04:59:29Z",
+   "t": "crea una app flashcard para estudio rapido",
+   "x": "las aplicaciones de tarjetas de memoria flash estan entre las mas pagadas de chile. se repite la necesidad de memorizar datos de forma agil, y una app chica que funcione como flashcards moviles resolveria esto.",
+   "h": " diseña una pantalla simple para una app de tarjetas de estudio.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 3 en Chile: AnkiMobile Flashcards",
+     "u": "https://apps.apple.com/cl/app/ankimobile-flashcards/id373493387"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T04:22:01Z",
    "de": "mkt",
    "f": "2026-12-27T04:22:01Z",
@@ -232,6 +260,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Directorio de huertas y productores locales",
+   "d": "Ayuda a vecinos a encontrar verduras de confianza fuera de zonas con alerta hídrica. Es una web estática con listados por comuna que se monetiza con aportes de los mismos feriantes para destacar.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Planilla web de preparación ante emergencias",
+   "d": "Permite a familias armar listas de chequeo para evacuaciones por incendios o cortes. Funciona sin servidor guardando los datos en el navegador y puede ofrecer guías descargables en PDF a bajo costo.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Buscador de alertas de calidad ambiental",
+   "d": "Reúne avisos oficiales sobre el estado del aire y agua para deportistas al aire libre. Es una página simple que se actualiza mediante fuentes públicas y genera ingresos con espacios para avisos de marcas deportivas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Guia de riego seguro por contaminacion",
    "d": "Ayuda a agricultores locales y huerteros urbanos a verificar si el agua de su zona cumple con la norma vigente para regar hortalizas, evitando multas o cultivos dañados. Se monetiza con asesorias pagadas a pequeños productores.",
    "o": "Encontrada el 27/12",
@@ -286,5 +332,151 @@
    "f": "2026-12-27"
   }
  ],
- "aviso": "2026-12-27"
+ "aviso": "2026-12-27",
+ "juegos": [
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "GRATIS",
+   "quien": "Epic Games Store",
+   "donde": "UNBEATABLE",
+   "nota": "Hasta el 27/12 a las 13:00",
+   "hasta": "2026-12-27",
+   "u": "https://store.epicgames.com/es-ES/free-games"
+  }
+ ],
+ "productos": {
+  "f": "2026-12-27",
+  "zapatillas": [
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$25.990",
+    "antes": "$54.990",
+    "pct": 53,
+    "quien": "Blockstore",
+    "donde": "Gangsta Wallride Mid Unisex Gris",
+    "nota": "Revise tallas y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://www.blockstore.cl/products/zapatillas-gangsta-wallride-mid-unisex-gris-gass2501"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$25.990",
+    "antes": "$54.990",
+    "pct": 53,
+    "quien": "Blockstore",
+    "donde": "Palladium Palla Ace Chukka Unisex Rojo",
+    "nota": "Revise tallas y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://www.blockstore.cl/products/zapatilla-palladium-palla-ace-chukka-unisex-rojo-pa79142656m"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$27.990",
+    "antes": "$49.990",
+    "pct": 44,
+    "quien": "Blockstore",
+    "donde": "Gangsta Citizen Unisex Negro",
+    "nota": "Revise tallas y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://www.blockstore.cl/products/zapatilla-gangsta-citizen-hombre-negro-gafw2412"
+   }
+  ],
+  "casa": [
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$89.990",
+    "antes": "$159.990",
+    "pct": 44,
+    "quien": "Kitchen House",
+    "donde": "Freidora de Aire Grand Edition 14 Litros FAG",
+    "nota": "Revise stock y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://kitchenhouse.cl/products/freidora-de-aire-grand-edition-14-litros-fage14l-kitchen-it"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$44.990",
+    "antes": "$79.990",
+    "pct": 44,
+    "quien": "Kitchen House",
+    "donde": "Hervidor Inteligente Onix HIO08L Kitchen It",
+    "nota": "Revise stock y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://kitchenhouse.cl/products/hervidor-inteligente-onix-hio08l-kitchen-it"
+   },
+   {
+    "dias": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "monto": "$27.990",
+    "antes": "$49.990",
+    "pct": 44,
+    "quien": "Kitchen House",
+    "donde": "Hervidor Eléctrico Control de Temperatura 1 ",
+    "nota": "Revise stock y despacho",
+    "hasta": "2026-12-27",
+    "sf": 1,
+    "u": "https://kitchenhouse.cl/products/hervidor-electrico-control-de-temperatura-1-7-l-htc17l-kitchen-it"
+   }
+  ]
+ }
 }

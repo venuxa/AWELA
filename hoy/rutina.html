@@ -210,5 +210,5 @@ async function pide(k,q){let ul='Prueba en un rato.';for(const m of['gemini-3.5-
 $('hoja').addEventListener('close',()=>{ab=-1;pinta()});for(const i of['hoja','mini'])$(i).addEventListener('click',e=>{if(e.target===$(i)&&i==='mini')$(i).close()});
 pinta();
 
-if(self!==top)document.addEventListener('click',e=>{if(e.target.closest('a[href="../"]')){e.preventDefault();top.document.getElementById('pcx')?.click()}});
+if(self!==top)document.addEventListener('click',e=>{if(e.target.closest('a[href="../"]')){e.preventDefault();for(const i of['pcx','tabx']){const b=top.document.getElementById(i);if(b?.closest('dialog')?.open)b.click()}}});
 </script></body></html>
