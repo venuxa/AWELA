@@ -129,6 +129,42 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T09:02:13Z",
+   "de": "mkt",
+   "f": "2026-12-27T09:02:13Z",
+   "t": "Contenido visualmente atractivo para ofertas de casa",
+   "x": "La gente compra rápido si el producto se ve bien en pocos segundos. Para la cuenta de Instagram, el personaje debe mostrar los descuentos destacando lo estético del objeto, tal como ocurre con la cosmética viral. Si el producto se ve fotogénico en un clip corto, la probabilidad de que lo consideren una oferta irresistible aumenta considerablemente.",
+   "h": "Crear un video corto donde el personaje interactúe con un producto en oferta resaltando su diseño.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T09:02:13Z",
+   "de": "pegas",
+   "f": "2026-12-27T09:02:13Z",
+   "t": "App de gestión para proveedores mineros regionales",
+   "x": "Existe una brecha real entre las pymes locales y las grandes mineras. Los proveedores necesitan herramientas simples para digitalizar sus procesos y ser competitivos en 2027. Recomiendo desarrollar una aplicación móvil que centralice el registro de servicios o bitácoras de entrega, facilitando la conexión profesional entre proveedores regionales y las empresas mandantes.",
+   "h": "Esquematizar una interfaz simple para un registro digital de servicios mineros básicos.",
+   "s": [
+    {
+     "t": "Programa Impulsa Atacama apoyará transformación digital de 20 pymes proveedoras de la minería - Minería Chilena",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDZlS3pCazJ4WEpaQ3NuTWNEYWdybzhENW5oUkxXNERPRlJ3NUVGX3dOdTNWbE9mbEhfTVgzVFVOYmh6a0VxVFctSFhHa3BOdUVNWVpFOEh3SDktc2FaUWJXRlU4QkJOOFN5US10N21fQU1nRmdwODlLci1JSm0zWGpiQzhTX296LUZLQjJTU2VIUHhXRDNZOE5VUDMyME5oYVVzUzlRS2dQUkdpT0twbmg2QQ?oc=5"
+    },
+    {
+     "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
+     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T08:58:09Z",
    "de": "mkt",
    "f": "2026-12-27T08:58:09Z",
@@ -523,54 +559,28 @@
      "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T06:27:35Z",
-   "de": "mkt",
-   "f": "2026-12-27T06:27:35Z",
-   "t": "Productos visualmente atractivos y económicos para Instagram",
-   "x": "La tendencia apunta a objetos estéticos que generan impacto visual inmediato para videos breves. Recomiendo enfocar la cuenta de ofertas en artículos con diseño llamativo que inviten a la compra por impulso antes de Navidad, aprovechando el alto tráfico de descuentos en plataformas globales para captar la atención de la audiencia en pocos segundos.",
-   "h": "Seleccionar tres productos de diseño visual potente con descuento para publicar en la cuenta.",
-   "s": [
-    {
-     "t": "Los 40 mejores productos para vender online en 2026 - Hostinger",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5qUFlXbXZiSndFOHlOaEZaZFFzWVZJUG1HN2w0SHlXTHhYaE1jakNBQVlTZDdXdGx0bnBoSzNKU3JQMjU2RHlqeXkxakxtVEY2Yk10VG9BZWUydEZqbVUzODExdGlNbG1HYTJjRk95SQ?oc=5"
-    },
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    },
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T06:27:35Z",
-   "de": "pegas",
-   "f": "2026-12-27T06:27:35Z",
-   "t": "Aplicación de recordatorios rápidos para gestión minera",
-   "x": "Observando el interés por herramientas prácticas como alertas de sismos y utilidades de respaldo, veo una oportunidad para crear una app pequeña que ayude a proveedores de minería a gestionar fechas de entrega o hitos. Si las apps de pago más usadas resuelven necesidades puntuales, esta herramienta facilitaría la organización digital que hoy demandan las pymes regionales.",
-   "h": "Diseñar un prototipo simple de calendario de hitos para proveedores mineros.",
-   "s": [
-    {
-     "t": "Programa Impulsa Atacama apoyará transformación digital de 20 pymes proveedoras de la minería - Minería Chilena",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDZlS3pCazJ4WEpaQ3NuTWNEYWdybzhENW5oUkxXNERPRlJ3NUVGX3dOdTNWbE9mbEhfTVgzVFVOYmh6a0VxVFctSFhHa3BOdUVNWVpFOEh3SDktc2FaUWJXRlU4QkJOOFN5US10N21fQU1nRmdwODlLci1JSm0zWGpiQzhTX296LUZLQjJTU2VIUHhXRDNZOE5VUDMyME5oYVVzUzlRS2dQUkdpT0twbmg2QQ?oc=5"
-    },
-    {
-     "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
-     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
-    },
-    {
-     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
-     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de costos para reparar artefactos",
+   "d": "Ayuda a cotizar si sale a cuenta arreglar electrodomésticos viejos en vez de botarlos. Funciona con tablas automáticas de precios de repuestos y mano de obra para ahorrar dinero en casa.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Simulador de autonomía para paneles solares",
+   "d": "Permite calcular cuántas horas de energía básica entrega un kit solar según los artefactos conectados. Ideal para familias que buscan cotizar respaldos eléctricos sin depender de la red.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Buscador de ferias libres y mercados",
+   "d": "Muestra un mapa y listado estático con los días y ubicación de ferias cercanas para cotizar frutas y verduras más baratas. Se actualiza mediante aportes de la misma comunidad.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de seguridad para calidad hídrica",
    "d": "Ayuda a agricultores y vecinos a verificar niveles permitidos de minerales en el agua de riego. Se monetiza mediante publicidad programática en la web y resulta útil ante informes de contaminación en ríos o cuencas locales.",
@@ -694,24 +704,6 @@
   {
    "t": "Calculadora de consumo eléctrico para invierno",
    "d": "Ayuda a familias en Chile a estimar cuánto subirá la cuenta de luz al usar estufas y calefactores según la potencia. Sirve para prevenir sorpresas a fin de mes. Monetiza con publicidad contextual de marcas de aislación térmica.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de raciones seguras con escasez",
-   "d": "Ayuda a familias a planificar el uso de agua embotellada y viveres ante cortes prolongados en la zona sur, mostrando rendimientos segun cantidad de personas. Funciona sola en la web y puede incluir enlaces de afiliados.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Simulador de costos para envio de paquetes",
-   "d": "Compara tarifas de empresas de transporte en Chile para pequenas emprendedoras que venden online. Resuelve el problema de cotizar rapido y genera ganancias mediante publicidad o referidos de envios.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Checklist web de mantencion para equipos antiguos",
-   "d": "Guia paso a paso para limpiar y acelerar computadores viejos que ya no reciben actualizaciones del sistema. Ideal para estudiantes y oficinas chicas, monetiza con enlaces a repuestos economicos.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
