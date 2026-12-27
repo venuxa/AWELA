@@ -133,6 +133,46 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T08:27:09Z",
+   "de": "mkt",
+   "f": "2026-12-27T08:27:09Z",
+   "t": "exito de productos visuales y rebajas grandes",
+   "x": "vimos que triunfan los articulos pensados para lucirse en videos cortos y los chollos de amazon con grandes descuentos. te recomendamos mostrar en instagram articulos llamativos para la casa junto a ofertas fuertes para capturar la atencion rapido.",
+   "h": "arma un post para instagram destacando un producto visual con gran rebaja",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T08:27:09Z",
+   "de": "pegas",
+   "f": "2026-12-27T08:27:09Z",
+   "t": "auge de miniseries y drama en celulares",
+   "x": "notamos que las aplicaciones gratuitas mas descargadas en chile son de miniseries y drama para celular. esto repite una necesidad clara de contenido corto y entretenido. una aplicacion chica que agrupe historias rapidas funcionaria muy bien.",
+   "h": "anota una idea para crear una mini app de historias breves",
+   "s": [
+    {
+     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
+     "u": "https://apps.apple.com/cl/app/reelshort-miniseries-ya/id1636235979"
+    },
+    {
+     "t": "Aplicación gratis n° 2 en Chile: BlinkDrama - Minidramas HD",
+     "u": "https://apps.apple.com/cl/app/blinkdrama-minidramas-hd/id6768593043"
+    },
+    {
+     "t": "Aplicación gratis n° 3 en Chile: DramaBox - Series en Línea",
+     "u": "https://apps.apple.com/cl/app/dramabox-series-en-l%C3%ADnea/id6445905219"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T08:21:39Z",
    "de": "mkt",
    "f": "2026-12-27T08:21:39Z",
@@ -515,46 +555,28 @@
      "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T05:19:20Z",
-   "de": "mkt",
-   "f": "2026-12-27T05:19:20Z",
-   "t": "Productos rosas y descuentos navideños virales",
-   "x": "Se vende lo visual que luce en videos cortos y los chollos navideños con grandes descuentos. Recomiendo mostrar ofertas de la casa llamativas en Instagram usando el personaje para atrapar la atención en pocos segundos.",
-   "h": "Publica una oferta de la casa con un toque llamativo usando al personaje.",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    },
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T05:19:20Z",
-   "de": "pegas",
-   "f": "2026-12-27T05:19:20Z",
-   "t": "Desafíos de pymes y apps de pago",
-   "x": "Las pymes regionales enfrentan desafíos para hacer negocios y destacan aplicaciones de pago y sismos en Chile. Una app chica que ordene contactos o facilite tareas cotidianas para proveedores resolvería una necesidad real.",
-   "h": "Diseña un borrador simple para una app de organización útil en Chile.",
-   "s": [
-    {
-     "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
-     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
-    },
-    {
-     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
-     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Simulador de purificación de agua casera",
+   "d": "Ayuda a familias rurales o con problemas de suministro a calcular qué método de filtrado usar según la contaminación reportada en su zona, cobrando una pequeña comisión por guías descargables en PDF.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de avisos para juntas vecinales",
+   "d": "Permite crear carteles listos para imprimir sobre cortes de agua, racionamiento o reuniones comunitarias, monetizando mediante la venta de plantillas premium con diseños listos para usar.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Calculadora de reservas de agua ante cortes",
+   "d": "Estima cuántos litros necesita almacenar un hogar según el número de personas y días sin suministro en sectores con fallas de bombas, generando ingresos con publicidad contextual.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de huella hídrica doméstica",
    "d": "Ayuda a familias chilenas a estimar su consumo de agua comparado con promedios locales. Se monetiza mediante publicidad discreta o venta de guías sobre cómo ahorrar en la cuenta mensual usando técnicas de bajo costo.",
@@ -678,24 +700,6 @@
   {
    "t": "Calculadora de riego seguro por calidad de agua",
    "d": "Ayuda a pequeños agricultores a verificar si el agua de su zona cumple con la norma de metales para regar. Funciona sola en la web y se monetiza con donaciones o publicidad de asesorías.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Planificador web de ventilación y filtros de aire",
-   "d": "Guía a dueños de negocios locales para armar filtros caseros económicos contra virus y polvo. Funciona sin base de datos y genera ingresos con enlaces de afiliado a ferreterías.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Generador de carteles de seguridad para comunidades",
-   "d": "Permite crear y descargar afiches listos para imprimir sobre protocolos ante emergencias locales. Es completamente automático y genera ganancias mediante venta de diseños avanzados en PDF.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Buscador de alertas por cortes de agua",
-   "d": "Avisa a vecinos sobre cortes imprevistos y bajas de presión en la red de agua potable. Funciona sin servidores complejos usando datos abiertos. Se financia con pequeños aportes voluntarios de comunidades organizadas.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
