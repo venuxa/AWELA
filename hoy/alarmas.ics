@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Awela//Historias//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:awela-historia-1230@awela
+DTSTAMP:20261227T120000Z
+DTSTART:20261227T123000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Subir historias
+URL:https://venuxa.github.io/oficina/
+DESCRIPTION:Revisa si hay historias por subir o aprobar: https://venuxa.github.io/oficina/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 15 minutos toca subir historias
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:awela-historia-1930@awela
+DTSTAMP:20261227T120000Z
+DTSTART:20261227T193000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Subir historias
+URL:https://venuxa.github.io/oficina/
+DESCRIPTION:Revisa si hay historias por subir o aprobar: https://venuxa.github.io/oficina/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 15 minutos toca subir historias
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:awela-historia-2100@awela
+DTSTAMP:20261227T120000Z
+DTSTART:20261227T210000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Subir historias
+URL:https://venuxa.github.io/oficina/
+DESCRIPTION:Revisa si hay historias por subir o aprobar: https://venuxa.github.io/oficina/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 15 minutos toca subir historias
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

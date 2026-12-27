@@ -30,24 +30,24 @@
     "u": "https://apps.apple.com/cl/app/the-last-elevator/id6850168516"
    },
    {
-    "t": "Aplicación de pago n° 2 en Chile: Rio de Janeiro Metro",
-    "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
-   },
-   {
-    "t": "Aplicación de pago n° 3 en Chile: EmergeNYC Sirens & Horns Pro",
+    "t": "Aplicación de pago n° 2 en Chile: EmergeNYC Sirens & Horns Pro",
     "u": "https://apps.apple.com/cl/app/emergenyc-sirens-horns-pro/id1570996001"
    },
    {
-    "t": "Aplicación de pago n° 4 en Chile: AnkiMobile Flashcards",
+    "t": "Aplicación de pago n° 3 en Chile: Rio de Janeiro Metro",
+    "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
+   },
+   {
+    "t": "Aplicación de pago n° 4 en Chile: BerryFilm - Korean Style Cam",
+    "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
+   },
+   {
+    "t": "Aplicación de pago n° 5 en Chile: AnkiMobile Flashcards",
     "u": "https://apps.apple.com/cl/app/ankimobile-flashcards/id373493387"
    },
    {
-    "t": "Aplicación de pago n° 5 en Chile: Face Witness",
+    "t": "Aplicación de pago n° 6 en Chile: Face Witness",
     "u": "https://apps.apple.com/cl/app/face-witness/id6822738484"
-   },
-   {
-    "t": "Aplicación de pago n° 6 en Chile: BerryFilm - Korean Style Cam",
-    "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
    },
    {
     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
@@ -66,12 +66,12 @@
     "u": "https://apps.apple.com/cl/app/hbo-max-ve-tv-y-pel%C3%ADculas/id1666653815"
    },
    {
-    "t": "Aplicación gratis n° 5 en Chile: Go Jet: Rent E-Bike & Scooters",
-    "u": "https://apps.apple.com/cl/app/go-jet-rent-e-bike-scooters/id6747077366"
+    "t": "Aplicación gratis n° 5 en Chile: Mercado Libre: Compras Online",
+    "u": "https://apps.apple.com/cl/app/mercado-libre-compras-online/id463624852"
    },
    {
-    "t": "Aplicación gratis n° 6 en Chile: DGO",
-    "u": "https://apps.apple.com/cl/app/dgo/id1349939060"
+    "t": "Aplicación gratis n° 6 en Chile: Go Jet: Rent E-Bike & Scooters",
+    "u": "https://apps.apple.com/cl/app/go-jet-rent-e-bike-scooters/id6747077366"
    }
   ],
   "pegas": [
@@ -168,6 +168,28 @@
   ]
  },
  "reportes": [
+  {
+   "id": "mkt-2026-12-27T20:07:14Z",
+   "de": "mkt",
+   "f": "2026-12-27T20:07:14Z",
+   "t": "Tendencia en productos visuales y descuentos altos",
+   "x": "Vemos que los artículos pensados para lucirse en videos cortos y los chollos con grandes rebajas llaman mucho la atención en internet. Para la cuenta de Instagram, conviene destacar los descuentos más fuertes de la casa mostrando cómo se ven en pantalla.",
+   "h": "Publicar una oferta destacada mostrando su descuento grande en la imagen",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ],
+   "m": [
+    1,
+    "Haz un reel breve mostrando el producto y su precio rebajado."
+   ]
+  },
   {
    "id": "mkt-2026-12-27T17:23:30Z",
    "de": "mkt",
@@ -581,28 +603,28 @@
      "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T07:09:47Z",
-   "de": "mkt",
-   "f": "2026-12-27T07:09:47Z",
-   "t": "exito de articulos visuales y rebajas grandes",
-   "x": "los productos pensados para lucirse en videos cortos y los chollos con altos descuentos llaman mucho la atencion. recomiendo mostrar ofertas de articulos llamativos en el instagram de la casa para enganchar con descuentos fuertes.",
-   "h": "publicar una oferta de un producto visualmente llamativo con gran descuento",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    },
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de impacto por restricciones de riego",
+   "d": "Una web interactiva para agricultores que calcula mermas por cierres de canales y bocatomas de agua. La plata entra con avisos automáticos y enlaces de afiliados a herramientas de medición. Solo hay que actualizar las fórmulas cuando cambie la normativa oficial.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Videojuego web sobre gestión de tranques",
+   "d": "Un juego simple de navegador donde se equilibra el nivel de agua en embalses ante sequías extremas. Se financia con anuncios en pantalla y descargas de una versión extra con más niveles. Funciona solo y no requiere atención al usuario.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Videos cortos animados sobre cuidado de agua",
+   "d": "Cuentos breves con personajes dibujados que explican cómo funciona el suministro hídrico y la seguridad de los embalses. Se monetiza solo mediante publicidad en plataformas de video y menciones de marcas integradas, sin hablar con nadie.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de huella hídrica para riego",
    "d": "Ayuda a personas que cuidan plantas en casa a calcular cuánta agua usar según el clima. Funciona como web simple y genera algo de plata mediante publicidad automática.",
@@ -726,24 +748,6 @@
   {
    "t": "Directorio web de mantención preventiva casera",
    "d": "Guía práctica con pasos sencillos para mantener equipos críticos como bombas de agua o calefactores antiguos. Se monetiza mediante anuncios automáticos, ayudando a evitar fallas técnicas en momentos donde no hay soporte técnico disponible.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de raciones por escasez de agua",
-   "d": "Ayuda a familias chilenas a racionar el agua potable almacenada tras cortes imprevistos en la zona. Funciona sola en la web ingresando litros y personas, y puede generar ingresos mediante publicidad contextual o donaciones.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Simulador de costos para riego en huertos",
-   "d": "Permite a pequeños agricultores calcular el gasto exacto y la optimización del agua disponible según la normativa vigente. Es una página estática sin backend que monetiza con anuncios de insumos agrícolas.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Generador de carteles de emergencia para comunidades",
-   "d": "Crea avisos listos para imprimir sobre cortes de suministro o alertas locales para juntas de vecinos. Es una herramienta web gratuita que se sostiene mediante publicidad digital en la misma página.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
