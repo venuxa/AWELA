@@ -368,7 +368,7 @@ def buscar_productos():
                     v = min(v, key=lambda x: float(x['price'])); a, h = round(float(v['compare_at_price'])), round(float(v['price'])); pct = round(100 - h / a * 100)
                     if 30 <= pct <= 80 and 2990 <= h <= 90000:
                         t_ = re.sub(r'\s+', ' ', re.sub(r'[Zz]apatillas?|\b\w*\d{5,}\w*\b|[()|]', ' ', p['title'])).strip(' -,')
-                        c.append({'dias': list(range(7)), 'monto': clp(h), 'antes': clp(a), 'pct': pct, 'quien': tienda, 'donde': nombre_corto(t_), 'nota': 'Revise tallas y despacho' if tipo == 'zapatillas' else 'Revise stock y despacho', 'hasta': HOY, 'sf': 1, 'u': f'{base}/products/{p["handle"]}'})
+                        c.append({'dias': list(range(7)), 'monto': clp(h), 'antes': clp(a), 'pct': pct, 'quien': tienda, 'donde': nombre_corto(t_), 'nota': 'Revise tallas y despacho' if tipo == 'zapatillas' else 'Revise stock y despacho', 'hasta': HOY, 'sf': 1, 'u': f'{base}/products/{p["handle"]}', 'img': ((v.get('featured_image') or (p.get('images') or [{}])[0]) or {}).get('src', '')})
                 c = list({x['donde']: x for x in c}.values()); c.sort(key=lambda x: (not re.search(r'(?i)puma|adidas|converse|vans|new balance|nike|fila|reebok|skechers', x['donde']) if tipo == 'zapatillas' else 0, -x['pct'])); c = c[:18]
                 k = 1 if len(l) > 1 else 3
                 r[tipo] += [c[(n * k + i) % len(c)] for i in range(min(k, len(c)))]
@@ -444,13 +444,32 @@ def estrellas(n, cx, y, r, ide):
     return o
 
 
+def foto(url):
+    """La foto de la tienda, lista para meter en la imagen. Si no baja, queda el dibujo."""
+    if not url:
+        return ''
+    try:
+        c, m = pedir(url + ('&' if '?' in url else '?') + 'width=1000')
+        if c[:3] == b'\xff\xd8\xff' or c[:4] == b'\x89PNG' or c[8:12] == b'WEBP':
+            return f'data:{"image/jpeg" if c[:1] == b"\xff" else "image/png" if c[:1] == b"\x89" else "image/webp"};base64,' + base64.b64encode(c).decode()
+        print('  foto con formato raro:', m)
+    except Exception as x:
+        print('  no bajo la foto:', type(x).__name__, x)
+    return ''
+
+
 def dato(tipo, f, l):
     """Un solo dato por imagen: dibujo, nombre y numero. Lo demas va en la carpeta."""
     x = l[0]; m = x['donde'].split(',')[0]; W = 860; cabe = lambda s, z, w=W: min(z, w / max(1, len(s)) / .62); c = lambda s, y, z, k=INK, n=True: t(s, 540, y, cabe(s, z), k, 'middle', negrita=n)
     g = re.search(r'\$[\d.]+|\d+%|\d+x\d+|GRATIS', x['monto']); a, n, d = (x['monto'][:g.start()].strip(' ,'), g[0], x['monto'][g.end():].strip(' ,')) if g else ('', '', x['monto'])
-    y0, y1 = 640, 1560 + (90 if x.get('cupon') else 170 if x.get('nota5') else 0)
-    o = fondo(1080, 1920, '#F6C65B', '#EDB53C') + papel(70, 1010, y0, y1) + f'<circle cx="540" cy="450" r="290" fill="#FFF6E6" stroke="#D21F4B" stroke-width="14"/>' + icono(tipo, 540 - 205, 450 - 205, 410)
-    ls = parte_texto(m.upper(), 13)[:2]; y = y0 + 250 - (40 if len(ls) > 1 else 0); z = min(cabe(s, 120) for s in ls)
+    y0, y1 = 640, 1560 + (60 if x.get('img') else 0) + (90 if x.get('cupon') else 170 if x.get('nota5') else 0)
+    o = fondo(1080, 1920, '#F6C65B', '#EDB53C') + papel(70, 1010, y0, y1)
+    im = foto(x.get('img'))
+    if im:
+        o += f'<clipPath id="fo"><rect x="170" y="110" width="740" height="670" rx="44"/></clipPath><rect x="170" y="110" width="740" height="670" rx="44" fill="#fff"/><image href="{im}" x="170" y="110" width="740" height="670" preserveAspectRatio="xMidYMid meet" clip-path="url(#fo)"/><rect x="170" y="110" width="740" height="670" rx="44" fill="none" stroke="#D21F4B" stroke-width="14"/>'
+    else:
+        o += f'<circle cx="540" cy="450" r="290" fill="#FFF6E6" stroke="#D21F4B" stroke-width="14"/>' + icono(tipo, 540 - 205, 450 - 205, 410)
+    ls = parte_texto(m.upper(), 13)[:2]; y = y0 + 250 - (40 if len(ls) > 1 and not x.get('img') else 0); z = min(cabe(s, 120) for s in ls)
     for s in ls:
         o += t(s, 540, y, z, '#D21F4B', 'middle'); y += z * .98
     y -= z * .98
@@ -475,7 +494,7 @@ def dato(tipo, f, l):
     pie = f'Visto el {p(HOY if tipo == "juegos" else x["rev"])}. Mire las condiciones.' if x.get('sf') else ('Hoy' if tipo == 'juegos' and x['hasta'] == HOY else f'{DIAS[f.weekday()]} {f.day}/{f.month}. Vale hasta el {p(x["hasta"])}')
     if tipo == 'juegos' and n == 'GRATIS':
         pie = x['nota']
-    return (1080, 1920, o + c(pie, y1 - 42, 34, '#5b4b52', False) + (f'<g transform="rotate(-10 215 300)"><circle cx="215" cy="300" r="135" fill="#D21F4B" stroke="#1a171d" stroke-width="8"/>' + t(f'-{x["pct"]}%', 215, 328, 88, '#FFF6E6', 'middle') + '</g>' if x.get('pct') else '') + sello(770, 120, 250))
+    return (1080, 1920, o + c(pie, y1 - 42, 34, '#5b4b52', False) + (f'<g transform="rotate(-10 215 300)"><circle cx="215" cy="300" r="135" fill="#D21F4B" stroke="#1a171d" stroke-width="8"/>' + t(f'-{x["pct"]}%', 215, 328, 88, '#FFF6E6', 'middle') + '</g>' if x.get('pct') else '') + sello(790 if im else 770, 60 if im else 120, 250))
 
 
 ARRANQUE = [
