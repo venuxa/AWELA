@@ -10,6 +10,7 @@ AHORA = datetime.datetime.now(ZoneInfo('America/Santiago')); HOY = AHORA.date().
 LINEA = re.compile(r'^(\d{4}-\d\d-\d\d)-([a-z]+) (dato-([a-z]+)-([01])([bc]?)\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')
 
 RUTA = re.compile(r'^(\d{4}-\d\d-\d\d)-(ruta[a-j]) (cumple-h\d\d?\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')  # la ruta del cumpleanos, el dia 1
+REEL = re.compile(r'^(\d{4}-\d\d-\d\d)-(reel) (reel-0\.mp4) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')  # el reel de datos utiles, a las 17:30
 
 
 def corre(*a, bien=True):
@@ -51,7 +52,7 @@ def recibe(d):
             continue
         van, no = 0, 0
         for s in q['body'].splitlines():
-            m, r = LINEA.match(s.strip()), RUTA.match(s.strip())
+            m, r = LINEA.match(s.strip()), RUTA.match(s.strip()) or REEL.match(s.strip())
             if m:
                 f, tipo, img, t2, _, x2, huella, f2, h = m.groups()
             elif r:
@@ -64,8 +65,8 @@ def recibe(d):
             b = imagen(img, huella)
             if not b:
                 no += 1; continue
-            DIR.mkdir(exist_ok=True); (DIR / f'{ide}-{huella[:8]}.jpg').write_bytes(b)
-            d['l'].append({'id': ide, 'i': f'cola/{ide}-{huella[:8]}.jpg', 'f': f, 'h': h, 'e': 'lista'}); van += 1
+            ex = img.rsplit('.', 1)[1]; DIR.mkdir(exist_ok=True); (DIR / f'{ide}-{huella[:8]}.{ex}').write_bytes(b)
+            d['l'].append({'id': ide, 'i': f'cola/{ide}-{huella[:8]}.{ex}', 'f': f, 'h': h, 'e': 'lista'}); van += 1
         guarda(d, 'Historias aprobadas')
         txt = f'Quedaron {van} en la fila.' + (f' {no} no entraron porque ya estaban o cambiaron: apruébalas de nuevo en la carpeta.' if no else '') + ('' if TOKEN else ' Falta conectar Instagram, así que todavía no se publican.')
         gh('issue', 'close', str(q['number']), '--comment', txt)
@@ -108,6 +109,23 @@ def avisa(titulo, texto, etiqueta):
     gh('issue', 'create', '--title', titulo, '--body', f'@{DUENA} {texto}', '--label', etiqueta)
 
 
+def sube_reel(yo, p, web):
+    """El video se manda entero a Instagram. Si esa via no esta, se le da la direccion publica. El texto viene guardado dentro del video."""
+    b = p.read_bytes(); i = b.rfind(b'freeAWELA'); q = json.loads(b[i + 9:].decode())
+    if q.get('f') != HOY:
+        raise RuntimeError('el reel es de otro dia')
+    base = {'media_type': 'REELS', 'caption': q['t'][:2100], 'share_to_feed': True}
+    try:
+        c = pide(f'/{yo}/media', {**base, 'upload_type': 'resumable'})
+        r = urllib.request.Request(c.get('uri') or f'https://rupload.facebook.com/ig-api-upload/v26.0/{c["id"]}', data=b, headers={'Authorization': 'OAuth ' + TOKEN, 'offset': '0', 'file_size': str(len(b)), 'Content-Type': 'application/octet-stream'})
+        with urllib.request.urlopen(r, timeout=180) as f:
+            if json.loads(f.read()).get('success'):
+                return c['id']
+    except (RuntimeError, OSError, KeyError, ValueError) as e:
+        print('El envio directo no resulto:', type(e).__name__)
+    return pide(f'/{yo}/media', {**base, 'video_url': web})['id']
+
+
 def publica(d):
     for x in d['l']:
         if x['e'] == 'enviando':
@@ -127,14 +145,15 @@ def publica(d):
     for x in toca:
         try:
             base = f'https://raw.githubusercontent.com/{REPO}/{corre("git", "rev-parse", "HEAD").decode().strip()}/'
-            c = pide(f'/{yo}/media', {'image_url': base + x['i'], 'media_type': 'STORIES'})['id']
-            for _ in range(12):
+            reel = x['i'].endswith('.mp4')
+            c = sube_reel(yo, AQUI / x['i'], base + x['i']) if reel else pide(f'/{yo}/media', {'image_url': base + x['i'], 'media_type': 'STORIES'})['id']
+            for _ in range(48 if reel else 12):
                 e = pide(f'/{c}?fields=status_code').get('status_code')
                 if e in ('FINISHED', 'ERROR', 'EXPIRED'):
                     break
                 time.sleep(5)
             if e != 'FINISHED':
-                raise RuntimeError('Instagram no pudo preparar la imagen')
+                raise RuntimeError('Instagram no pudo preparar ' + ('el reel' if reel else 'la imagen'))
             # se anota antes de publicar: si algo se corta, nunca se sube dos veces
             x['e'] = 'enviando'; guarda(d, 'Subiendo una historia')
         except RuntimeError as err:
@@ -192,7 +211,7 @@ def main():
     d['ig'] = bool(TOKEN)
     h = d.setdefault('hist', {})
     vie = (AHORA.date() - datetime.timedelta(days=3)).isoformat(); d['l'] = [x for x in d['l'] if x['f'] >= vie]; hay = {x['i'] for x in d['l']}
-    for p in DIR.glob('*.jpg') if DIR.exists() else []:
+    for p in [*DIR.glob('*.jpg'), *DIR.glob('*.mp4')] if DIR.exists() else []:
         if f'cola/{p.name}' not in hay:
             p.unlink()
     if TOKEN and os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
