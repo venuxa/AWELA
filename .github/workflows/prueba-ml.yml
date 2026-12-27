@@ -1,0 +1,13 @@
+name: Prueba ML
+on:
+  push:
+    branches: [prueba-ml]
+permissions:
+  contents: read
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prueba_ml.py
