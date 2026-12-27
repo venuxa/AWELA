@@ -38,12 +38,12 @@
     "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
    },
    {
-    "t": "Aplicación de pago n° 4 en Chile: BerryFilm - Korean Style Cam",
-    "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
+    "t": "Aplicación de pago n° 4 en Chile: AnkiMobile Flashcards",
+    "u": "https://apps.apple.com/cl/app/ankimobile-flashcards/id373493387"
    },
    {
-    "t": "Aplicación de pago n° 5 en Chile: AnkiMobile Flashcards",
-    "u": "https://apps.apple.com/cl/app/ankimobile-flashcards/id373493387"
+    "t": "Aplicación de pago n° 5 en Chile: BerryFilm - Korean Style Cam",
+    "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
    },
    {
     "t": "Aplicación de pago n° 6 en Chile: Face Witness",
@@ -70,8 +70,8 @@
     "u": "https://apps.apple.com/cl/app/mercado-libre-compras-online/id463624852"
    },
    {
-    "t": "Aplicación gratis n° 6 en Chile: Go Jet: Rent E-Bike & Scooters",
-    "u": "https://apps.apple.com/cl/app/go-jet-rent-e-bike-scooters/id6747077366"
+    "t": "Aplicación gratis n° 6 en Chile: Airbnb",
+    "u": "https://apps.apple.com/cl/app/airbnb/id401626263"
    }
   ],
   "pegas": [
@@ -920,7 +920,7 @@
   "2026-12-27": {
    "ali": 0,
    "meli": 5,
-   "beni": 22
+   "beni": 30
   }
  }
 }
