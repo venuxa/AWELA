@@ -129,6 +129,38 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T09:16:55Z",
+   "de": "mkt",
+   "f": "2026-12-27T09:16:55Z",
+   "t": "exito de articulos disenados para videos cortos",
+   "x": "las pistas muestran que los articulos muy llamativos triunfan porque sirven perfecto para registros breves en redes. conviene mostrar articulos fotogenicos de la casa con la personaje dibujada para captar la atencion al instante.",
+   "h": "dibujar a la personaje recomendando un articulo rosa",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T09:16:55Z",
+   "de": "pegas",
+   "f": "2026-12-27T09:16:55Z",
+   "t": "exito rotundo de plataformas moviles de miniseries y drama",
+   "x": "el listado de aplicaciones revela que las plataformas de entretenimiento corto lideran las preferencias en chile. se podria programar una aplicacion chica estilo minidrama interactivo para la oficina virtual.",
+   "h": "esbozar la interfaz de una miniserie para celular",
+   "s": [
+    {
+     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
+     "u": "https://apps.apple.com/cl/app/reelshort-miniseries-ya/id1636235979"
+    },
+    {
+     "t": "Aplicación gratis n° 2 en Chile: BlinkDrama - Minidramas HD",
+     "u": "https://apps.apple.com/cl/app/blinkdrama-minidramas-hd/id6768593043"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T09:02:13Z",
    "de": "mkt",
    "f": "2026-12-27T09:02:13Z",
@@ -527,42 +559,28 @@
      "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T06:34:33Z",
-   "de": "mkt",
-   "f": "2026-12-27T06:34:33Z",
-   "t": "Aprovechar productos rosas virales y chollos navideños",
-   "x": "Vimos que los artículos rosas triunfan porque se lucen en videos cortos y que hay superventas con grandes rebajas previos a Navidad. Para la cuenta de Instagram, recomiendo mostrar estos productos llamativos con ofertas fuertes para captar la atención de inmediato.",
-   "h": "Diseñar la gráfica de un producto rosa con descuento alto para el personaje.",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    },
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T06:34:33Z",
-   "de": "pegas",
-   "f": "2026-12-27T06:34:33Z",
-   "t": "Oportunidad en apps de mapas y transporte",
-   "x": "Las pistas muestran que las aplicaciones de pago incluyen herramientas de transporte local y metros como el de Río de Janeiro. Hay una necesidad clara de organizar recorridos y movilidad en apps chicas, ideal para desarrollar una solución sencilla en la oficina virtual.",
-   "h": "Definir las funciones básicas para una app chica de rutas y transporte.",
-   "s": [
-    {
-     "t": "Aplicación de pago n° 6 en Chile: Rio de Janeiro Metro",
-     "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de autonomía con baterías portátiles",
+   "d": "Ayuda a personas a estimar cuántas horas durarán sus dispositivos durante cortes de luz, ingresando el consumo de cada equipo. Se financia mediante publicidad automatizada o enlaces de afiliados a productos de energía.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Guía de cultivo para huertos urbanos pequeños",
+   "d": "Entrega consejos sobre qué plantas resisten mejor en espacios reducidos o con poco riego para autoconsumo. Genera ingresos a través de recomendaciones de semillas y herramientas de jardinería.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Comparador de precios para canasta básica familiar",
+   "d": "Permite listar productos esenciales para monitorear variaciones de precios entre marcas y formatos, ayudando a planificar el presupuesto mensual de las familias. Se sostiene con anuncios automáticos insertados en la web.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de costos para reparar artefactos",
    "d": "Ayuda a cotizar si sale a cuenta arreglar electrodomésticos viejos en vez de botarlos. Funciona con tablas automáticas de precios de repuestos y mano de obra para ahorrar dinero en casa.",
@@ -686,24 +704,6 @@
   {
    "t": "Calculadora de eficiencia para calefacción económica",
    "d": "Permite calcular cuánto calor se pierde por ventanas y puertas, sugiriendo mejoras caseras baratas según la zona del país. Se mantiene con publicidad y sirve para personas que buscan evitar gastos excesivos en invierno.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Simulador de repuestos para equipos antiguos",
-   "d": "Ayuda a talleres y personas comunes en Chile a saber si vale la pena arreglar un equipo viejo o comprar uno nuevo, reduciendo la basura electrónica. Monetiza con enlaces de afiliados a tiendas de repuestos.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Generador de avisos para juntas de vecinos",
-   "d": "Permite crear carteles claros y listos para imprimir sobre cortes programados o reuniones de comunidad en Chile. Es útil para dirigentes vecinales que no saben diseñar. Monetiza con descargas de plantillas en PDF con diseños más llamativos.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de consumo eléctrico para invierno",
-   "d": "Ayuda a familias en Chile a estimar cuánto subirá la cuenta de luz al usar estufas y calefactores según la potencia. Sirve para prevenir sorpresas a fin de mes. Monetiza con publicidad contextual de marcas de aislación térmica.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
@@ -867,5 +867,12 @@
     "img": "https://cdn.shopify.com/s/files/1/0035/7695/4978/files/HTC17L.jpg?v=1781727598"
    }
   ]
+ },
+ "rend": {
+  "2026-12-27": {
+   "ali": 0,
+   "meli": 5,
+   "beni": 22
+  }
  }
 }
