@@ -324,6 +324,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Directorio web de centros veterinarios solidarios",
+   "d": "Ayuda a dueños de mascotas a encontrar clínicas con atención económica o gratuita en su comuna. Se monetiza cobrando a veterinarias por destacar su información de contacto o sumando donaciones voluntarias.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Buscador de ferreterías abiertas y stock",
+   "d": "Permite ubicar ferreterías cercanas y consultar disponibilidad de herramientas para reparaciones urgentes en el hogar. Se financia con suscripciones mensuales para que los negocios locales aparezcan primero en las búsquedas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Mapa web de puntos de reciclaje electrónicos",
+   "d": "Orienta a vecinos sobre dónde desechar computadores y celulares viejos de forma segura en su sector. Genera ingresos mediante convenios con empresas de reciclaje que necesitan atraer material tecnológico.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Mapa web de ferias libres cercanas",
    "d": "Ayuda a vecinos a encontrar ferias libres y sus días de funcionamiento según su comuna. Se monetiza mediante pequeños aportes voluntarios de feriantes para destacar sus puestos en la plataforma.",
    "o": "Encontrada el 27/12",
