@@ -722,5 +722,370 @@
    "hasta": "2026-12-31",
    "u": "https://abastible.cl/gas-cilindro/convenios-y-beneficios/caja-los-andes/"
   }
+ ],
+ "cuponera": [
+  {
+   "dias": [
+    0
+   ],
+   "monto": "40%",
+   "quien": "Crédito Cencosud Scotiabank",
+   "donde": "Burger King",
+   "nota": "Tope $15.000. En caja",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/comercio/burger-king"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "40%",
+   "quien": "CMR Falabella",
+   "donde": "McDonald's",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "40%",
+   "quien": "CMR Falabella",
+   "donde": "Doggis",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/club/banco-falabella"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "30%",
+   "quien": "Lider Bci",
+   "donde": "Papa John's",
+   "nota": "Con cupón",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "30%",
+   "quien": "Banco de Chile",
+   "donde": "Wendy's",
+   "nota": "Solo en el local",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40%",
+   "quien": "Crédito Banco Ripley",
+   "donde": "Burger King",
+   "nota": "Tope $15.000. Desde $3.500",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/comercio/burger-king"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40%",
+   "quien": "Crédito Bci y Lider Bci",
+   "donde": "McDonald's",
+   "nota": "Con la app",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40%",
+   "quien": "CMR Falabella",
+   "donde": "Papa John's",
+   "nota": "Por internet",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40%",
+   "quien": "Banco de Chile",
+   "donde": "Domino's",
+   "nota": "Local o internet",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40%",
+   "quien": "Crédito Lider Bci",
+   "donde": "Burger King",
+   "nota": "Tope $7.000. En caja",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/comercio/burger-king"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40%",
+   "quien": "Cencosud Scotiabank",
+   "donde": "McDonald's",
+   "nota": "Con la app, sin tope",
+   "hasta": "2026-12-31",
+   "u": "https://www.tarjetacencosud.cl/publico/beneficios/landing/mcdonalds"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40%",
+   "quien": "Crédito Machbank",
+   "donde": "Papa John's",
+   "nota": "Desde $20.000",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40%",
+   "quien": "CMR Falabella",
+   "donde": "Domino's",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/club/banco-falabella"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40%",
+   "quien": "Banco de Chile",
+   "donde": "Doggis y Juan Maestro",
+   "nota": "App o tótem",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "40%",
+   "quien": "Banco Santander",
+   "donde": "Burger King",
+   "nota": "Tope $15.000. En caja",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/comercio/burger-king"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "Hasta 40%",
+   "quien": "Copec Pay",
+   "donde": "Papa John's",
+   "nota": "Por internet",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "50%",
+   "quien": "Bci",
+   "donde": "Starbucks",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/club/bci"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "30%",
+   "quien": "Banco de Chile",
+   "donde": "KFC",
+   "nota": "Solo en el local",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "40%",
+   "quien": "BancoEstado y CuentaRUT",
+   "donde": "Burger King",
+   "nota": "Tope $10.000. En caja",
+   "hasta": "2026-12-27",
+   "u": "https://descuentos.cl/comercio/burger-king"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "40%",
+   "quien": "Clientes Entel",
+   "donde": "Domino's",
+   "nota": "Con cupón",
+   "hasta": "2026-12-27",
+   "u": "https://descuentos.cl/categoria/restaurantes"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "25%",
+   "quien": "Cencosud y Security",
+   "donde": "Papa John's",
+   "nota": "Por internet",
+   "hasta": "2026-12-27",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "$10.000",
+   "quien": "Cencosud Scotiabank",
+   "donde": "Rappi",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/rappi",
+   "app": 1
+  },
+  {
+   "dias": [
+    2,
+    3
+   ],
+   "monto": "$5.000",
+   "quien": "Copec Pay",
+   "donde": "Rappi",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/rappi",
+   "app": 1
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40%",
+   "quien": "Crédito Santander",
+   "donde": "PedidosYa Market",
+   "nota": "Tope $10.000. Uno al mes",
+   "hasta": "2026-12-31",
+   "u": "https://www.radarcupon.cl/tienda/pedidosya.com",
+   "app": 1
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30%",
+   "quien": "Crédito Banco BICE",
+   "donde": "Rappi",
+   "nota": "Tope $6.000",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/rappi/",
+   "app": 1,
+   "cupon": "BSRAPPIDIC26"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30%",
+   "quien": "Crédito Banco BICE",
+   "donde": "PedidosYa",
+   "nota": "Tope $6.000",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/pedidosya/",
+   "app": 1,
+   "cupon": "BSPEYADIC26"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30%",
+   "quien": "BancoEstado, no CuentaRUT",
+   "donde": "PedidosYa, restaurantes",
+   "nota": "Tope $5.000",
+   "hasta": "2026-12-31",
+   "u": "https://descuentos.cl/comercio/pedidosya",
+   "app": 1,
+   "cupon": "BEPEYA1226"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "50%",
+   "quien": "Tarjeta Lider Bci",
+   "donde": "Rappi, primera compra",
+   "nota": "Tope $6.500. Desde $12.000",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/rappi/",
+   "app": 1,
+   "cupon": "HOLALIDERBCI"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30%",
+   "quien": "Banco de Chile",
+   "donde": "PedidosYa Market",
+   "nota": "Tope $5.000. Uno al mes",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/pedidosya/",
+   "app": 1,
+   "cupon": "BCHPEYA1226"
+  }
  ]
 }

@@ -11,13 +11,14 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency:
   group: publicar
 jobs:
   historias:
     if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Aprobadas'))
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
         with:

@@ -10,7 +10,7 @@ AHORA = datetime.datetime.now(ZoneInfo('America/Santiago')); HOY = AHORA.date().
 LINEA = re.compile(r'^(\d{4}-\d\d-\d\d)-([a-z]+) (dato-([a-z]+)-([01])([bc]?)\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')
 
 RUTA = re.compile(r'^(\d{4}-\d\d-\d\d)-(ruta[a-j]) (cumple-h\d\d?\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')  # la ruta del cumpleanos, el dia 1
-REEL = re.compile(r'^(\d{4}-\d\d-\d\d)-(reel) (reel-0\.mp4) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')  # el reel de datos utiles, a las 17:30
+REEL = re.compile(r'^(\d{4}-\d\d-\d\d)-(reel) (reel-0\.mp4) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)(?: \d{5,25})?$')  # el reel de datos utiles, a las 17:30
 
 
 def corre(*a, bien=True):
@@ -66,7 +66,7 @@ def recibe(d):
             if not b:
                 no += 1; continue
             ex = img.rsplit('.', 1)[1]; DIR.mkdir(exist_ok=True); (DIR / f'{ide}-{huella[:8]}.{ex}').write_bytes(b)
-            d['l'].append({'id': ide, 'i': f'cola/{ide}-{huella[:8]}.{ex}', 'f': f, 'h': h, 'e': 'lista'}); van += 1
+            d['l'].append({'id': ide, 'i': f'cola/{ide}-{huella[:8]}.{ex}', 'f': f, 'h': h, 'e': 'lista', **({'mu': s.split()[5]} if len(s.split()) > 5 else {})}); van += 1
         guarda(d, 'Historias aprobadas')
         txt = f'Quedaron {van} en la fila.' + (f' {no} no entraron porque ya estaban o cambiaron: apruébalas de nuevo en la carpeta.' if no else '') + ('' if TOKEN else ' Falta conectar Instagram, así que todavía no se publican.')
         gh('issue', 'close', str(q['number']), '--comment', txt)
@@ -109,12 +109,14 @@ def avisa(titulo, texto, etiqueta):
     gh('issue', 'create', '--title', titulo, '--body', f'@{DUENA} {texto}', '--label', etiqueta)
 
 
-def sube_reel(yo, p, web):
+def sube_reel(yo, p, web, musica=''):
     """El video se manda entero a Instagram. Si esa via no esta, se le da la direccion publica. El texto viene guardado dentro del video."""
     b = p.read_bytes(); i = b.rfind(b'freeAWELA'); q = json.loads(b[i + 9:].decode())
     if q.get('f') != HOY:
         raise RuntimeError('el reel es de otro dia')
     base = {'media_type': 'REELS', 'caption': q['t'][:2100], 'share_to_feed': True}
+    if musica:  # catalogo oficial de Instagram para terceros; el video va sin sonido propio
+        base['audio_configuration'] = json.dumps({'audio_id': musica, 'audio_volume': 100, 'video_volume': 1})
     try:
         c = pide(f'/{yo}/media', {**base, 'upload_type': 'resumable'})
         r = urllib.request.Request(c.get('uri') or f'https://rupload.facebook.com/ig-api-upload/v26.0/{c["id"]}', data=b, headers={'Authorization': 'OAuth ' + TOKEN, 'offset': '0', 'file_size': str(len(b)), 'Content-Type': 'application/octet-stream'})
@@ -124,6 +126,44 @@ def sube_reel(yo, p, web):
     except (RuntimeError, OSError, KeyError, ValueError) as e:
         print('El envio directo no resulto:', type(e).__name__)
     return pide(f'/{yo}/media', {**base, 'video_url': web})['id']
+
+
+def espera(c, n=48):
+    for _ in range(n):
+        e = pide(f'/{c}?fields=status_code').get('status_code')
+        if e in ('FINISHED', 'ERROR', 'EXPIRED'):
+            return e
+        time.sleep(5)
+
+
+def reel_listo(x, yo, base):
+    """Con la cancion elegida; si Instagram la rechaza, el mismo video sin musica."""
+    if x.get('mu'):
+        try:
+            c = sube_reel(yo, AQUI / x['i'], base + x['i'], x['mu'])
+            if espera(c) == 'FINISHED':
+                return c
+        except RuntimeError as e:
+            print('Instagram no acepto la cancion:', str(e)[:150])
+        x['sm'] = 1
+    c = sube_reel(yo, AQUI / x['i'], base + x['i']); espera(c); return c
+
+
+def musica(d):
+    """Una vez al dia, la musica en tendencia que Instagram autoriza para usar desde aqui."""
+    if not TOKEN or (d.get('mus') or {}).get('f') == HOY:
+        return
+    try:
+        l = pide(f'/ig_audio?audio_type=music&user_id={cuenta()}').get('data') or []
+        l = [{'id': str(q['audio_id']), 't': str(q.get('title') or '')[:60], 'a': str(q.get('display_artist') or '')[:40], 'p': str(q.get('on_platform_audio_preview_link') or '')} for q in l if str(q.get('audio_id', '')).isdigit() and q.get('title')]
+        for q in l:
+            if not q['p'].startswith('https://www.instagram.com/'):
+                q['p'] = ''
+        if l:
+            d['mus'] = {'f': HOY, 'l': l[:20]}
+        print('Musica en tendencia:', len(l))
+    except Exception as e:
+        print('Sin musica:', str(e)[:200])
 
 
 def publica(d):
@@ -146,8 +186,8 @@ def publica(d):
         try:
             base = f'https://raw.githubusercontent.com/{REPO}/{corre("git", "rev-parse", "HEAD").decode().strip()}/'
             reel = x['i'].endswith('.mp4')
-            c = sube_reel(yo, AQUI / x['i'], base + x['i']) if reel else pide(f'/{yo}/media', {'image_url': base + x['i'], 'media_type': 'STORIES'})['id']
-            for _ in range(48 if reel else 12):
+            c = reel_listo(x, yo, base) if reel else pide(f'/{yo}/media', {'image_url': base + x['i'], 'media_type': 'STORIES'})['id']
+            for _ in range(1 if reel else 12):
                 e = pide(f'/{c}?fields=status_code').get('status_code')
                 if e in ('FINISHED', 'ERROR', 'EXPIRED'):
                     break
@@ -219,7 +259,7 @@ def main():
             print('Cuenta encontrada, cupo:', pide(f'/{cuenta()}/content_publishing_limit?fields=quota_usage,config').get('data'), API[0])
         except RuntimeError as x:
             print('PRUEBA DE CONEXION:', x)
-    recibe(d); publica(d); con_link(d); mide(d)
+    recibe(d); publica(d); con_link(d); mide(d); musica(d)
     for f in {x['f'] for x in d['l']}:
         n = sum(x['e'] == 'publicada' for x in d['l'] if x['f'] == f)
         if n:
@@ -229,5 +269,41 @@ def main():
     print({e: sum(x['e'] == e for x in d['l']) for e in {x['e'] for x in d['l']}} or 'Fila vacía', 'Instagram conectado' if TOKEN else 'Sin clave de Instagram')
 
 
+def proxima(d, links, ahora):
+    """Lo que viene: historias aprobadas y avisos con link, dentro de las proximas 14 horas."""
+    hora = lambda f, h: datetime.datetime.fromisoformat(f'{f}T{h}').replace(tzinfo=ahora.tzinfo)
+    l = [hora(x['f'], x['h']) for x in d.get('l', []) if x['e'] == 'lista' and x['f'] >= ahora.date().isoformat()]
+    if links.get('f') == ahora.date().isoformat():
+        l += [q for h in {o['h'] for o in links.get('l', [])} if f'{links["f"]} {h}' not in d.get('avisos', []) and (q := hora(links['f'], h)) > ahora]
+    return min((q for q in l if q <= ahora + datetime.timedelta(hours=14)), default=None)
+
+
+def guardia(tope=5.3 * 3600):
+    """GitHub despierta esta tarea cuando puede, a veces con horas de atraso. Por eso, si hay algo en la fila, espera aqui y lo sube a su hora."""
+    lee = lambda p: json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+    ini = time.monotonic(); una = lambda: subprocess.run([sys.executable, str(AQUI / 'publicar.py'), 'una'], cwd=AQUI).returncode
+    if una():
+        raise SystemExit(1)
+    otra = 0
+    while True:
+        ahora = datetime.datetime.now(ZoneInfo('America/Santiago')); q = proxima(lee(COLA), lee(AQUI / 'hoy' / 'links.json'), ahora)
+        if not q:
+            print('Nada por esperar.'); return
+        if time.monotonic() - ini > tope:
+            print('Sigue otra guardia.', flush=True); gh('workflow', 'run', 'publicar.yml', '--ref', os.environ.get('GITHUB_REF_NAME', 'main')); return
+        if q <= ahora and time.monotonic() >= otra:
+            otra = time.monotonic() + 600  # si no resulto, se prueba de nuevo en 10 minutos, no antes
+        else:
+            falta = (q - ahora).total_seconds(); time.sleep(max(1, min(45, falta)) if falta > 0 else 45)
+            try:
+                if not any(i['title'].startswith('Aprobadas') for i in json.loads(gh('issue', 'list', '--state', 'open', '--author', DUENA, '--limit', '30', '--json', 'title'))):
+                    continue
+            except (subprocess.CalledProcessError, ValueError):
+                continue
+        corre('git', 'pull', '--rebase', '-q', bien=False)
+        if una():
+            raise SystemExit(1)
+
+
 if __name__ == '__main__':
-    main()
+    main() if 'una' in sys.argv[1:] else guardia()
