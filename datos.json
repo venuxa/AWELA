@@ -133,6 +133,38 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T06:34:33Z",
+   "de": "mkt",
+   "f": "2026-12-27T06:34:33Z",
+   "t": "Aprovechar productos rosas virales y chollos navideños",
+   "x": "Vimos que los artículos rosas triunfan porque se lucen en videos cortos y que hay superventas con grandes rebajas previos a Navidad. Para la cuenta de Instagram, recomiendo mostrar estos productos llamativos con ofertas fuertes para captar la atención de inmediato.",
+   "h": "Diseñar la gráfica de un producto rosa con descuento alto para el personaje.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T06:34:33Z",
+   "de": "pegas",
+   "f": "2026-12-27T06:34:33Z",
+   "t": "Oportunidad en apps de mapas y transporte",
+   "x": "Las pistas muestran que las aplicaciones de pago incluyen herramientas de transporte local y metros como el de Río de Janeiro. Hay una necesidad clara de organizar recorridos y movilidad en apps chicas, ideal para desarrollar una solución sencilla en la oficina virtual.",
+   "h": "Definir las funciones básicas para una app chica de rutas y transporte.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 6 en Chile: Rio de Janeiro Metro",
+     "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T06:27:35Z",
    "de": "mkt",
    "f": "2026-12-27T06:27:35Z",
@@ -492,6 +524,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Calculadora de huerta segura según agua",
+   "d": "Ayuda a pequeños horticultores a saber si el agua de su zona sirve para regar verduras. Funciona sola en una página web y se monetiza con publicidad automática o donaciones.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Simulador web de costos de calefacción",
+   "d": "Permite calcular el gasto mensual en calefacción según la zona y el tipo de estufa para familias chilenas. Es una herramienta estática y gratuita que genera ingresos con anuncios.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Directorio web de postulaciones a empleo remoto",
+   "d": "Reúne ofertas de trabajo internacional en español para gente que busca sueldos altos desde su casa. Funciona sin interacción humana y se financia con avisos destacados.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Calculadora de riego seguro por calidad de agua",
    "d": "Ayuda a pequeños agricultores a verificar si el agua de su zona cumple con la norma de metales para regar. Funciona sola en la web y se monetiza con donaciones o publicidad de asesorías.",
    "o": "Encontrada el 27/12",
@@ -614,24 +664,6 @@
   {
    "t": "Calculadora de consumo eléctrico por artefacto",
    "d": "Ayuda a familias a estimar el gasto de luz de sus electrodomésticos para reducir la cuenta a fin de mes. Se sustenta con enlaces de afiliados a productos de bajo consumo.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Directorio web de reciclaje de pilas",
-   "d": "Ayuda a vecinos a encontrar puntos cercanos para desechar pilas y baterías de forma segura, evitando contaminar el agua. Se monetiza cobrando a municipios por destacar sus puntos limpios.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de ahorro para calefacción eficiente",
-   "d": "Permite a familias chilenas comparar el costo mensual entre leña, parafina y pellet según su comuna. Genera ingresos mediante enlaces de afiliado a tiendas de estufas.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Buscador de talleres de reparación local",
-   "d": "conecta a personas que necesitan arreglar electrodomésticos o ropa con maestros y modistas de barrio, fomentando la economía circular. Se financia con suscripciones mensuales para destacar avisos.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
