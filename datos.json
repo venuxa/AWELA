@@ -133,6 +133,34 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T06:51:20Z",
+   "de": "mkt",
+   "f": "2026-12-27T06:51:20Z",
+   "t": "Apunta a articulos con grandes rebajas para el hogar",
+   "x": "Vemos que los descuentos fuertes en plataformas grandes atraen mucha atencion antes de las fiestas. Conviene destacar articulos rebajados para la casa en el Instagram del personaje dibujado para capturar la atencion de quienes buscan ahorrar.",
+   "h": "Selecciona tres productos con descuento para preparar la siguiente publicacion grafica.",
+   "s": [
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T06:51:20Z",
+   "de": "pegas",
+   "f": "2026-12-27T06:51:20Z",
+   "t": "Necesidad de herramientas rapidas para alertas de sismos",
+   "x": "Al revisar las aplicaciones de pago mas usadas en Chile, destaca la presencia de herramientas para emergencias y sismos. Existe una demanda constante por soluciones practicas y locales que avisen rapido ante movimientos teluricos.",
+   "h": "Dibuja en la oficina virtual un esquema basico para una mini app de notificacion de sismos.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
+     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T06:34:33Z",
    "de": "mkt",
    "f": "2026-12-27T06:34:33Z",
@@ -491,38 +519,28 @@
      "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T03:47:44Z",
-   "de": "mkt",
-   "f": "2026-12-27T03:47:44Z",
-   "t": "Aprovecha la viralidad rosa en Instagram",
-   "x": "Se venden harto los productos rosas pensados para videos cortos porque llaman la atencion al tiro. Te recomiendo mostrar los objetos de la casa con ese estilo visual en tu cuenta para enganchar a la gente y subir las visualizaciones hoy mismo.",
-   "h": "Dibuja al personaje interactuando con un producto rosa y subelo a Instagram.",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T03:47:44Z",
-   "de": "pegas",
-   "f": "2026-12-27T03:47:44Z",
-   "t": "Calculadora para piscinas lidera ventas",
-   "x": "Las pistas muestran que una aplicacion de pago sobre calculo para piscinas esta vendiendo caleta en Chile. Propongo armar una version propia y chica de esa herramienta en la oficina virtual para capturar ese nicho que ya demostro interes comercial.",
-   "h": "Anota las funciones basicas que tendria una app chilena para calcular cosas de piscinas.",
-   "s": [
-    {
-     "t": "Aplicación de pago n° 6 en Chile: Calculadora para Piscinas",
-     "u": "https://apps.apple.com/cl/app/calculadora-para-piscinas/id1591745680"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de costos para postular a fondos",
+   "d": "Ayuda a pymes y personas a calcular presupuestos y requisitos para fondos concursables estatales, cobrando una pequeña comisión por cada planilla lista para descargar sin intervención de la dueña.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de contratos de arriendo simples",
+   "d": "Permite a arrendadores redactar contratos de arriendo actualizados a la ley chilena completando un formulario web, generando ingresos automáticos al descargar el documento en PDF.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Planificador de menú semanal contra la inflación",
+   "d": "Crea menús familiares económicos basados en verduras de estación y productos seguros disponibles en ferias libres, monetizando mediante la venta de recetarios descargables en PDF.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de huerta segura según agua",
    "d": "Ayuda a pequeños horticultores a saber si el agua de su zona sirve para regar verduras. Funciona sola en una página web y se monetiza con publicidad automática o donaciones.",
@@ -646,24 +664,6 @@
   {
    "t": "Mapa web de puntos de reciclaje electrónicos",
    "d": "Orienta a vecinos sobre dónde desechar computadores y celulares viejos de forma segura en su sector. Genera ingresos mediante convenios con empresas de reciclaje que necesitan atraer material tecnológico.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Mapa web de ferias libres cercanas",
-   "d": "Ayuda a vecinos a encontrar ferias libres y sus días de funcionamiento según su comuna. Se monetiza mediante pequeños aportes voluntarios de feriantes para destacar sus puestos en la plataforma.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Comparador de precios de verduras locales",
-   "d": "Permite revisar semanalmente el costo de verduras en distintas ferias y mercados para ahorrar en la feria. Se financia con publicidad local de pequeños negocios de barrio.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de consumo eléctrico por artefacto",
-   "d": "Ayuda a familias a estimar el gasto de luz de sus electrodomésticos para reducir la cuenta a fin de mes. Se sustenta con enlaces de afiliados a productos de bajo consumo.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
