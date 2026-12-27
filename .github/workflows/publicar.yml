@@ -1,0 +1,30 @@
+name: Publicar
+on:
+  schedule:
+    - cron: '3,18,33,48 0-3,10-23 * * *'
+  workflow_dispatch:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publicar
+jobs:
+  historias:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Aprobadas'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 60
+      - name: Historias aprobadas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name abuela
+          git config user.email abuela@users.noreply.github.com
+          python3 publicar.py

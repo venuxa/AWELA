@@ -1,0 +1,153 @@
+"""Sube a Instagram las historias sin link que la duena aprobo, a su hora, y avisa cuando toca subir una con link.
+Usa solo la API oficial. Necesita el secreto IG_TOKEN. Nada se publica sin aprobacion."""
+import datetime, hashlib, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+AQUI = pathlib.Path(__file__).parent; COLA = AQUI / 'cola.json'; DIR = AQUI / 'cola'
+API = 'https://graph.instagram.com/v25.0'
+REPO = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela'); DUENA = REPO.split('/')[0]; TOKEN = os.environ.get('IG_TOKEN', '').strip()
+AHORA = datetime.datetime.now(ZoneInfo('America/Santiago')); HOY = AHORA.date().isoformat(); HORA = AHORA.strftime('%H:%M')
+LINEA = re.compile(r'^(\d{4}-\d\d-\d\d)-([a-z]+) (dato-([a-z]+)-([01])([bc]?)\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')
+
+
+def corre(*a, bien=True):
+    return subprocess.run(a, cwd=AQUI, check=bien, capture_output=True).stdout
+
+
+def gh(*a):
+    return corre('gh', *a).decode()
+
+
+def guarda(d, que):
+    COLA.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+    corre('git', 'add', '-A', 'cola.json', 'cola')
+    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=AQUI).returncode == 0:
+        return
+    corre('git', 'commit', '-m', que)
+    for i in range(5):
+        corre('git', 'pull', '--rebase', '-q', bien=False)
+        if subprocess.run(['git', 'push', '-q'], cwd=AQUI).returncode == 0:
+            return
+        time.sleep(3 + i * 3)
+    raise SystemExit('No se pudo guardar la fila: mejor no publicar.')
+
+
+def imagen(nombre, huella):
+    """La imagen exacta que se aprobo, aunque la carpeta ya la haya cambiado."""
+    ruta = 'hoy/' + nombre; p = AQUI / ruta
+    va = [p.read_bytes()] if p.exists() else []
+    for c in corre('git', 'log', '-n', '25', '--format=%H', '--', ruta).decode().split():
+        va.append(corre('git', 'show', f'{c}:{ruta}', bien=False))
+    return next((x for x in va if hashlib.sha256(x).hexdigest()[:16] == huella), None)
+
+
+def recibe(d):
+    man = (AHORA.date() + datetime.timedelta(days=1)).isoformat()
+    for q in json.loads(gh('issue', 'list', '--state', 'open', '--author', DUENA, '--limit', '30', '--json', 'number,title,body,author')):
+        if not q['title'].startswith('Aprobadas') or q['author']['login'].lower() != DUENA.lower():
+            continue
+        van, no = 0, 0
+        for s in q['body'].splitlines():
+            m = LINEA.match(s.strip())
+            if not m:
+                continue
+            f, tipo, img, t2, _, x2, huella, f2, h = m.groups(); ide = f'{f}-{tipo}'
+            if (tipo, f) != (t2 + x2, f2) or f not in (HOY, man) or any(y['id'] == ide for y in d['l']):
+                no += 1; continue
+            b = imagen(img, huella)
+            if not b:
+                no += 1; continue
+            DIR.mkdir(exist_ok=True); (DIR / f'{ide}-{huella[:8]}.jpg').write_bytes(b)
+            d['l'].append({'id': ide, 'i': f'cola/{ide}-{huella[:8]}.jpg', 'f': f, 'h': h, 'e': 'lista'}); van += 1
+        guarda(d, 'Historias aprobadas')
+        txt = f'Quedaron {van} en la fila.' + (f' {no} no entraron porque ya estaban o cambiaron: apruébalas de nuevo en la carpeta.' if no else '') + ('' if TOKEN else ' Falta conectar Instagram, así que todavía no se publican.')
+        gh('issue', 'close', str(q['number']), '--comment', txt)
+
+
+def pide(ruta, datos=None):
+    """Llama a Instagram. La clave va en el encabezado para que no quede en ningun registro."""
+    r = urllib.request.Request(API + ruta, data=json.dumps(datos).encode() if datos is not None else None, headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as f:
+            return json.loads(f.read())
+    except urllib.error.HTTPError as x:
+        try:
+            m = json.loads(x.read())['error']; m = f'{m.get("code")}: {m.get("message")}'
+        except Exception:
+            m = f'error {x.code}'
+        raise RuntimeError(m.replace(TOKEN, '***')[:200]) from None
+
+
+def avisa(titulo, texto, etiqueta):
+    subprocess.run(['gh', 'label', 'create', etiqueta, '--color', 'F4B52E'], cwd=AQUI, capture_output=True)
+    gh('issue', 'create', '--title', titulo, '--body', f'@{DUENA} {texto}', '--label', etiqueta)
+
+
+def publica(d):
+    for x in d['l']:
+        if x['e'] == 'enviando':
+            x['e'] = 'revisar'
+        elif x['e'] == 'lista' and x['f'] < HOY:
+            x['e'] = 'vencida'
+    toca = [x for x in d['l'] if x['e'] == 'lista' and x['f'] == HOY and x['h'] <= HORA]
+    if not toca or not TOKEN:
+        return
+    try:
+        yo = pide('/me?fields=user_id,username')['user_id']
+    except Exception as e:
+        if d.get('mal') != HOY:
+            d['mal'] = HOY; avisa('La Awela no pudo entrar a Instagram', f'Las historias aprobadas siguen en la fila. Lo más probable es que haya que renovar la clave. Instagram dijo: {e}', 'problema')
+        return
+    d.pop('mal', None)
+    for x in toca:
+        try:
+            base = f'https://raw.githubusercontent.com/{REPO}/{corre("git", "rev-parse", "HEAD").decode().strip()}/'
+            c = pide(f'/{yo}/media', {'image_url': base + x['i'], 'media_type': 'STORIES'})['id']
+            for _ in range(12):
+                e = pide(f'/{c}?fields=status_code').get('status_code')
+                if e in ('FINISHED', 'ERROR', 'EXPIRED'):
+                    break
+                time.sleep(5)
+            if e != 'FINISHED':
+                raise RuntimeError('Instagram no pudo preparar la imagen')
+            # se anota antes de publicar: si algo se corta, nunca se sube dos veces
+            x['e'] = 'enviando'; guarda(d, 'Subiendo una historia')
+        except RuntimeError as err:
+            x['n'] = x.get('n', 0) + 1
+            if x['n'] >= 3:
+                x['e'] = 'fallo'; avisa('Una historia no se pudo subir', f'{x["id"]}: {err}', 'problema')
+            guarda(d, 'Historia con problema'); continue
+        try:
+            pide(f'/{yo}/media_publish', {'creation_id': c}); x['e'] = 'publicada'
+        except Exception as err:
+            x['e'] = 'revisar'; avisa('Revisa una historia en Instagram', f'No quedó claro si {x["id"]} se subió. Mírala en la cuenta antes de subirla a mano. {err}', 'problema')
+        guarda(d, 'Historia publicada')
+
+
+def con_link(d):
+    """Las que llevan link las sube la persona: se le avisa a la hora, con el link listo."""
+    p = AQUI / 'datos.json'; ofs = [o for o in json.loads(p.read_text(encoding='utf-8')).get('ofertas', []) if o['fecha'] == HOY] if p.exists() else []
+    m = (len(ofs) + 1) // 2; ya = d.setdefault('avisos', [])
+    for h, l in (('12:30', ofs[:m]), ('21:00', ofs[m:])):
+        k = f'{HOY} {h}'; tarde = (AHORA - datetime.timedelta(minutes=90)).strftime('%H:%M')
+        if not l or k in ya or not (tarde <= h <= HORA):
+            continue
+        web = f'https://{DUENA}.github.io/{REPO.split("/")[1]}/hoy/'
+        avisa(f'Toca subir {len(l)} con link' if len(l) > 1 else 'Toca subir una con link', 'súbela a mano, con el sticker de enlace:\n\n' + '\n'.join(f'- {o["nombre"][:70]}: {o["link"]}' for o in l) + f'\n\nLa imagen está en {web}', 'con-link')
+        ya.append(k)
+    d['avisos'] = ya[-6:]
+
+
+def main():
+    d = json.loads(COLA.read_text(encoding='utf-8')) if COLA.exists() else {'l': []}
+    d['ig'] = bool(TOKEN)
+    vie = (AHORA.date() - datetime.timedelta(days=3)).isoformat(); d['l'] = [x for x in d['l'] if x['f'] >= vie]; hay = {x['i'] for x in d['l']}
+    for p in DIR.glob('*.jpg') if DIR.exists() else []:
+        if f'cola/{p.name}' not in hay:
+            p.unlink()
+    recibe(d); publica(d); con_link(d); guarda(d, 'Fila de historias')
+    print({e: sum(x['e'] == e for x in d['l']) for e in {x['e'] for x in d['l']}} or 'Fila vacía', 'Instagram conectado' if TOKEN else 'Sin clave de Instagram')
+
+
+if __name__ == '__main__':
+    main()
