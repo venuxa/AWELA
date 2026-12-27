@@ -4,7 +4,7 @@ import datetime, hashlib, json, os, pathlib, re, subprocess, sys, time, urllib.e
 from zoneinfo import ZoneInfo
 
 AQUI = pathlib.Path(__file__).parent; COLA = AQUI / 'cola.json'; DIR = AQUI / 'cola'
-API = 'https://graph.instagram.com/v25.0'
+API = ['https://graph.facebook.com/v26.0']  # la clave de Unified Login; si no es de esas, se usa graph.instagram.com
 REPO = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela'); DUENA = REPO.split('/')[0]; TOKEN = os.environ.get('IG_TOKEN', '').strip()
 AHORA = datetime.datetime.now(ZoneInfo('America/Santiago')); HOY = AHORA.date().isoformat(); HORA = AHORA.strftime('%H:%M')
 LINEA = re.compile(r'^(\d{4}-\d\d-\d\d)-([a-z]+) (dato-([a-z]+)-([01])([bc]?)\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')
@@ -67,7 +67,7 @@ def recibe(d):
 
 def pide(ruta, datos=None):
     """Llama a Instagram. La clave va en el encabezado para que no quede en ningun registro."""
-    r = urllib.request.Request(API + ruta, data=json.dumps(datos).encode() if datos is not None else None, headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
+    r = urllib.request.Request(API[0] + ruta, data=json.dumps(datos).encode() if datos is not None else None, headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
     try:
         with urllib.request.urlopen(r, timeout=60) as f:
             return json.loads(f.read())
@@ -77,6 +77,24 @@ def pide(ruta, datos=None):
         except Exception:
             m = f'error {x.code}'
         raise RuntimeError(m.replace(TOKEN, '***')[:200]) from None
+    except (urllib.error.URLError, TimeoutError) as x:
+        raise RuntimeError('sin respuesta: ' + type(x).__name__) from None
+
+
+def cuenta():
+    """El numero de la cuenta de la Awela. Nunca publica en otra cuenta que tenga la misma clave."""
+    l, mal = [], []
+    for base, ruta in (('https://graph.facebook.com/v26.0', '/me/assigned_instagram_accounts?fields=id,username'), ('https://graph.instagram.com/v25.0', '/me?fields=user_id,username')):
+        API[0] = base
+        try:
+            q = pide(ruta); l = q['data'] if 'data' in q else [{'id': q['user_id'], 'username': q['username']}]
+        except (RuntimeError, KeyError) as x:
+            mal.append(str(x)); continue
+        for c in l:
+            if re.search(r'a(w|bu)ela', c.get('username', ''), re.I):
+                return c['id']
+        mal.append(f'la clave entra, pero ve {len(l)} cuentas y ninguna es la de la Awela')
+    raise RuntimeError(' / '.join(mal))
 
 
 def avisa(titulo, texto, etiqueta):
@@ -94,7 +112,7 @@ def publica(d):
     if not toca or not TOKEN:
         return
     try:
-        yo = pide('/me?fields=user_id,username')['user_id']
+        yo = cuenta()
     except Exception as e:
         if d.get('mal') != HOY:
             d['mal'] = HOY; avisa('La Awela no pudo entrar a Instagram', f'Las historias aprobadas siguen en la fila. Lo más probable es que haya que renovar la clave. Instagram dijo: {e}', 'problema')
@@ -146,6 +164,11 @@ def main():
     for p in DIR.glob('*.jpg') if DIR.exists() else []:
         if f'cola/{p.name}' not in hay:
             p.unlink()
+    if TOKEN and os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
+        try:
+            print('Cuenta encontrada, cupo:', pide(f'/{cuenta()}/content_publishing_limit?fields=quota_usage,config').get('data'), API[0])
+        except RuntimeError as x:
+            print('PRUEBA DE CONEXION:', x)
     recibe(d); publica(d); con_link(d); guarda(d, 'Fila de historias')
     print({e: sum(x['e'] == e for x in d['l']) for e in {x['e'] for x in d['l']}} or 'Fila vacía', 'Instagram conectado' if TOKEN else 'Sin clave de Instagram')
 
