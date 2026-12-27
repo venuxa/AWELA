@@ -133,6 +133,34 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T05:36:37Z",
+   "de": "mkt",
+   "f": "2026-12-27T05:36:37Z",
+   "t": "Saca partido a los productos aptos para videos cortos",
+   "x": "Los articulos pensados para lucirse en videos de pocos segundos arrasan con fuerza en la web. Te sugiero mostrar en la cuenta de Instagram articulos llamativos para la casa que destaquen al instante en formato audiovisual corto para captar la atencion altiro.",
+   "h": "Graba un video corto mostrando un producto bonito y util para la casa.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T05:36:37Z",
+   "de": "pegas",
+   "f": "2026-12-27T05:36:37Z",
+   "t": "Una app para respaldar alertas utiles",
+   "x": "Vemos que la aplicacion Sismo Detector figura entre las de pago mas descargadas en Chile, lo que muestra interes por herramientas de aviso practicas. Podriamos armar una aplicacion chica que avise o registre datos utiles para la rutina diaria.",
+   "h": "Anota una idea de aplicacion chica centrada en entregar avisos rapidos.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
+     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T05:19:20Z",
    "de": "mkt",
    "f": "2026-12-27T05:19:20Z",
@@ -324,6 +352,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Directorio web de centros de acopio",
+   "d": "Ayuda a vecinos a encontrar dónde donar ayuda en emergencias locales. Es una web estática y barata de mantener, que se monetiza con aportes voluntarios o espacios destacados para marcas locales.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Buscador de ferreterías con stock seguro",
+   "d": "Permite cotizar materiales de construcción y seguridad en ferreterías de barrio sin salir de casa. Se financia cobrando una pequeña suscripción mensual a los negocios para aparecer primeros en las búsquedas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Mapa web de zonas de seguridad",
+   "d": "Muestra rutas de evacuación y puntos de encuentro comunales actualizados por la comunidad. Funciona sin servidor web complejo y genera ingresos mediante patrocinios de empresas de seguridad privada.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Directorio web de centros veterinarios solidarios",
    "d": "Ayuda a dueños de mascotas a encontrar clínicas con atención económica o gratuita en su comuna. Se monetiza cobrando a veterinarias por destacar su información de contacto o sumando donaciones voluntarias.",
    "o": "Encontrada el 27/12",
@@ -446,24 +492,6 @@
   {
    "t": "Alertas locales de incendios y viento",
    "d": "Avisa rápidamente a comunidades rurales sobre alertas rojas de incendios y dirección del viento según su zona exacta. Se sostiene con donaciones comunitarias y avisos de ferreterías de la comuna.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Alerta comunal de incendios y emergencias",
-   "d": "Avisa rápido a vecinos sobre cortes de agua o incendios cercanos usando datos abiertos de Senapred. Ayuda a comunidades rurales y urbanas a organizarse. Monetiza con patrocinios de negocios locales de ferretería y seguridad.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de calidad de agua potable",
-   "d": "Muestra de forma simple los reportes de metales pesados y contaminación en ríos y APR para familias preocupadas por su salud. Se financia con donaciones y venta de filtros de agua certificados.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Directorio de puntos de agua rural",
-   "d": "Mapea fuentes de agua y bocatomas habilitadas para agricultores y crianceros afectados por crisis hídricas. Funciona sin internet guardando datos locales. Genera ingresos cobrando a proveedores por destacar sus camiones aljibes.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
