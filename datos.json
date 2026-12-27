@@ -288,6 +288,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Directorio web de reciclaje de pilas",
+   "d": "Ayuda a vecinos a encontrar puntos cercanos para desechar pilas y baterías de forma segura, evitando contaminar el agua. Se monetiza cobrando a municipios por destacar sus puntos limpios.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Calculadora de ahorro para calefacción eficiente",
+   "d": "Permite a familias chilenas comparar el costo mensual entre leña, parafina y pellet según su comuna. Genera ingresos mediante enlaces de afiliado a tiendas de estufas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Buscador de talleres de reparación local",
+   "d": "conecta a personas que necesitan arreglar electrodomésticos o ropa con maestros y modistas de barrio, fomentando la economía circular. Se financia con suscripciones mensuales para destacar avisos.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Calculadora de stock de agua embotellada",
    "d": "Ayuda a familias chilenas a calcular cuántos litros de agua potable necesitan almacenar según los integrantes del hogar ante cortes de suministro. Se monetiza mediante enlaces de afiliado a supermercados que venden bidones.",
    "o": "Encontrada el 27/12",
@@ -395,7 +413,10 @@
    "donde": "UNBEATABLE",
    "nota": "Hasta el 27/12 a las 13:00",
    "hasta": "2026-12-27",
-   "u": "https://store.epicgames.com/es-ES/free-games"
+   "u": "https://store.epicgames.com/es-ES/free-games",
+   "nota5": 4.65,
+   "dice": "Muy recomendado: 93 de 100",
+   "votos": "8 mil opiniones"
   },
   {
    "dias": [
@@ -413,6 +434,9 @@
    "quien": "Steam",
    "donde": "Mass Effect Legendary",
    "nota": "",
+   "nota5": 4.5,
+   "dice": "Recomendado: 90 de 100",
+   "votos": "68 mil opiniones",
    "hasta": "2026-12-27",
    "sf": 1,
    "u": "https://store.steampowered.com/app/1328670/"
@@ -433,6 +457,9 @@
    "quien": "Steam",
    "donde": "Tomb Raider",
    "nota": "",
+   "nota5": 4.8,
+   "dice": "Muy recomendado: 96 de 100",
+   "votos": "190 mil opiniones",
    "hasta": "2026-12-27",
    "sf": 1,
    "u": "https://store.steampowered.com/app/203160/"
