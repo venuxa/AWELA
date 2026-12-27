@@ -541,6 +541,7 @@ ARRANQUE = [
      'Lo que conviene medir antes de comprar para la casa.\n\nMándeselo a quien compra al ojo.\n\n#hogar #decohogar #datos')]
 
 
+LINKS = []
 KIT_AP = r'''// ---- Aprobar historias sin link: se marcan aqui, se mandan juntas y publicar.py las sube a su hora
 const KA='awela-aprobadas',REPO='@@REPO@@';let AP={},COLA=null;try{AP=JSON.parse(localStorage.getItem(KA))||{}}catch{}
 const horaCL=()=>new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Santiago'}),hoyCL=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Santiago'}),guAP=()=>{try{localStorage.setItem(KA,JSON.stringify(AP))}catch{}};
@@ -667,17 +668,20 @@ def pagina(ofs, laminas):
     fila = lambda l, n: '<div class="fila">' + ''.join(f'<img src="{x}" alt="{e(n)}, lámina {i}" loading="lazy">' for i, x in enumerate(l, 1)) + '</div>'
     hist = ''.join(f'<article><img src="{o["img"]}?{v}" alt="{e(o["nombre"])}" loading="lazy"><div><h3>{e(o["nombre"][:70])}</h3><p class="et ma_">Súbela a mano, lleva link</p><p>{e(o["tienda"])}, {clp(o["ahora"])}</p>{bajar(o["img"] + f"?{v}", o["id"] + ".jpg")}{copia("Copiar link", o["link"])}{tic(HOY + o["id"], "Subida")}</div></article>' for o in ofs)
     texto = 'Datos de hoy para la casa\n\n' + '\n'.join(f'· {renglones(o["nombre"], 30, 2)[0].capitalize()}: {clp(o["ahora"])}' for o in ofs) + '\n\n¿Cuál le sirve? El link está en las historias de hoy.\n\nPublicidad: contiene links de afiliado. Los precios pueden cambiar.\n#ofertaschile #hogar #datos'
-    ver = lambda tipo, n: '<details><summary>Condiciones y guardar</summary>' + ''.join('<p><b>' + e(x['donde']) + ':</b> ' + e('. '.join(filter(None, (x['monto'] + ', ' + x['quien'], x['nota'], x.get('dice', '') and x['dice'] + ', ' + x['votos'], 'Cupón ' + x['cupon'] if x.get('cupon') else '')))) + '. ' + (f'<a href="{e(x["u"])}" target="_blank" rel="noopener">Revisar</a>' if x.get('u') else '') + '</p>' for x in (bh if n == 0 else bm)[tipo]) + bajar(f'hoy/dato-{tipo}-{n}.jpg?{v}', f'{tipo}-{f0 if n == 0 else f1}.jpg') + '</details>'
+    ver = lambda tipo, n: '<details><summary>' + ('Condiciones' if lk_(tipo, n) else 'Condiciones y guardar') + '</summary>' + ''.join('<p><b>' + e(x['donde']) + ':</b> ' + e('. '.join(filter(None, (x['monto'] + ', ' + x['quien'], x['nota'], x.get('dice', '') and x['dice'] + ', ' + x['votos'], 'Cupón ' + x['cupon'] if x.get('cupon') else '')))) + '. ' + (f'<a href="{e(x["u"])}" target="_blank" rel="noopener">Revisar</a>' if x.get('u') else '') + '</p>' for x in (bh if n == 0 else bm)[tipo]) + ('' if lk_(tipo, n) else bajar(f'hoy/dato-{tipo}-{n}.jpg?{v}', f'{tipo}-{f0 if n == 0 else f1}.jpg')) + '</details>'
     ho = {'bencina': '08:00', 'cine': '19:30'}
     apr = lambda tipo, n, x='': f'<button class="ap_" data-ap="{f0 if n == 0 else f1}-{tipo}{x}" data-i="dato-{tipo}-{n}{x}.jpg" data-f_="{f0 if n == 0 else f1}" data-h="{ho.get(tipo, "21:00")}">Aprobar</button>'
-    otras = lambda tipo, n: (lambda l: f'<details><summary>Otros {len(l)} de {"hoy" if n == 0 else "mañana"}</summary><div class="fila fiA">' + ''.join(f'<figure><img src="hoy/dato-{tipo}-{n}{x}.jpg?{v}" alt="{TIPOS[tipo]}" loading="lazy">{apr(tipo, n, x)}</figure>' for x in l) + '</div><button class="g" data-apt="1" hidden>Aprobar todas</button></details>' if l else '')(['bc'[i] for i in range(len((bh if n == 0 else bm)[tipo]) - 1)])
-    dat = lambda tipo, n: f'<article><img src="hoy/dato-{tipo}-{n}.jpg?{v}" alt="Dato de {tipo}" loading="lazy"><div><h3>{TIPOS[tipo]}, {"hoy" if n == 0 else "mañana"}</h3><p class="et pr_">Sin link, la sube la Awela</p>{apr(tipo, n)}{otras(tipo, n)}{ver(tipo, n)}</div></article>'
+    lk_ = lambda tipo, n, i=0: (lambda l: l[i].get('u') if tipo in ('casa', 'zapatillas', 'juegos') and i < len(l) else None)((bh if n == 0 else bm)[tipo])
+    acc = lambda tipo, n, i=0: (lambda x, u: copia('Copiar link', u, 'g') + bajar(f'hoy/dato-{tipo}-{n}{x}.jpg?{v}', f'{tipo}{x}-{f0 if n == 0 else f1}.jpg') if u else apr(tipo, n, x))(' bc'[i].strip(), lk_(tipo, n, i))
+    otras = lambda tipo, n: (lambda l: f'<details><summary>Otros {len(l)} de {"hoy" if n == 0 else "mañana"}</summary><div class="fila fiA">' + ''.join(f'<figure><img src="hoy/dato-{tipo}-{n}{x}.jpg?{v}" alt="{TIPOS[tipo]}" loading="lazy">{acc(tipo, n, ' bc'.index(x))}</figure>' for x in l) + '</div><button class="g" data-apt="1" hidden>Aprobar todas</button></details>' if l else '')(['bc'[i] for i in range(len((bh if n == 0 else bm)[tipo]) - 1)])
+    dat = lambda tipo, n: f'<article><img src="hoy/dato-{tipo}-{n}.jpg?{v}" alt="Dato de {tipo}" loading="lazy"><div><h3>{TIPOS[tipo]}, {"hoy" if n == 0 else "mañana"}</h3>{'<p class="et ma_">Con link, súbela tú</p>' if lk_(tipo, n) else '<p class="et pr_">Sin link, la sube la Awela</p>'}{acc(tipo, n)}{otras(tipo, n)}{ver(tipo, n)}' + (tic(f"{f0 if n == 0 else f1}{tipo}", "Subida") if lk_(tipo, n) else '') + '</div></article>'
     ofe = lambda o: f'<article><img src="{o["img"]}?{v}" alt="{e(o["nombre"])}" loading="lazy"><div><h3>{e(o["nombre"][:70])}</h3><p class="et ma_">Súbela a mano, lleva link</p><p>{e(o["tienda"])}, {clp(o["ahora"])}</p>{bajar(o["img"] + f"?{v}", o["id"] + ".jpg")}{copia("Copiar link", o["link"])}{tic(HOY + o["id"], "Subida")}</div></article>'
     nada = lambda s: f'<p class="av">{s}</p>'
     vence = '<p class="av">La lista de descuentos venció y hay que revisarla de nuevo. Beni no publica datos viejos.</p>'
     m = (len(ofs) + 1) // 2
     prod = [k for k in ('casa', 'zapatillas', 'juegos') if bh[k]]; r0 = f0.toordinal() % len(prod) if prod else 0; prod = prod[r0:] + prod[:r0]
     ho.update({k: h for k, h in zip(prod, ('12:30', '19:30', '21:00'))}); ho.update({k: '15:00' for k in ('comida', 'cupones', 'super', 'farmacia')})
+    LINKS[:] = [{'h': '12:30' if i < m else '21:00', 'n': o['nombre'][:70], 'p': clp(o['ahora']), 'u': o['link']} for i, o in enumerate(ofs)] + [{'h': ho[k], 'n': bh[k][0]['donde'], 'p': bh[k][0]['monto'], 'u': lk_(k, 0)} for k in prod if lk_(k, 0)]
     hoy = '<h2>8:00, para partir el día</h2>' + (dat('bencina', 0) if bh['bencina'] else vence)
     hoy += '<h2>12:30, los productos del día</h2>' + (''.join(ofe(o) for o in ofs[:m]) + (dat(prod[0], 0) if prod else '') or nada('Todavía no hay productos de hoy. Carga una oferta de Mercado Libre aquí abajo, o sube una de las publicaciones para partir.'))
     hoy += '<h2>19:30, saliendo de la pega</h2>' + (dat(prod[1], 0) if len(prod) > 1 else '') + (dat('cine', 0) if bh['cine'] else vence)
@@ -2323,6 +2327,7 @@ def main():
         fotografiar(trabajos)
     repo = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela')
     (carpeta / 'index.html').write_text(pagina(ofs, laminas).replace('@@FORM@@', f'https://github.com/{repo}/issues/new?template=oferta.yml'), encoding='utf-8')
+    (carpeta / 'links.json').write_text(json.dumps({'f': HOY, 'l': LINKS}, ensure_ascii=False), encoding='utf-8')
     (carpeta / 'rutina.html').write_text(RUTINA, encoding='utf-8')
     (carpeta / 'widget.html').write_text(WIDGET.replace('@@BASE@@', f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"), encoding='utf-8')
     panel = PANEL

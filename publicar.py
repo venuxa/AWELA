@@ -53,7 +53,7 @@ def recibe(d):
             if not m:
                 continue
             f, tipo, img, t2, _, x2, huella, f2, h = m.groups(); ide = f'{f}-{tipo}'
-            if (tipo, f) != (t2 + x2, f2) or f not in (HOY, man) or any(y['id'] == ide for y in d['l']):
+            if t2 in ('casa', 'zapatillas', 'juegos') or (tipo, f) != (t2 + x2, f2) or f not in (HOY, man) or any(y['id'] == ide for y in d['l']):
                 no += 1; continue
             b = imagen(img, huella)
             if not b:
@@ -145,14 +145,15 @@ def publica(d):
 
 def con_link(d):
     """Las que llevan link las sube la persona: se le avisa a la hora, con el link listo."""
-    p = AQUI / 'datos.json'; ofs = [o for o in json.loads(p.read_text(encoding='utf-8')).get('ofertas', []) if o['fecha'] == HOY] if p.exists() else []
-    m = (len(ofs) + 1) // 2; ya = d.setdefault('avisos', [])
-    for h, l in (('12:30', ofs[:m]), ('21:00', ofs[m:])):
+    p = AQUI / 'hoy' / 'links.json'; q = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+    ofs = q.get('l', []) if q.get('f') == HOY else []; ya = d.setdefault('avisos', [])
+    for h in ('12:30', '19:30', '21:00'):
+        l = [o for o in ofs if o['h'] == h]
         k = f'{HOY} {h}'; tarde = (AHORA - datetime.timedelta(minutes=90)).strftime('%H:%M')
         if not l or k in ya or not (tarde <= h <= HORA):
             continue
         web = f'https://{DUENA}.github.io/{REPO.split("/")[1]}/hoy/'
-        avisa(f'Toca subir {len(l)} con link' if len(l) > 1 else 'Toca subir una con link', 'súbela a mano, con el sticker de enlace:\n\n' + '\n'.join(f'- {o["nombre"][:70]}: {o["link"]}' for o in l) + f'\n\nLa imagen está en {web}', 'con-link')
+        avisa(f'Toca subir {len(l)} con link' if len(l) > 1 else 'Toca subir una con link', 'súbela a mano, con el sticker de enlace:\n\n' + '\n'.join(f'- {o["n"]}, {o["p"]}: {o["u"]}' for o in l) + f'\n\nLa imagen está en {web}', 'con-link')
         ya.append(k)
     d['avisos'] = ya[-6:]
 
