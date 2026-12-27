@@ -1,8 +1,13 @@
 name: Abuela
 on:
   schedule:
-    - cron: '43 5,11,17,23 * * *'
+    - cron: '13 4,10,16,22 * * *'
   workflow_dispatch:
+    inputs:
+      avisar:
+        description: Mandar el aviso del dia ahora
+        type: boolean
+        default: false
   issues:
     types: [opened, edited]
 permissions:
@@ -29,6 +34,7 @@ jobs:
           ALI_SECRET: ${{ secrets.ALI_SECRET }}
           ALI_TRACKING: ${{ secrets.ALI_TRACKING }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          AVISAR: ${{ inputs.avisar }}
         run: python abuela.py ${{ github.event_name == 'issues' && 'formulario' || '' }}
       - name: Guardar
         run: |
@@ -43,3 +49,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NUM: ${{ github.event.issue.number }}
         run: gh issue close "$NUM" --comment "Lista, ya aparece en la página."
+      - name: Avisar que la carpeta esta lista
+        if: github.event_name != 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/aviso.md ] || exit 0
+          gh label create aviso --color F4B52E --description "Aviso diario" 2>/dev/null || true
+          for n in $(gh issue list --label aviso --state open --json number -q '.[].number'); do gh issue close "$n"; done
+          gh issue create --title "$(cat /tmp/aviso.txt)" --body-file /tmp/aviso.md --label aviso
