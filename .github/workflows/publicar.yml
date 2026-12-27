@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '3,18,33,48 0-3,10-23 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: [Abuela]
+    types: [completed]
   issues:
     types: [opened]
 permissions:

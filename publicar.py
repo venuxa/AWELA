@@ -9,6 +9,8 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela'); DUENA = REPO.split
 AHORA = datetime.datetime.now(ZoneInfo('America/Santiago')); HOY = AHORA.date().isoformat(); HORA = AHORA.strftime('%H:%M')
 LINEA = re.compile(r'^(\d{4}-\d\d-\d\d)-([a-z]+) (dato-([a-z]+)-([01])([bc]?)\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')
 
+RUTA = re.compile(r'^(\d{4}-\d\d-\d\d)-(ruta[a-j]) (cumple-h\d\d?\.jpg) ([0-9a-f]{16}) (\d{4}-\d\d-\d\d) (\d\d:\d\d)$')  # la ruta del cumpleanos, el dia 1
+
 
 def corre(*a, bien=True):
     return subprocess.run(a, cwd=AQUI, check=bien, capture_output=True).stdout
@@ -49,10 +51,14 @@ def recibe(d):
             continue
         van, no = 0, 0
         for s in q['body'].splitlines():
-            m = LINEA.match(s.strip())
-            if not m:
+            m, r = LINEA.match(s.strip()), RUTA.match(s.strip())
+            if m:
+                f, tipo, img, t2, _, x2, huella, f2, h = m.groups()
+            elif r:
+                f, tipo, img, huella, f2, h = r.groups(); t2, x2 = tipo, ''
+            else:
                 continue
-            f, tipo, img, t2, _, x2, huella, f2, h = m.groups(); ide = f'{f}-{tipo}'
+            ide = f'{f}-{tipo}'
             if t2 in ('casa', 'zapatillas', 'juegos') or (tipo, f) != (t2 + x2, f2) or f not in (HOY, man) or any(y['id'] == ide for y in d['l']):
                 no += 1; continue
             b = imagen(img, huella)
@@ -137,10 +143,33 @@ def publica(d):
                 x['e'] = 'fallo'; avisa('Una historia no se pudo subir', f'{x["id"]}: {err}', 'problema')
             guarda(d, 'Historia con problema'); continue
         try:
-            pide(f'/{yo}/media_publish', {'creation_id': c}); x['e'] = 'publicada'
+            x['m'] = pide(f'/{yo}/media_publish', {'creation_id': c}).get('id'); x['e'] = 'publicada'
         except Exception as err:
             x['e'] = 'revisar'; avisa('Revisa una historia en Instagram', f'No quedó claro si {x["id"]} se subió. Mírala en la cuenta antes de subirla a mano. {err}', 'problema')
         guarda(d, 'Historia publicada')
+
+
+def mide(d):
+    """Seguidores del dia y cuanta gente vio cada historia, para la pestana Marketing. Si Instagram no lo entrega, no pasa nada."""
+    if not TOKEN:
+        return
+    try:
+        n = pide(f'/{cuenta()}?fields=followers_count').get('followers_count')
+        if isinstance(n, int):
+            d['seg'] = dict(sorted({**d.get('seg', {}), HOY: n}.items())[-120:]); d['segh'] = f'{HOY} {HORA}'
+    except Exception as e:
+        print('Sin seguidores:', str(e)[:120])
+    for x in d['l']:
+        if x['e'] == 'publicada' and x.get('m') and x['f'] >= (AHORA.date() - datetime.timedelta(days=1)).isoformat():
+            try:
+                x['al'] = pide(f'/{x["m"]}/insights?metric=reach')['data'][0]['values'][0]['value']
+            except Exception as e:
+                print('Sin alcance:', str(e)[:120])
+    alc = {f: v for f, v in d.get('alc', {}).items() if f != HOY and not any(x['f'] == f and 'al' in x for x in d['l'])}
+    for x in d['l']:
+        if 'al' in x:
+            alc.setdefault(x['f'], {}).setdefault(x['h'], []).append(x['al'])
+    d['alc'] = dict(sorted(alc.items())[-60:])
 
 
 def con_link(d):
@@ -171,7 +200,7 @@ def main():
             print('Cuenta encontrada, cupo:', pide(f'/{cuenta()}/content_publishing_limit?fields=quota_usage,config').get('data'), API[0])
         except RuntimeError as x:
             print('PRUEBA DE CONEXION:', x)
-    recibe(d); publica(d); con_link(d)
+    recibe(d); publica(d); con_link(d); mide(d)
     for f in {x['f'] for x in d['l']}:
         n = sum(x['e'] == 'publicada' for x in d['l'] if x['f'] == f)
         if n:
