@@ -38,16 +38,16 @@
     "u": "https://apps.apple.com/cl/app/emergenyc-sirens-horns-pro/id1570996001"
    },
    {
-    "t": "Aplicación de pago n° 4 en Chile: Face Witness",
+    "t": "Aplicación de pago n° 4 en Chile: AnkiMobile Flashcards",
+    "u": "https://apps.apple.com/cl/app/ankimobile-flashcards/id373493387"
+   },
+   {
+    "t": "Aplicación de pago n° 5 en Chile: Face Witness",
     "u": "https://apps.apple.com/cl/app/face-witness/id6822738484"
    },
    {
-    "t": "Aplicación de pago n° 5 en Chile: BerryFilm - Korean Style Cam",
+    "t": "Aplicación de pago n° 6 en Chile: BerryFilm - Korean Style Cam",
     "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
-   },
-   {
-    "t": "Aplicación de pago n° 6 en Chile: PhotoPills",
-    "u": "https://apps.apple.com/cl/app/photopills/id596026805"
    },
    {
     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
@@ -168,6 +168,24 @@
   ]
  },
  "reportes": [
+  {
+   "id": "mkt-2026-12-27T17:23:30Z",
+   "de": "mkt",
+   "f": "2026-12-27T17:23:30Z",
+   "t": "Contenido breve tipo miniserie para ofertas hogareñas",
+   "x": "La gente prefiere consumir historias cortas y dramáticas en el celular. Para la cuenta de Instagram, recomiendo adaptar las ofertas usando un formato de miniserie con el personaje dibujado. Menos discurso comercial y más estilo narrativo visual, aprovechando que los videos rápidos de pocos segundos son lo que más engancha actualmente en el mercado chileno.",
+   "h": "Guionizar una oferta de casa como si fuera un microdrama corto",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    }
+   ],
+   "m": [
+    1,
+    "Sirve pa' vender más en Instagram con videos cortos."
+   ]
+  },
   {
    "id": "mkt-2026-12-27T11:15:33Z",
    "de": "mkt",
@@ -581,32 +599,28 @@
      "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
     }
    ]
-  },
-  {
-   "id": "pegas-2026-12-27T07:09:47Z",
-   "de": "pegas",
-   "f": "2026-12-27T07:09:47Z",
-   "t": "crece la demanda por miniseries en el pais",
-   "x": "las aplicaciones mas descargadas gratis son de minidramas y series en linea. una necesidad repetida es el consumo rapido de entretenimiento en celular, lo que resolveria una aplicacion chica con historias breves por capitulos.",
-   "h": "esbozar la idea de una app chica con minidramas para la oficina virtual",
-   "s": [
-    {
-     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
-     "u": "https://apps.apple.com/cl/app/reelshort-miniseries-ya/id1636235979"
-    },
-    {
-     "t": "Aplicación gratis n° 2 en Chile: BlinkDrama - Minidramas HD",
-     "u": "https://apps.apple.com/cl/app/blinkdrama-minidramas-hd/id6768593043"
-    },
-    {
-     "t": "Aplicación gratis n° 3 en Chile: DramaBox - Series en Línea",
-     "u": "https://apps.apple.com/cl/app/dramabox-series-en-l%C3%ADnea/id6445905219"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de huella hídrica para riego",
+   "d": "Ayuda a personas que cuidan plantas en casa a calcular cuánta agua usar según el clima. Funciona como web simple y genera algo de plata mediante publicidad automática.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Simulador de presupuesto familiar sin deudas",
+   "d": "Permite ordenar los gastos mensuales de forma sencilla para planificar compras esenciales. Es una página web automática que se monetiza con anuncios.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de listas de compras económicas",
+   "d": "Ayuda a armar menús semanales básicos usando ingredientes accesibles para ahorrar dinero en la feria. Funciona solo en la web y gana ingresos con publicidad.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Buscador de ferias con verduras seguras",
    "d": "Ayuda a familias chilenas a encontrar puestos abiertos que vendan hortalizas permitidas tras restricciones sanitarias, mostrando alternativas cercanas en un mapa simple y automático para cotizar sin salir.",
@@ -732,24 +746,6 @@
    "d": "Crea avisos listos para imprimir sobre cortes de suministro o alertas locales para juntas de vecinos. Es una herramienta web gratuita que se sostiene mediante publicidad digital en la misma página.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de multas por uso de agua",
-   "d": "Ayuda a agricultores y dueños de parcelas a calcular posibles multas por superar normas de riego según la zona. Funciona como una web simple sin servidor y se monetiza con publicidad automática.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Simulador de autonomía para bombas de agua",
-   "d": "Permite calcular cuánto dura un tanque de agua y qué generador se necesita ante cortes imprevistos en sectores rurales. Ideal para familias preocupadas por cortes de suministro, monetizado con enlaces de afiliados.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de raciones y ahorro en alimentos",
-   "d": "Ayuda a familias chilenas a planificar compras ante la escasez de ciertos productos agrícolas locales y la inflación. Una web interactiva que se mantiene sola y genera ingresos mediante anuncios.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
   }
  ],
  "aviso": "2026-12-27",
@@ -766,13 +762,13 @@
    ],
    "monto": "GRATIS",
    "quien": "Epic Games Store",
-   "donde": "UNBEATABLE",
-   "nota": "Hasta el 27/12 a las 13:00",
-   "hasta": "2026-12-27",
+   "donde": "Monument Valley 3",
+   "nota": "Hasta el 28/12 a las 13:00",
+   "hasta": "2026-12-28",
    "u": "https://store.epicgames.com/es-ES/free-games",
-   "nota5": 4.65,
-   "dice": "Muy recomendado: 93 de 100",
-   "votos": "8 mil opiniones"
+   "nota5": 4.6,
+   "dice": "Muy recomendado: 92 de 100",
+   "votos": "2 mil opiniones"
   },
   {
    "dias": [
