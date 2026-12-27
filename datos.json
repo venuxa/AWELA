@@ -133,6 +133,46 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T07:58:30Z",
+   "de": "mkt",
+   "f": "2026-12-27T07:58:30Z",
+   "t": "exito de productos visuales y descuentos altos",
+   "x": "se ve que los artículos atractivos para videos cortos y los grandes descuentos antes de navidad llaman la atención. recomiendo mostrar ofertas de la casa con un toque llamativo usando al personaje dibujado para destacar en instagram.",
+   "h": "revisar tres ofertas con rebajas grandes para publicarlas hoy con el dibujo.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T07:58:30Z",
+   "de": "pegas",
+   "f": "2026-12-27T07:58:30Z",
+   "t": "auge de miniseries y drama en celulares",
+   "x": "las aplicaciones gratis mas descargadas en chile son de miniseries y drama corto. hay una necesidad repetida de contenido rapido y entretenido en el telefono que la gente consume harto en su tiempo libre.",
+   "h": "anotar una idea de aplicacion chica basada en historias cortas para la oficina virtual.",
+   "s": [
+    {
+     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
+     "u": "https://apps.apple.com/cl/app/reelshort-miniseries-ya/id1636235979"
+    },
+    {
+     "t": "Aplicación gratis n° 2 en Chile: BlinkDrama - Minidramas HD",
+     "u": "https://apps.apple.com/cl/app/blinkdrama-minidramas-hd/id6768593043"
+    },
+    {
+     "t": "Aplicación gratis n° 3 en Chile: DramaBox - Series en Línea",
+     "u": "https://apps.apple.com/cl/app/dramabox-series-en-l%C3%ADnea/id6445905219"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T07:26:22Z",
    "de": "mkt",
    "f": "2026-12-27T07:26:22Z",
@@ -507,38 +547,28 @@
      "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
     }
    ]
-  },
-  {
-   "id": "pegas-2026-12-27T05:02:15Z",
-   "de": "pegas",
-   "f": "2026-12-27T05:02:15Z",
-   "t": "Sismo Detector guia la creacion de app util",
-   "x": "Entre las aplicaciones de pago lidera un detector de sismos en Chile. Esto repite la necesidad constante de estar alerta ante movimientos telúricos. Una app chica que avise sismos o guarde datos de emergencia seria util.",
-   "h": "Diseñar la interfaz basica de una app de alertas rapidas.",
-   "s": [
-    {
-     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
-     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
-    }
-   ]
-  },
-  {
-   "id": "mkt-2026-12-27T04:59:29Z",
-   "de": "mkt",
-   "f": "2026-12-27T04:59:29Z",
-   "t": "exito viral de productos rosas en videos cortos",
-   "x": "los productos rosas triunfan porque se lucen perfecto en videos cortos de quince segundos. te recomiendo mostrar los artículos de casa con ese enfoque visual en el personaje dibujado para atrapar la atención altiro en instagram.",
-   "h": "graba un reel de quince segundos mostrando un producto de casa rosado con el personaje.",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Simulador de repuestos para equipos antiguos",
+   "d": "Ayuda a talleres y personas comunes en Chile a saber si vale la pena arreglar un equipo viejo o comprar uno nuevo, reduciendo la basura electrónica. Monetiza con enlaces de afiliados a tiendas de repuestos.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de avisos para juntas de vecinos",
+   "d": "Permite crear carteles claros y listos para imprimir sobre cortes programados o reuniones de comunidad en Chile. Es útil para dirigentes vecinales que no saben diseñar. Monetiza con descargas de plantillas en PDF con diseños más llamativos.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Calculadora de consumo eléctrico para invierno",
+   "d": "Ayuda a familias en Chile a estimar cuánto subirá la cuenta de luz al usar estufas y calefactores según la potencia. Sirve para prevenir sorpresas a fin de mes. Monetiza con publicidad contextual de marcas de aislación térmica.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de raciones seguras con escasez",
    "d": "Ayuda a familias a planificar el uso de agua embotellada y viveres ante cortes prolongados en la zona sur, mostrando rendimientos segun cantidad de personas. Funciona sola en la web y puede incluir enlaces de afiliados.",
@@ -662,24 +692,6 @@
   {
    "t": "Alerta web comunitaria de calidad de agua",
    "d": "Avisa a vecinos sobre alertas de agua potable o cortes en su zona. Ayuda a familias a organizarse ante emergencias usando datos públicos. Monetiza con banners de marcas locales de filtros y bidones.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Planificador web de compras de verduras seguras",
-   "d": "Muestra qué ferias y mercados tienen stock disponible tras restricciones sanitarias o temporadas difíciles. Sirve para que caseros encuentren productos frescos sin dar vueltas. Monetiza destacando feriantes y verdulerías.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Directorio web de centros de ayuda local",
-   "d": "Conecta a personas con puntos de apoyo, albergues o centros de acopio cercanos durante emergencias. Facilita donar o pedir ayuda de forma ordenada. Monetiza con patrocinios de pymes solidarias.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Buscador de canchas y partidos amateur",
-   "d": "Ayuda a futboleros en Chile a armar pichangas y encontrar jugadores faltantes cerca. Funciona sin servidor mediante enlaces directos y se monetiza cobrando una pequeña comisión opcional al dueño de la cancha por destacar el recinto en el listado.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
