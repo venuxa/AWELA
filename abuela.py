@@ -282,7 +282,7 @@ article{{display:grid;grid-template-columns:42% 1fr;gap:16px;padding:16px 0;bord
 button,.nueva{{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:0 0 10px;padding:12px;border:2px solid {TE};border-radius:12px;background:#fff;color:{TO};font:600 16px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}}
 button.g,.nueva{{background:{TE};color:#fff}}button:focus-visible,.nueva:focus-visible{{outline:3px solid {GO};outline-offset:2px}}
 .fila{{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}}figure{{margin:0;flex:0 0 200px}}figure button{{margin-top:10px}}</style></head><body>
-<p><a href="./" style="color:{TO};display:inline-block;padding:10px 0">Volver al panel</a></p><h1>Awela Datitos</h1><p>Datos del {HOY[8:]}/{HOY[5:7]}</p><a class="nueva" href="@@FORM@@">Agregar oferta de Mercado Libre</a>{tarjetas or "<p>Todavía no hay ofertas de hoy.</p>"}{seccion}
+<p><a href="./" style="color:{TO};display:inline-block;padding:10px 0">Volver al panel</a></p><h1>Awela Datitos</h1><p>Datos del {HOY[8:]}/{HOY[5:7]}</p><a class="nueva" href="@@FORM@@">Agregar oferta de Mercado Libre</a>{tarjetas or "<p>Todavía no hay ofertas de hoy. Van a llegar solas cuando AliExpress esté conectado. Mientras tanto, agrega una de Mercado Libre con el botón de arriba.</p>"}{seccion}
 <script>
 const avisa=(b,t)=>{{const a=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=a,1800)}};
 document.addEventListener('click',async ev=>{{const b=ev.target.closest('button');if(!b)return;
@@ -294,7 +294,7 @@ document.addEventListener('click',async ev=>{{const b=ev.target.closest('button'
 </script></body></html>'''
 
 
-TEMAS = {'mkt': 'productos más vendidos tendencia ventas online Chile', 'redes': 'tendencias redes sociales Instagram TikTok Chile', 'ideas': 'emprendimiento aplicación Chile',
+TEMAS = {'mkt': 'productos más vendidos tendencia ventas online Chile', 'ideas': 'emprendimiento aplicación Chile',
          'pegas': 'pymes necesitan aplicación digital Chile', 'awela': 'ofertas hogar Chile tiendas', 'cuentas': 'ahorro finanzas personales Chile'}
 
 
@@ -341,12 +341,12 @@ def pedir_ia(orden, texto):
 
 
 def buscar_reportes(pistas, previos):
-    """Un reporte corto de Marketing, Redes y Mercado, solo con las pistas encontradas."""
-    quienes = [q for q in ('mkt', 'redes', 'pegas') if pistas.get(q)]
+    """Un reporte corto de Marketing y Mercado, solo con las pistas encontradas."""
+    quienes = [q for q in ('mkt', 'pegas') if pistas.get(q)]
     if not quienes:
         return []
     orden = ('Eres un equipo chico que ayuda a una persona en Chile con dos proyectos: una cuenta de Instagram de ofertas para la casa con un personaje dibujado, y una oficina virtual donde nacen aplicaciones chicas. '
-             'mkt es Marketing, redes lleva Instagram y pegas estudia el mercado: saca de las pistas una necesidad que se repite y que aplicacion chica la resolveria. mkt dice que se esta vendiendo y como aprovecharlo. Cada uno deja un reporte sin que se lo pidan. '
+             'mkt es Marketing y pegas estudia el mercado: saca de las pistas una necesidad que se repite y que aplicacion chica la resolveria. mkt dice que se esta vendiendo y como aprovecharlo. Cada uno deja un reporte sin que se lo pidan. '
              'Responde solo JSON: {"reportes":[{"de":"mkt","titulo":"maximo 9 palabras","texto":"que encontraste en las pistas y que recomiendas, en maximo 70 palabras","hacer":"un paso concreto para hoy","fuentes":[numeros de las pistas usadas]}]}. '
              'Las pistas son solo titulares: no des por hecho lo que no dicen, y no inventes cifras ni prometas ingresos. Escribe en espanol chileno simple, con tildes, sin markdown y sin asumir si la persona es hombre o mujer.')
     texto = 'Pistas: ' + json.dumps({q: [f'{i}. {x["t"]}' for i, x in enumerate(pistas[q], 1)] for q in quienes}, ensure_ascii=False) + '\nNo repitas: ' + json.dumps([x['t'] for x in previos[:12]], ensure_ascii=False)
@@ -623,7 +623,7 @@ pinta();
 
 
 PANEL = r'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Mi panel</title><style>
+<link rel="apple-touch-icon" href="hoy/oficina-icono.jpg"><meta name="apple-mobile-web-app-title" content="Mi oficina"><title>Mi panel</title><style>
 :root{color-scheme:light dark;--f:#F5F3EE;--c:#fff;--t:#1C2422;--s:#5C6865;--l:#DCD8CE;--v:#146B5D;--vt:#fff;--ok:#14734F;--mal:#B3261E;--am:#8A5A00}
 @media(prefers-color-scheme:dark){:root{--f:#121816;--c:#1B2421;--t:#EEF2F0;--s:#A3B0AC;--l:#31403B;--v:#5CC9B2;--vt:#08251F;--ok:#6BD3A4;--mal:#FF9B92;--am:#F0C060}}
 *{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:24px 16px 72px;font:16px/1.5 system-ui,sans-serif;background:var(--f);color:var(--t)}
@@ -647,7 +647,7 @@ dialog{width:min(100%,560px);height:min(94dvh,860px);max-width:none;max-height:n
 .pil{position:absolute;left:0;top:0;pointer-events:auto;min-height:28px;gap:6px;padding:3px 10px;border:0;border-radius:99px;background:#fffffff2;color:#1a2044;font-size:13px;white-space:nowrap;box-shadow:0 2px 8px #0005}.pil::after{content:"";position:absolute;inset:-9px -4px}.pil i{width:8px;height:8px;border-radius:9px;background:#8d9ad6}.pil[data-e=ok] i{background:#1fae6c}.pil[data-e=corre] i{background:#f0a400}.pil[data-e=mal]{background:#c3132e;color:#fff}.pil[data-e=mal] i{background:#fff}.pil em{font-style:normal;font-weight:800}.pil em:empty{display:none}.pil[aria-pressed=true]{background:#ffd34d;color:#1a2044}.pil.va{background:#ffffff30;color:#fff;font-weight:500}#casa:not(.no) .pil.va{background:#1a204499}
 .ba,.zo{position:absolute;display:flex;gap:8px;left:12px;top:12px;flex-wrap:wrap}.zo{left:auto;right:12px;top:auto;bottom:12px;flex-direction:column}.ba button,.zo button{min-height:44px;border:0;background:#1a2044d9;color:#fff;font-size:14px}.zo button{width:44px;padding:0;font-size:22px}
 #casa.full{position:fixed;inset:0;z-index:9;margin:0;background:#141936}#casa.full .o{height:100%;margin:0;border:0;border-radius:0}#casa.full #tres,#casa.full #ofi3{height:100%}#casa.full #ofi3{touch-action:none}#casa.full #sel{position:absolute;right:12px;bottom:12px;left:12px;max-width:none;max-height:52%;overflow:auto;margin:0}#casa.full #sel>.s{display:none}#casa.full .zo{bottom:auto;top:72px}@media(min-width:800px){#casa.full #sel{left:auto;width:380px;top:12px;bottom:auto;max-height:calc(100% - 24px)}#casa.full .zo{right:auto;left:12px}}
-.pil.mini{font-size:10.5px;min-height:18px;padding:1px 6px;gap:4px}.pil.mini i{width:6px;height:6px}.tip{display:flex;gap:6px;overflow-x:auto;margin:14px 0 12px;padding-bottom:4px}.tip button{flex:0 0 auto;min-height:44px;padding:6px 14px;font-size:14px}.tip button[aria-pressed=true]{background:var(--v);color:var(--vt)}.nots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px;background:#efe4d2;border:6px solid #8a5a3c;border-radius:10px;max-height:640px;overflow:auto}.nots>.s{color:#6b4d3a;grid-column:1/-1}.pos{color:#2a1f1a;transform:rotate(var(--g));box-shadow:2px 4px 8px #0003;border-radius:3px}.pos .cab_{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;width:100%;min-height:132px;padding:12px;border:0;color:inherit;text-align:left;font:inherit;line-height:1.3}.pos .cab_ .s{color:#5b4635;font-size:13px}.pos .cab_ .s:last-child{margin-top:auto}.pos.ab{grid-column:1/-1}.pos.ab .cab_{min-height:0}.pos>p{padding:0 12px 10px}.pos .fil{flex-wrap:wrap;padding:0 12px 12px;gap:8px}.pos .fil button{border-color:#2a1f1a;color:#2a1f1a;font-size:14px}.li{padding:6px 0}#chd>div{padding-bottom:14px}.dich{position:absolute;left:0;top:0;max-width:min(230px,62vw);padding:8px 12px;border-radius:14px 14px 14px 3px;background:#fff;color:#1a2044;font-size:14px;line-height:1.35;box-shadow:0 4px 16px #0006;pointer-events:none}.bot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.bot button{font-size:14px;padding:8px 10px}.acc{display:grid;gap:12px}.rep{gap:6px}.rep.nu{border-color:var(--v);border-width:2px}.rep a{color:var(--v)}.rep .fil{margin-top:auto;flex-wrap:wrap}#sel .rep{background:var(--f)}.pil em.n{background:#c3132e;color:#fff;border-radius:9px;min-width:17px;padding:0 5px;font-size:11px;line-height:17px;text-align:center}.mic{width:100%;border-color:var(--v)}.mic.on{background:#c3132e;border-color:#c3132e;color:#fff}.mi{margin-top:8px}.fil{display:flex;gap:4px}.lin{grid-template-columns:1fr auto}.gr{margin-top:6px}.chat{display:grid;gap:10px}.tx{white-space:pre-wrap;overflow-wrap:anywhere}.yo{justify-self:end;background:var(--v);color:var(--vt);padding:8px 12px;border-radius:12px;max-width:88%}.el{background:var(--f);padding:10px 12px;border-radius:12px}#ent:not(:empty){margin-top:12px}#dia a{color:var(--v)}button:disabled{opacity:.55}[hidden]{display:none!important}
+.pil.mini{font-size:10.5px;min-height:18px;padding:1px 6px;gap:4px}.pil.mini i{width:6px;height:6px}.tip{display:flex;gap:6px;overflow-x:auto;margin:14px 0 12px;padding-bottom:4px}.tip button{flex:0 0 auto;min-height:44px;padding:6px 14px;font-size:14px}.tip button[aria-pressed=true]{background:var(--v);color:var(--vt)}.nots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:16px;background:#efe4d2;border:6px solid #8a5a3c;border-radius:10px;max-height:640px;overflow:auto}.nots>.s{color:#6b4d3a;grid-column:1/-1}.pos{color:#2a1f1a;transform:rotate(var(--g));box-shadow:2px 4px 8px #0003;border-radius:3px}.pos .cab_{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;width:100%;min-height:132px;padding:12px;border:0;color:inherit;text-align:left;font:inherit;line-height:1.3}.pos .cab_ .s{color:#5b4635;font-size:13px}.pos .cab_ .s:last-child{margin-top:auto}.pos.ab{grid-column:1/-1}.pos.ab .cab_{min-height:0}.pos>p{padding:0 12px 10px}.pos .fil{flex-wrap:wrap;padding:0 12px 12px;gap:8px}.pos .fil button{border-color:#2a1f1a;color:#2a1f1a;font-size:14px}.li{padding:6px 0}#chd>div{padding-bottom:14px}.dich{position:absolute;left:0;top:0;max-width:min(230px,62vw);padding:8px 12px;border-radius:14px 14px 14px 3px;background:#fff;color:#1a2044;font-size:14px;line-height:1.35;box-shadow:0 4px 16px #0006;pointer-events:none}.fal{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--l)}.fal a{color:var(--v);min-height:44px;display:inline-flex;align-items:center;margin-right:14px}.fal button{justify-self:start}.bot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.bot button{font-size:14px;padding:8px 10px}.acc{display:grid;gap:12px}.rep{gap:6px}.rep.nu{border-color:var(--v);border-width:2px}.rep a{color:var(--v)}.rep .fil{margin-top:auto;flex-wrap:wrap}#sel .rep{background:var(--f)}.pil em.n{background:#c3132e;color:#fff;border-radius:9px;min-width:17px;padding:0 5px;font-size:11px;line-height:17px;text-align:center}.mic{width:100%;border-color:var(--v)}.mic.on{background:#c3132e;border-color:#c3132e;color:#fff}.mi{margin-top:8px}.fil{display:flex;gap:4px}.lin{grid-template-columns:1fr auto}.gr{margin-top:6px}.chat{display:grid;gap:10px}.tx{white-space:pre-wrap;overflow-wrap:anywhere}.yo{justify-self:end;background:var(--v);color:var(--vt);padding:8px 12px;border-radius:12px;max-width:88%}.el{background:var(--f);padding:10px 12px;border-radius:12px}#ent:not(:empty){margin-top:12px}#dia a{color:var(--v)}button:disabled{opacity:.55}[hidden]{display:none!important}
 </style></head><body>
 <h1>Mi panel</h1><p class="s" id="hoy"></p>
 <div class="sed" role="group" aria-label="Qué parte ver"><button id="sc" aria-pressed="true">Toda la oficina</button><button id="st" aria-pressed="false">Equipo de proyectos</button></div>
@@ -679,6 +679,7 @@ dialog{width:min(100%,560px);height:min(94dvh,860px);max-width:none;max-height:n
 <label>Detalle<input name="d" maxlength="80" placeholder="Comisión, dominio, publicidad"></label><button class="p">Anotar</button></form></details>
 <ul id="mov"></ul>
 </div>
+<h2>En tu iPhone</h2><p class="s">Deja la oficina en la pantalla de inicio como widget.</p><a class="z" href="hoy/widget.html">Poner el widget</a>
 <h2>Respaldo</h2><p class="s">Tus proyectos, tu plata, tu rutina y lo del Taller se guardan solo en este navegador. Nadie más los ve, pero tampoco aparecen en otro equipo. Guarda una copia de vez en cuando.</p>
 <div class="d"><button id="gu">Guardar copia</button><button id="ca">Cargar copia</button><input id="ar" type="file" accept="application/json,.json" hidden></div><p class="s" id="av" role="status"></p>
 <script>
@@ -692,26 +693,25 @@ const limpio=x=>({proy:(Array.isArray(x?.proy)?x.proy:[]).filter(p=>p&&p.id&&p.n
 let D;try{D=limpio(JSON.parse(localStorage.getItem(CL)))}catch{D=limpio()}
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(D))}catch{$('av').textContent='Este navegador no deja guardar. Usa "Guardar copia".'}pinta()};
 const FIJOS=[{id:'awela',n:'Awela Datitos',t:'Ofertas para Instagram',repo:REPO,wf:'abuela.yml',est:HOY===dia?(N?N+(N===1?' oferta':' ofertas')+' de hoy':'Sin ofertas de hoy todavía'):'Sin ofertas de hoy todavía',
-  l:[['Abrir ofertas del día','abuela.html',1],['Agregar oferta de Mercado Libre','https://github.com/'+REPO+'/issues/new?template=oferta.yml']]},
+  l:[['Abrir ofertas del día','hoy/',1],['Agregar oferta de Mercado Libre','https://github.com/'+REPO+'/issues/new?template=oferta.yml']]},
  {id:'previa',n:'Previa',t:'Análisis de partidos',repo:U+'/previa',wf:'actualizar.yml',est:'Se actualiza dos veces al día',l:[['Abrir Previa','/previa/',1]]}];
 const nombre=id=>TODOS().find(p=>p.id===id)?.n||'Proyecto borrado';
 const saldo=id=>D.mov.filter(m=>m.p===id).reduce((s,m)=>s+(m.t==='i'?m.m:-m.m),0);
 const corr={},dec=(v,n)=>v.toFixed(n).replace('.',',');
 // ---- El mejor dato: se lo preguntamos a Previa, que ya sabe calcularlo
 // ---- Trabajadores de IA (Gemini). La clave vive solo en este navegador.
-const EQUIPO=[{id:'redes',n:'Redes',t:'Ideas y textos para Instagram',fijo:1,d:'Pídele ideas de reels, textos o un plan para la semana.'},{id:'cuentas',n:'Cuentas',t:'Cuida la plata',fijo:1,d:'Mira lo que anotaste en Plata y te dice cómo vas.'},{id:'entrena',n:'Entrenador',t:'Tu rutina de ejercicios',fijo:1,d:'Arma tu rutina, la cambia y te explica cada ejercicio.'}],
+const EQUIPO=[{id:'cuentas',n:'Cuentas',t:'Cuida la plata',fijo:1,d:'Mira lo que anotaste en Plata y te dice cómo vas.'},{id:'entrena',n:'Entrenador',t:'Tu rutina de ejercicios',fijo:1,d:'Arma tu rutina, la cambia y te explica cada ejercicio.'}],
  TALLER=[{id:'jefa',n:'Jefa',t:'Coordina a todo el equipo',fijo:1,ta:1,d:'Junta lo que encontró cada uno, decide qué conviene y arma el plan.'},{id:'ideas',n:'Ideas',t:'Busca ideas nuevas',fijo:1,ta:1,d:'Busca ideas cuatro veces al día, y cuando se lo pidas.'},{id:'diseno',n:'Diseño',t:'Diseño web y pantallas',fijo:1,ta:1,d:'Pídele cómo se vería algo o cómo hacerlo más simple.'},{id:'codigo',n:'Código',t:'Construye las aplicaciones',fijo:1,ta:1,d:'Pregúntale si algo se puede hacer y qué costaría.'},{id:'datos',n:'Datos',t:'Te dice si algo funciona',fijo:1,ta:1,d:'Compara la plata que entra y sale, y te dice si conviene seguir, cambiar o parar un proyecto.'},{id:'pegas',n:'Mercado',t:'Qué está pidiendo la gente',fijo:1,ta:1,d:'Mira qué se descarga, qué se busca y qué piden en Workana, y saca ideas de proyectos.'},{id:'mkt',n:'Marketing',t:'Qué se vende y cómo',fijo:1,ta:1,d:'Elige la idea con más salida, a quién vendérsela y cómo llegar a esa gente.'}];
 const TODOS=()=>[...FIJOS,...EQUIPO,...TALLER,...D.proy],LISTA=@@LISTA@@,KIA='panel-ia',KCH='panel-chat';
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let clave=lee(KIA,''),chat=lee(KCH,{}),piensa=new Set(),fallo={},entregas=[],mandando=false,borr={};
-const ROL={awela:'Eres la Awela Datitos, encargada de las ofertas para la casa. Señora chilena, viuda, cómoda, que tuvo un almacén y sabe cuánto valen las cosas. Ayudas a elegir ofertas y a escribir los textos con que se publican. No vendes: pasas el dato.',
+const ROL={awela:'Eres la Awela Datitos, encargada de las ofertas para la casa. Señora chilena, viuda, cómoda, que tuvo un almacén y sabe cuánto valen las cosas. Ayudas a elegir ofertas y a escribir los textos con que se publican. También ves el Instagram de la cuenta, que es anónima y usa un personaje dibujado: historias, carruseles y textos cortos que no suenen a robot. Toda publicación con link de afiliado tiene que decir Publicidad. No vendes: pasas el dato.',
  previa:'Eres el analista de partidos de Previa. Explicas los datos que calculó Previa. Nunca dices que una apuesta es segura, siempre dices desde qué cuota conviene y no animas a apostar más plata ni a recuperar pérdidas. Tú no apuestas: decide y apuesta la persona.',
- redes:'Eres el encargado de Instagram de la cuenta Awela Datitos, de ofertas para la casa en Chile, anónima y con un personaje dibujado. Propones reels, historias, carruseles y textos cortos que no suenen a robot. Toda publicación con link de afiliado tiene que decir Publicidad.',
  cuentas:'Eres quien lleva las cuentas. Revisas los movimientos anotados, sumas con cuidado y dices en simple qué proyecto gana o pierde. No recomiendas inversiones específicas: das información para que la persona decida.',
  entrena:'Eres el entrenador de la oficina. Ayudas con la rutina de fuerza y movilidad de la aplicación Mi rutina: explicas ejercicios, propones cambios y animas sin retar. Partes suave y subes de a poco. No diagnosticas, no das dietas ni metas de peso o calorías. Si hay dolor, mareo, lesión, operación reciente o una condición de salud, dices que pare y que lo consulte con un profesional antes de seguir.'};
 async function contexto(id){return await contexto_(id)+pTxt(id)}
 async function contexto_(id){const h='Hoy es '+new Date().toLocaleString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'})+'.';
- if(id==='awela'||id==='redes')return h+(HOY===dia&&LISTA.length?' Ofertas de hoy: '+JSON.stringify(LISTA):' Hoy todavía no hay ofertas cargadas.');
+ if(id==='awela')return h+(HOY===dia&&LISTA.length?' Ofertas de hoy: '+JSON.stringify(LISTA):' Hoy todavía no hay ofertas cargadas.');
  if(id==='previa'){if(dato.e!=='listo')await buscaDato();return h+(dato.e==='listo'&&dato.o.length?' Mejores datos según Previa: '+JSON.stringify(dato.o.map(x=>({partido:x.a+' vs '+x.b,cuando:x.f,liga:x.t,apuesta:x.ap,probabilidad:Math.round(x.q*100)+'%',conviene_si_paga_mas_de:dec(1/x.q,2)})))+(dato.n?` Datos parecidos acertaron ${dato.a} de ${dato.n}.`:''):' No hay datos de partidos disponibles ahora.')}
  if(id==='cuentas')return h+' Movimientos: '+(D.mov.length?JSON.stringify(D.mov.slice(-150).map(m=>({proyecto:nombre(m.p),tipo:m.t==='i'?'ganancia':'gasto',pesos:m.m,fecha:m.f,detalle:m.d}))):'no hay ninguno anotado.');
  if(id==='datos'){const s=TODOS().filter(p=>D.mov.some(m=>m.p===p.id)).map(p=>({proyecto:p.n,puesto:D.mov.filter(m=>m.p===p.id&&m.t==='g').reduce((a,m)=>a+m.m,0),ganado:D.mov.filter(m=>m.p===p.id&&m.t==='i').reduce((a,m)=>a+m.m,0)}));if(dato.e!=='listo')await buscaDato();const r=lee('mi-rutina-v1',null);return h+' Plata por proyecto, en pesos: '+JSON.stringify(s)+'. Ofertas de hoy en Awela: '+(HOY===dia?LISTA.length:0)+'. Previa: '+(dato.n?`datos parecidos acertaron ${dato.a} de ${dato.n}`:'sin datos ahora')+'. Corridas automáticas recientes: '+JSON.stringify(Object.values(nov).flat().map(x=>({p:x.p,ok:x.s==='ok',f:x.f})))+'. Entrenamientos anotados: '+(r?.hist?.length||0)+'. Taller: '+W.p.length+' proyectos, '+W.p.filter(p=>p.html).length+' construidos. No hay datos de seguidores ni ventas de Instagram: si hacen falta, pídelos.'}
@@ -732,7 +732,7 @@ async function pideA(id,q,voz){const p=TODOS().find(x=>x.id===id);if(!p||piensa.
  piensa.delete(id);pon(KCH,chat);pinta();return out}
 async function pideTodos(q,voz){if(mandando||tarea)return;const ss=sede;mandando=true;entregas=[];$('ave').textContent='Repartiendo el trabajo.';if(ss==='c')Ofi3.reunion?.(true,'t');Ofi3.reunion?.(true,ss);
  try{const l=TODOS().filter(p=>sede!=='t'||p.ta).map(p=>({id:p.id,nombre:p.n,hace:p.t+(p.d?'. '+p.d:'')}));let x;try{x=JSON.parse(await gemini('Repartes trabajo en una oficina. Responde solo JSON: {"tareas":[{"id":"...","pide":"..."}]}. Elige entre 1 y 3 personas, solo las que hagan falta. Personas: '+JSON.stringify(l),[{role:'user',parts:[{text:q}]}],1)).tareas}catch(e){if(e instanceof SyntaxError)x=null;else throw e}
-  x=(Array.isArray(x)?x:[]).filter((t,i,a)=>t&&l.some(p=>p.id===t.id)&&a.findIndex(z=>z.id===t.id)===i).slice(0,3);if(!x.length)x=[{id:ss==='t'?'jefa':'redes',pide:q}];
+  x=(Array.isArray(x)?x:[]).filter((t,i,a)=>t&&l.some(p=>p.id===t.id)&&a.findIndex(z=>z.id===t.id)===i).slice(0,3);if(!x.length)x=[{id:ss==='t'?'jefa':'awela',pide:q}];
   $('ave').textContent='Trabajando: '+x.map(t=>nombre(t.id)).join(', ')+'.';Ofi3.reunion?.(false,ss);Ofi3.reunion?.(false,'t');
   await Promise.all(x.map(async t=>{const r=await pideA(t.id,String(t.pide||q),voz);entregas.push({id:t.id,x:r||fallo[t.id]||'Está ocupado con otra cosa.',mal:!r});verEntregas()}));$('ave').textContent='Listo.'}
  catch(e){$('ave').textContent=e.message}Ofi3.reunion?.(false,ss);Ofi3.reunion?.(false,'t');mandando=false}
@@ -795,7 +795,7 @@ function vTaller(){const a=document.activeElement;if(a?.closest?.('#lt')&&a.tagN
  for(const b of[$('bco'),$('bbi'),$('fi').querySelector('button')])b.disabled=!!tarea;Ofi3.arma?.()}
 function iraSede(s,deja){sede=s;document.body.classList.toggle('enT',s==='t');$('sc').setAttribute('aria-pressed',s==='c');vRep();$('st').setAttribute('aria-pressed',s==='t');$('bs').textContent=s==='c'?'Ver proyectos':'Ver toda la oficina';$('ft').q.placeholder=s==='t'?'Reunión, equipo: tengo este problema':'Pídele algo a la oficina';if(!deja){if(Ofi.sel)Ofi.elige(Ofi.sel);Ofi3.sede?.(s)}}
 // ---- Hablarles por audio: se graba, la IA lo pasa a texto y la respuesta se lee en voz alta
-let graba=null;const VOZ={awela:[.92,.9],previa:[1,1.08],redes:[1.25,1.05],cuentas:[.85,1],entrena:[.8,1.05],jefa:[1.1,1],ideas:[1.3,1.08],diseno:[1.05,1],codigo:[.9,1],datos:[.88,.98],pegas:[1.18,1.02],mkt:[1.28,1.08]};
+let graba=null;const VOZ={awela:[.92,.9],previa:[1,1.08],cuentas:[.85,1],entrena:[.8,1.05],jefa:[1.1,1],ideas:[1.3,1.08],diseno:[1.05,1],codigo:[.9,1],datos:[.88,.98],pegas:[1.18,1.02],mkt:[1.28,1.08]};
 const calla=()=>{try{speechSynthesis.cancel()}catch{}},lee_=(id,t)=>{try{const u=new SpeechSynthesisUtterance(t.slice(0,1800)),v=speechSynthesis.getVoices(),b=v.find(x=>/es[-_]CL/i.test(x.lang))||v.find(x=>/es[-_](419|MX|US|AR|CO)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang));if(b)u.voice=b;u.lang=b?.lang||'es-CL';[u.pitch,u.rate]=VOZ[id]||[1,1];speechSynthesis.speak(u)}catch{}};
 const b64=a=>new Promise((s,n)=>{const r=new FileReader;r.onload=()=>s(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(a)});
 async function aWav(blob){const x=new(window.AudioContext||window.webkitAudioContext)();try{const d=await x.decodeAudioData(await blob.arrayBuffer()),o=new OfflineAudioContext(1,Math.max(1,Math.ceil(d.duration*16000)),16000),f=o.createBufferSource();f.buffer=d;f.connect(o.destination);f.start();const p=(await o.startRendering()).getChannelData(0),w=new DataView(new ArrayBuffer(44+p.length*2)),t=(i,s)=>[...s].forEach((c,k)=>w.setUint8(i+k,c.charCodeAt(0)));t(0,'RIFF');w.setUint32(4,36+p.length*2,true);t(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);t(36,'data');w.setUint32(40,p.length*2,true);for(let i=0;i<p.length;i++)w.setInt16(44+i*2,Math.max(-1,Math.min(1,p[i]))*32767,true);return new Blob([w.buffer],{type:'audio/wav'})}finally{x.close()}}
@@ -814,12 +814,18 @@ async function armaRutina(q){if(tarea||!pideK())return;tarea='r';fallo={...fallo
 function vEntrena(){const v=lee('mi-rutina-v1',null),c=el('div',{className:'dato'}),i=el('input',{placeholder:'3 días, en casa, 25 minutos',maxLength:300});i.setAttribute('aria-label','Cuéntale cómo quieres tu rutina');
  c.append(el('a',{className:'z p',href:'hoy/rutina.html',textContent:v?.dias?.length?'Entrenar':'Abrir Mi rutina'}),el('label',{},'O pídele una rutina nueva a él'),el('form',{className:'lin',onsubmit(e){e.preventDefault();const q=i.value.trim();if(q){i.blur();armaRutina(q)}}},i,el('button',{textContent:'Armar',disabled:!!tarea})));
  const a=lee('mi-rutina-antes',null);if(a?.dias?.length)c.append(el('button',{className:'x',textContent:'Volver a la rutina anterior',onclick(){const n=lee('mi-rutina-v1',{})||{};pon('mi-rutina-v1',{...n,dias:a.dias,prox:0,vd:0,J:null});try{localStorage.removeItem('mi-rutina-antes')}catch{}pinta()}}));return c}
+const FALTA=@@FALTA@@;
+function vFalta(){const ig=lee('panel-ig',false),sec='https://github.com/'+REPO+'/settings/secrets/actions/new',it=[
+ [FALTA.ali&&!FALTA.error,'Conectar AliExpress',FALTA.error?'Las claves están, pero AliExpress respondió: '+FALTA.error:'Entra a Portals, pide acceso en Tools, API, y crea la aplicación. Guarda en GitHub tres secretos: ALI_KEY, ALI_SECRET y ALI_TRACKING.',[['Abrir AliExpress Portals','https://portals.aliexpress.com/'],['Guardar un secreto',sec]]],
+ [FALTA.ia,'Poner la clave de Google en GitHub','Guárdala como GEMINI_KEY. Con eso el equipo trabaja con el panel cerrado.',[['Guardar un secreto',sec]]],
+ [FALTA.oferta,'Cargar la primera oferta','Usa el botón de Mercado Libre. En unos minutos aparece la boleta lista.',[]],
+ [ig,'Crear el Instagram','Que sea cuenta profesional, por ejemplo aweladatitos.',[],1]],li=it.filter(x=>x[0]).length;
+ return el('details',{className:'falta',open:li<it.length},el('summary',{textContent:li===it.length?'Todo listo':'Qué falta: '+(it.length-li)+' de '+it.length}),...it.map(([ok,t,d,l,mano])=>el('div',{className:'fal'},el('b',{textContent:(ok?'✓ ':'')+t}),ok?null:el('span',{className:'s',textContent:d}),ok||!l.length?null:el('div',{className:'fil',style:'flex-wrap:wrap'},l.map(([n,h])=>el('a',{href:h,textContent:n,target:'_blank',rel:'noopener'}))),mano?el('button',{className:'x',textContent:ok?'Desmarcar':'Ya la creé',onclick(){pon('panel-ig',!ig);pinta()}}):null)))}
 function vPegas(){return el('div',{className:'dato'},el('p',{className:'s',textContent:'Yo no puedo entrar a Workana, porque no lo permiten. Mira qué están pidiendo, copia varios avisos juntos y pégamelos abajo: te digo qué aplicación sale de ahí.'}),el('a',{className:'z',href:'https://www.workana.com/es/jobs?category=it-programming&language=es',target:'_blank',rel:'noopener noreferrer',textContent:'Ver qué piden en Workana'}))}
 // ---- Botones con las tareas tipicas y reportes que llegan solos
 const PISTAS=@@PISTAS@@,REPS=@@REPS@@,KRE='panel-reportes';
 const ACC={awela:[['Elige la mejor de hoy','Elige la mejor oferta de hoy y dime por qué en pocas líneas.'],['Textos para publicar','Escribe el texto para publicar cada oferta de hoy, corto y listo para copiar. Incluye que es publicidad.'],['Qué buscar mañana','Dime 5 tipos de productos para la casa que convendría buscar en oferta esta semana y por qué, según la época del año en Chile.']],
  previa:[['Explícame los datos','Explícame en simple los mejores datos de los partidos y qué debería revisar antes.'],['Cuáles evitar','De los datos que tienes, dime cuáles son más dudosos y por qué.']],
- redes:[['3 ideas de reels','Dame 3 ideas de reels para esta semana: qué se ve en los primeros segundos, qué pasa y el texto.'],['Plan de la semana','Hazme un plan de lunes a domingo con qué publicar cada día y a qué hora.'],['Texto para la biografía','Escribe 3 opciones de biografía para la cuenta, de máximo 150 caracteres.'],['Historias para hoy','Dame 4 historias para hoy, una por línea, con el texto listo.']],
  cuentas:[['¿Cómo voy?','Hazme un resumen de cómo voy con la plata: cuánto puse, cuánto gané y qué proyecto va mejor y peor.'],['En qué gasto más','Dime en qué se me va más plata y qué podría recortar.'],['Plan para ahorrar','Hazme un plan simple para ahorrar. Si te faltan datos, dime cuáles anotar.']],
  entrena:[['¿Qué me toca?','Dime qué día de la rutina me toca y dame 3 consejos para hacerlo bien.'],['Hazla más suave','Dime cómo hacer más suave la rutina actual, ejercicio por ejercicio.'],['¿Cómo voy?','Mira mis últimos entrenamientos y dime cómo voy, sin retarme.']],
  jefa:[['¿Qué hacemos hoy?','Lee los reportes del equipo y dime la única tarea más importante para hoy, quién la hace y por qué.'],['Resumen del equipo','Júntame en un solo resumen lo que reportó cada uno y tu decisión.'],['Ordena los proyectos','Ordena mis proyectos por prioridad y di cuál dejarías en pausa.'],['Plan de la semana','Hazme un plan realista para esta semana, con una tarea por día y quién del equipo la hace.']],
@@ -831,9 +837,9 @@ const ACC={awela:[['Elige la mejor de hoy','Elige la mejor oferta de hoy y dime 
  mkt:[['La mejor idea para vender','De las ideas y proyectos que hay, elige la que tiene mejor salida, a quién se la venderías y por qué pagaría.'],['Qué se está vendiendo','Con las pistas que tienes, dime qué encontraste sobre lo que se está vendiendo y cómo lo aprovechamos.'],['Mejora mi idea','Toma mi último proyecto y hazlo más fácil de vender.'],['Cómo conseguir gente','Dime cómo conseguir los primeros usuarios o seguidores sin pagar, paso a paso.']]};
 const ACP=[['¿Qué hago ahora?','Dime cuál es el próximo paso más útil para este proyecto y cómo hacerlo.'],['Dame ideas','Dame 3 ideas para mejorar este proyecto.'],['Cómo daría plata','Dime cómo podría dar plata este proyecto, siendo realista.']];
 // cada cuantas horas deja un reporte y que revisa
-const TOCA={mkt:[10,'qué se está vendiendo o moviendo según las pistas y cómo aprovecharlo en los proyectos'],redes:[12,'una idea para publicar hoy en Instagram, usando algo de las pistas si sirve'],ideas:[8,'una oportunidad o idea nueva que salga de las pistas'],pegas:[10,'una necesidad que se repite en las pistas y qué aplicación chica saldría de ahí'],jefa:[12,'tu decisión como coordinadora: qué de lo que reportó el equipo vale la pena, qué se hace hoy y quién lo hace'],awela:[20,'cuál es la mejor oferta de hoy y cómo la publicarías',()=>HOY===dia&&LISTA.length],cuentas:[24,'cómo va la plata y un consejo concreto',()=>D.mov.length],datos:[24,'qué proyecto seguir, cambiar o parar según los números, y qué falta anotar',()=>D.mov.length||W.p.length],entrena:[24,'qué toca entrenar y un consejo',()=>lee('mi-rutina-v1',null)?.dias?.length]};
+const TOCA={mkt:[10,'qué se está vendiendo o moviendo según las pistas y cómo aprovecharlo en los proyectos'],ideas:[8,'una oportunidad o idea nueva que salga de las pistas'],pegas:[10,'una necesidad que se repite en las pistas y qué aplicación chica saldría de ahí'],jefa:[12,'tu decisión como coordinadora: qué de lo que reportó el equipo vale la pena, qué se hace hoy y quién lo hace'],awela:[20,'cuál es la mejor oferta de hoy y cómo la publicarías',()=>HOY===dia&&LISTA.length],cuentas:[24,'cómo va la plata y un consejo concreto',()=>D.mov.length],datos:[24,'qué proyecto seguir, cambiar o parar según los números, y qué falta anotar',()=>D.mov.length||W.p.length],entrena:[24,'qué toca entrenar y un consejo',()=>lee('mi-rutina-v1',null)?.dias?.length]};
 let RE=(x=>({l:Array.isArray(x?.l)?x.l:[],v:Array.isArray(x?.v)?x.v:[],auto:x?.auto!==false,ult:x?.ult||{}}))(lee(KRE,null)),repT=false,masR=false;
-const todosR=()=>[...RE.l,...REPS].filter((q,i,a)=>q&&q.id&&q.de&&a.findIndex(z=>z.id===q.id)===i).sort((a,b)=>b.f.localeCompare(a.f)),nuevosR=()=>todosR().filter(q=>!RE.v.includes(q.id)&&Date.now()-new Date(q.f)<5*864e5),nR=id=>nuevosR().filter(q=>q.de===id).length;
+const todosR=()=>[...RE.l,...REPS].filter((q,i,a)=>q&&q.id&&q.de&&q.de!=="redes"&&a.findIndex(z=>z.id===q.id)===i).sort((a,b)=>b.f.localeCompare(a.f)),nuevosR=()=>todosR().filter(q=>!RE.v.includes(q.id)&&Date.now()-new Date(q.f)<5*864e5),nR=id=>nuevosR().filter(q=>q.de===id).length;
 const gR=()=>{RE.l=RE.l.slice(0,60);RE.v=RE.v.slice(-300);pon(KRE,RE);vRep();pinta()},pista=id=>PISTAS[id]||(['jefa','datos','codigo','diseno'].includes(id)?[]:PISTAS.ideas)||[];
 const pTxt=id=>{const l=pista(id);return l.length?' Pistas encontradas en internet, numeradas (son titulares, no los leíste completos): '+l.map((q,i)=>`${i+1}. ${q.t}`).join(' | ')+'.':''};
 async function informe(id,forzado){const c=TOCA[id];if(!c||piensa.has(id))return;const prev=todosR().filter(q=>q.de===id).slice(0,6).map(q=>q.t);RE.ult[id]=Date.now();pon(KRE,RE);
@@ -856,7 +862,7 @@ const notas=()=>[...NO.l,...CHARLAS.flatMap(c=>c.notas.map(nota))].filter((q,i,a
 const gN=()=>{NO.l=[...NO.l.filter(q=>q.fijo),...NO.l.filter(q=>!q.fijo).slice(0,45)];NO.bo=NO.bo.slice(-300);pon(KNO,NO);vNotas();Ofi3.arma?.()};
 const TEMAS=['posibles negocios chicos que salgan de las pistas','cómo mejorar o hacer que den plata los proyectos que ya existen','qué está pidiendo la gente y qué aplicación chica lo resolvería','un resumen de lo encontrado, qué descartar y qué probar esta semana'];
 async function conversa(tema){if(armando||tarea||mandando||graba)return;if(!clave){if(tema)pideK();return}armando=true;NO.u=Date.now();pon(KNO,NO);$('cav').textContent=tema?'El equipo se está sentando a conversar tu tema.':'El equipo está preparando la próxima conversación.';vNotas();
- try{const pi=['pegas','mkt','ideas','redes'].flatMap(k=>pista(k).slice(0,7).map(q=>q.t)),x=JSON.parse(await gemini('Escribes la conversación de un equipo que busca y arma proyectos chicos para una persona en Chile. Participan: jefa (coordina, ordena y decide), mkt (Marketing: qué se vende y a quién), pegas (Mercado: qué está pidiendo la gente), datos (dice cómo comprobarlo con números y desconfía de lo que no tiene respaldo), ideas (propone), diseno (cómo se usaría), codigo (si se puede construir como una página en el celular sin servidor). Conversan de verdad: se responden, se corrigen, descartan cosas y la jefa cierra con una decisión.'+REG+' Responde solo JSON: {"charla":[{"de":"id","dice":"máximo 18 palabras"}],"notas":[{"tipo":"negocio, recomendacion, resumen o idea","t":"máximo 7 palabras","d":"de qué se trata, para quién y primer paso, en máximo 50 palabras","de":"id de quien lo propuso"}]}. La charla tiene entre 9 y 13 líneas y hablan al menos 5 personas. Deja entre 3 y 5 notas, y una es un resumen con la decisión. Las pistas son solo titulares: no des por hecho lo que no dicen, y no inventes cifras ni prometas ingresos.',turno('Tema: '+(tema||TEMAS[NO.n%TEMAS.length])+'.\nPistas: '+(pi.join(' | ')||'no hay por ahora')+'.\nProyectos que ya existen: '+[...FIJOS,...D.proy].map(p=>p.n+' ('+p.t+')').concat(W.p.map(p=>p.n+': '+p.plan.slice(0,120))).join('; ')+'.\nNo repitas estas notas: '+JSON.stringify(notas().slice(0,25).map(q=>q.t))),1));
+ try{const pi=['pegas','mkt','ideas'].flatMap(k=>pista(k).slice(0,7).map(q=>q.t)),x=JSON.parse(await gemini('Escribes la conversación de un equipo que busca y arma proyectos chicos para una persona en Chile. Participan: jefa (coordina, ordena y decide), mkt (Marketing: qué se vende y a quién), pegas (Mercado: qué está pidiendo la gente), datos (dice cómo comprobarlo con números y desconfía de lo que no tiene respaldo), ideas (propone), diseno (cómo se usaría), codigo (si se puede construir como una página en el celular sin servidor). Conversan de verdad: se responden, se corrigen, descartan cosas y la jefa cierra con una decisión.'+REG+' Responde solo JSON: {"charla":[{"de":"id","dice":"máximo 18 palabras"}],"notas":[{"tipo":"negocio, recomendacion, resumen o idea","t":"máximo 7 palabras","d":"de qué se trata, para quién y primer paso, en máximo 50 palabras","de":"id de quien lo propuso"}]}. La charla tiene entre 9 y 13 líneas y hablan al menos 5 personas. Deja entre 3 y 5 notas, y una es un resumen con la decisión. Las pistas son solo titulares: no des por hecho lo que no dicen, y no inventes cifras ni prometas ingresos.',turno('Tema: '+(tema||TEMAS[NO.n%TEMAS.length])+'.\nPistas: '+(pi.join(' | ')||'no hay por ahora')+'.\nProyectos que ya existen: '+[...FIJOS,...D.proy].map(p=>p.n+' ('+p.t+')').concat(W.p.map(p=>p.n+': '+p.plan.slice(0,120))).join('; ')+'.\nNo repitas estas notas: '+JSON.stringify(notas().slice(0,25).map(q=>q.t))),1));
   const l=(Array.isArray(x.charla)?x.charla:[]).map(linea).filter(Boolean).slice(0,16),f=new Date().toISOString(),n=(Array.isArray(x.notas)?x.notas:[]).filter(q=>q?.t&&q.d).slice(0,6).map((q,i)=>nota({id:'n'+Date.now()+i,k:String(q.tipo||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),t:q.t,d:q.d,de:q.de,f}));if(l.length<3)throw Error('La conversación salió cortada. Prueba de nuevo.');
   NO.c={f,l,tema:tema||''};NO.n++;armando=false;sienta(l,n)}
  catch(e){armando=false;$('cav').textContent=tema||!/cupo/.test(e.message)?(e instanceof SyntaxError?'La conversación salió enredada. Prueba de nuevo.':e.message):'Se acabó el cupo gratis por ahora. Siguen más rato.';vNotas()}}
@@ -892,12 +898,12 @@ function vDato(){const c=el('div',{className:'dato'}),bt=(t,p,fn)=>el('button',{
   c.append(el('p',{className:'s',textContent:new Date(x.f).toLocaleString('es-CL',{weekday:'long',hour:'2-digit',minute:'2-digit',hour12:false})+(x.t?'. '+x.t:'')}),el('p',{textContent:x.a+' vs '+x.b}),el('p',{className:'ap',textContent:x.ap+(/: (más|menos) de [\d,]+$/.test(x.ap)?' goles':'')}),
    el('p',{textContent:`Previa le da ${Math.round(x.q*100)}%. Solo conviene si paga más de ${dec(min,2)}.`}),el('label',{},'¿Cuánto paga Xperto?',q),ver,
    dato.n?el('p',{className:'s',textContent:`Datos parecidos acertaron ${dato.a} de ${dato.n} en partidos ya jugados. Ninguno es seguro.`}):null,
-   el('a',{className:'z p',href:'https://www.xperto.cl',target:'_blank',rel:'noopener noreferrer',textContent:'Abrir Xperto y apostar yo'}),el('a',{className:'z',href:'/previa/#partido-'+x.id,textContent:'Ver el análisis completo'}),
+   el('a',{className:'z p',href:'https://xperto.polla.cl/',target:'_blank',rel:'noopener noreferrer',textContent:'Abrir Xperto y apostar yo'}),el('a',{className:'z',href:'/previa/#partido-'+x.id,textContent:'Ver el análisis completo'}),
    bt('Anotar lo que aposté',0,()=>{const f=$('fm');f.p.value='previa';f.t.value='g';f.d.value=(x.ap+', '+x.a+' vs '+x.b).slice(0,80);$('dm').open=true;$('dm').scrollIntoView({block:'center'});f.m.focus({preventScroll:true})}));
   if(dato.o.length>1)c.append(bt(`Ver otro dato (${dato.i+1} de ${dato.o.length})`,0,()=>{dato.i=(dato.i+1)%dato.o.length;pinta()}))}
  return c}
 function tarjeta(p,ofi){const b=el('div',{className:'b'}),n=D.mov.some(m=>m.p===p.id);
-  if(p.l)p.l.forEach(([t,h,f])=>b.append(el('a',{className:'z'+(f?' p':''),href:h,textContent:t})));else if(p.u)b.append(el('a',{className:'z p',href:p.u,textContent:'Abrir',rel:'noopener'}));
+  if(p.id==='awela')b.append(vFalta());if(p.l)p.l.forEach(([t,h,f])=>b.append(el('a',{className:'z'+(f?' p':''),href:h,textContent:t})));else if(p.u)b.append(el('a',{className:'z p',href:p.u,textContent:'Abrir',rel:'noopener'}));
   if(p.fijo);else if(p.repo)b.append(el('a',{className:'z',href:`https://github.com/${p.repo}/actions/workflows/${p.wf}`,textContent:'Actualizar ahora en GitHub'}));
   else b.append(el('button',{className:'x',textContent:'Quitar',onclick(){if(this.dataset.s){D.proy=D.proy.filter(q=>q.id!==p.id);guarda()}else{this.dataset.s=1;this.textContent='Toca de nuevo para quitar'}}}));
   const c=corr[p.id];return el('div',{className:'k'},el('h3',{textContent:p.n}),el('p',{className:'s',textContent:p.t}),p.est||p.d?el('p',{textContent:p.est||p.d}):null,p.repo?el('p',{className:c?c[0]:'s',textContent:c?c[1]:'Revisando la última corrida'}):null,n?el('p',{textContent:'Resultado: '+pesos(saldo(p.id))}):null,p.id==='entrena'&&ofi?vEntrena():p.id==='pegas'&&ofi?vPegas():null,ofi?vAcc(p):null,ofi?vChat(p):null,p.id==='previa'&&ofi?vDato():null,b.childNodes.length?b:null)}
@@ -1248,6 +1254,57 @@ mira();setInterval(()=>document.hidden||mira(),180000);
 '''
 
 
+WIDGET = r'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Widget de la oficina</title><style>
+:root{color-scheme:dark}body{margin:0 auto;max-width:600px;padding:20px 16px 60px;font:17px/1.5 system-ui,sans-serif;background:#141936;color:#f4f5ff}h1{font-size:28px;line-height:1.15;margin:8px 0}a{color:#ffd27a}ol{padding-left:24px}li{margin:0 0 12px;padding-left:4px}img{display:block;width:100%;border-radius:22px;margin:18px 0}button{width:100%;min-height:56px;border:0;border-radius:28px;background:#ffd27a;color:#2a1700;font:700 18px system-ui,sans-serif;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}pre{overflow:auto;background:#0c1026;border-radius:14px;padding:14px;font-size:12px;user-select:all;-webkit-user-select:all}summary{min-height:44px;display:flex;align-items:center}.s{color:#b9c0e6;font-size:15px}</style></head><body>
+<p><a href="../">Volver al panel</a></p><h1>Tu oficina en la pantalla del iPhone</h1><img src="oficina-media.jpg" alt="Vista de la oficina"><button id="b">Copiar el código</button>
+<ol style="margin-top:22px"><li>Toca el botón de arriba para copiar el código.</li><li>Abre Scriptable y toca el signo más, arriba a la derecha.</li><li>Pega el código. Arriba, cámbiale el nombre a Oficina y toca Done.</li><li>Tócalo una vez para probarlo. Deberías ver la oficina.</li><li>En la pantalla de inicio, deja el dedo apretado en un espacio vacío, toca Editar, luego Agregar widget, y busca Scriptable.</li><li>Elige el tamaño y agrégalo. Después deja el dedo apretado sobre el widget, toca Editar widget y en Script elige Oficina.</li></ol>
+<p class="s">La imagen es fija: Apple no deja que un widget se mueva. Al tocarlo se abre la oficina de verdad. Muestra lo que el equipo deja desde GitHub, no lo que guardas dentro del navegador.</p><details><summary>Ver el código</summary><pre id="c">// Mi oficina: widget para Scriptable
+const BASE = '@@BASE@@';
+const fm = FileManager.local(), dir = fm.cacheDirectory();
+const guarda = n =&gt; fm.joinPath(dir, 'oficina-' + n);
+async function datos(url, n) {
+  try { const r = new Request(url); r.timeoutInterval = 12; const x = await r.loadJSON(); fm.writeString(guarda(n), JSON.stringify(x)); return x; }
+  catch (e) { try { return JSON.parse(fm.readString(guarda(n))); } catch (_) { return null; } }
+}
+async function foto(n) {
+  try { const r = new Request(BASE + n); r.timeoutInterval = 12; const i = await r.loadImage(); fm.writeImage(guarda(n), i); return i; }
+  catch (e) { return fm.fileExists(guarda(n)) ? fm.readImage(guarda(n)) : null; }
+}
+const NOMBRE = { awela: 'Awela', previa: 'Previa', cuentas: 'Cuentas', entrena: 'Entrenador', jefa: 'Jefa', ideas: 'Ideas', diseno: 'Diseño', codigo: 'Código', datos: 'Datos', pegas: 'Mercado', mkt: 'Marketing' };
+const tam = config.widgetFamily || 'large', chico = tam === 'small', grande = tam === 'large' || tam === 'extraLarge';
+const d = await datos(BASE + 'datos.json', 'datos.json') || {};
+const usuario = BASE.split('/')[2].split('.')[0];
+const pre = await datos('https://api.github.com/repos/' + usuario + '/previa/actions/workflows/actualizar.yml/runs?per_page=1', 'previa.json');
+const f = new DateFormatter(); f.dateFormat = 'yyyy-MM-dd'; f.locale = 'es_CL';
+const hoy = f.string(new Date());
+const ofertas = (d.ofertas || []).filter(o =&gt; o.fecha === hoy).length;
+let notas = (d.charlas || []).flatMap(c =&gt; c.notas || []).concat(d.reportes || []).filter(n =&gt; NOMBRE[n.de]).slice(0, 12).map(n =&gt; NOMBRE[n.de] + ': ' + n.t);
+if (!notas.length) notas = ['pegas', 'mkt', 'ideas'].flatMap(k =&gt; ((d.pistas || {})[k] || []).slice(0, 3).map(x =&gt; NOMBRE[k] + ' encontró: ' + x.t));
+const vuelta = Math.floor(Date.now() / 36e5), cuantas = chico ? 1 : grande ? 3 : 1;
+const ver = notas.length ? Array.from({ length: Math.min(cuantas, notas.length) }, (_, i) =&gt; notas[(vuelta + i) % notas.length]) : ['El equipo todavía no deja novedades.'];
+
+const w = new ListWidget(); w.backgroundColor = new Color('#141936'); w.url = BASE; w.setPadding(14, 16, 14, 16);
+const img = await foto('hoy/' + (chico ? 'oficina-chica' : grande ? 'oficina-grande' : 'oficina-media') + '.jpg');
+if (img) w.backgroundImage = img;
+const pone = (t, tm, color, lineas, fuerte) =&gt; { const x = w.addText(t); x.font = fuerte ? Font.boldSystemFont(tm) : Font.systemFont(tm); x.textColor = new Color(color); x.lineLimit = lineas; x.minimumScaleFactor = 0.85; x.shadowColor = new Color('#000000', 0.7); x.shadowRadius = 3; return x; };
+pone('Mi oficina', chico ? 14 : 17, '#FFFFFF', 1, true);
+w.addSpacer();
+for (const t of ver) { pone(t, chico ? 12 : 14, '#FFFFFF', chico ? 3 : 2, true); w.addSpacer(grande ? 6 : 4); }
+const run = ((pre || {}).workflow_runs || [])[0];
+const estado = [ofertas ? ofertas + (ofertas === 1 ? ' oferta hoy' : ' ofertas hoy') : 'Sin ofertas hoy'];
+if (!chico &amp;&amp; run) estado.push(run.status !== 'completed' ? 'Previa actualizando' : run.conclusion === 'success' ? 'Previa al día' : 'Previa con problemas');
+pone(estado.join('  ·  '), chico ? 11 : 13, '#FFD27A', 1, false);
+w.refreshAfterDate = new Date(Date.now() + 30 * 60000);
+if (config.runsInWidget) Script.setWidget(w); else await w.presentLarge();
+Script.complete();
+</pre></details>
+<script>const b=document.getElementById('b');b.onclick=async()=>{const t=document.getElementById('c').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado. Ahora abre Scriptable'}catch{document.querySelector('details').open=true;getSelection().selectAllChildren(document.getElementById('c'));b.textContent='Cópialo de abajo, ya está marcado'}};</script></body></html>
+'''
+
+def faltan(d):
+    return {'ali': all(os.environ.get(k) for k in ('ALI_KEY', 'ALI_SECRET', 'ALI_TRACKING')), 'ia': bool(os.environ.get('GEMINI_KEY')), 'oferta': bool(d.get('vistos')), 'error': d.get('ali_error', '')}
+
+
 def main():
     d = json.loads(DATOS.read_text()) if DATOS.exists() else {'ofertas': [], 'vistos': {}}
     limite = (datetime.date.fromisoformat(HOY) - datetime.timedelta(days=45)).isoformat()
@@ -1259,7 +1316,17 @@ def main():
     elif not all(os.environ.get(k) for k in ('ALI_KEY', 'ALI_SECRET', 'ALI_TRACKING')):
         print('Faltan las claves de AliExpress: por ahora solo van las ofertas del formulario.')
     elif not any(o['tienda'] == 'AliExpress' for o in d['ofertas']):
-        d['ofertas'] += buscar_ali(set(d['vistos']))
+        try:
+            d['ofertas'] += buscar_ali(set(d['vistos']))
+            d.pop('ali_error', None)
+        except Exception as x:
+            d['ali_error'] = ' '.join(str(x).split())[:200] or type(x).__name__
+            for k in ('ALI_KEY', 'ALI_SECRET', 'ALI_TRACKING'):
+                d['ali_error'] = d['ali_error'].replace(os.environ[k], '***')
+            print('  AliExpress no respondio bien:', d['ali_error'])
+    for k in ('pistas',):
+        d.get(k, {}).pop('redes', None)
+    d['reportes'] = [x for x in d.get('reportes', []) if x.get('de') != 'redes']
     if 'formulario' not in sys.argv:
         d['pistas'] = {**d.get('pistas', {}), **{k: v for k, v in buscar_pistas().items() if v}}
     if 'formulario' not in sys.argv and os.environ.get('GEMINI_KEY'):
@@ -1286,7 +1353,8 @@ def main():
     carpeta.mkdir(exist_ok=True)
     (carpeta / '.gitkeep').touch()
     for viejo in carpeta.glob('*.jpg'):
-        viejo.unlink()
+        if not viejo.name.startswith('oficina-'):
+            viejo.unlink()
     trabajos = [(AQUI / o['img'], historia(o)) for o in ofs]
     laminas = []
     if len(ofs) >= 2:
@@ -1298,8 +1366,9 @@ def main():
     repo = os.environ.get('GITHUB_REPOSITORY', 'usuario/abuela')
     (carpeta / 'index.html').write_text(pagina(ofs, laminas).replace('@@FORM@@', f'https://github.com/{repo}/issues/new?template=oferta.yml'), encoding='utf-8')
     (carpeta / 'rutina.html').write_text(RUTINA, encoding='utf-8')
+    (carpeta / 'widget.html').write_text(WIDGET.replace('@@BASE@@', f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"), encoding='utf-8')
     panel = PANEL
-    for k, v in {'USUARIO': repo.split('/')[0], 'REPO': repo, 'OFERTAS': len(ofs), 'HOY': HOY, 'IDEAS': d.get('ideas', []), 'PISTAS': d.get('pistas', {}), 'REPS': d.get('reportes', []), 'CHARLAS': d.get('charlas', []),
+    for k, v in {'USUARIO': repo.split('/')[0], 'FALTA': faltan(d), 'REPO': repo, 'OFERTAS': len(ofs), 'HOY': HOY, 'IDEAS': d.get('ideas', []), 'PISTAS': d.get('pistas', {}), 'REPS': d.get('reportes', []), 'CHARLAS': d.get('charlas', []),
                  'LISTA': [{k: o[k] for k in ('tienda', 'nombre', 'antes', 'ahora', 'aprox', 'link')} for o in ofs]}.items():
         panel = panel.replace(f'@@{k}@@', json.dumps(v, ensure_ascii=False).replace('<', '\\u003c'))
     (AQUI / 'index.html').write_text(panel, encoding='utf-8')
