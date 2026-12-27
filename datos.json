@@ -40,14 +40,6 @@
   ],
   "pegas": [
    {
-    "t": "Programa Impulsa Atacama apoyará transformación digital de 20 pymes proveedoras de la minería - Minería Chilena",
-    "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDZlS3pCazJ4WEpaQ3NuTWNEYWdybzhENW5oUkxXNERPRlJ3NUVGX3dOdTNWbE9mbEhfTVgzVFVOYmh6a0VxVFctSFhHa3BOdUVNWVpFOEh3SDktc2FaUWJXRlU4QkJOOFN5US10N21fQU1nRmdwODlLci1JSm0zWGpiQzhTX296LUZLQjJTU2VIUHhXRDNZOE5VUDMyME5oYVVzUzlRS2dQUkdpT0twbmg2QQ?oc=5"
-   },
-   {
-    "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
-    "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
-   },
-   {
     "t": "Aplicación de pago n° 1 en Chile: The Last Elevator!",
     "u": "https://apps.apple.com/cl/app/the-last-elevator/id6850168516"
    },
@@ -132,6 +124,34 @@
   ]
  },
  "reportes": [
+  {
+   "id": "mkt-2026-12-27T05:44:43Z",
+   "de": "mkt",
+   "f": "2026-12-27T05:44:43Z",
+   "t": "Aprovecha chollos de Amazon con descuentos",
+   "x": "Las pistas muestran que los chollos de Amazon antes de Navidad con grandes descuentos son tendencia en ventas. Para la cuenta de Instagram, recomiendo mostrar estos superventas usando al personaje dibujado para destacar los precios rebajados de forma cercana.",
+   "h": "Publicar en Instagram una oferta navideña con el personaje.",
+   "s": [
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T05:44:43Z",
+   "de": "pegas",
+   "f": "2026-12-27T05:44:43Z",
+   "t": "Crea una app práctica basada en alertas",
+   "x": "El análisis de aplicaciones muestra que Sismo Detector figura entre las de pago más descargadas en Chile. Esto revela una necesidad constante de estar alerta ante imprevistos. Una aplicación chica centrada en notificaciones útiles de utilidad diaria resolvería esta demanda.",
+   "h": "Diseñar la interfaz básica de una app de alertas.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
+     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
+    }
+   ]
+  },
   {
    "id": "mkt-2026-12-27T05:36:37Z",
    "de": "mkt",
@@ -352,6 +372,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Buscador de canchas y partidos amateur",
+   "d": "Ayuda a futboleros en Chile a armar pichangas y encontrar jugadores faltantes cerca. Funciona sin servidor mediante enlaces directos y se monetiza cobrando una pequeña comisión opcional al dueño de la cancha por destacar el recinto en el listado.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Optimizador web de equipos viejos",
+   "d": "Una página simple que guía paso a paso para acelerar notebooks antiguos que no pasaron a Windows 11. Ideal para estudiantes y oficinas chicas, se financia con donaciones y venta de guías avanzadas en PDF descargable.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Agenda web de talleres de barrio",
+   "d": "Conecta a vecinos que necesitan arreglar ropa, zapatos o muebles con artesanos locales. Resuelve la falta de visibilidad de los pequeños talleres y genera ingresos cobrando un monto mensual mínimo por aparecer en los primeros resultados.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Directorio web de centros de acopio",
    "d": "Ayuda a vecinos a encontrar dónde donar ayuda en emergencias locales. Es una web estática y barata de mantener, que se monetiza con aportes voluntarios o espacios destacados para marcas locales.",
    "o": "Encontrada el 27/12",
@@ -474,24 +512,6 @@
   {
    "t": "Mapa web de cortes y suministro",
    "d": "Informa a comunidades rurales y urbanas sobre el estado de bombas de agua y cortes imprevistos en sectores específicos, recopilando avisos vecinales. Se financia con patrocinios de ferreterias y almacenes de barrio.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Guía web de consumo seguro tras emergencias",
-   "d": "Ayuda a familias y agricultores a saber qué productos locales se pueden consumir después de restricciones sanitarias por metales en el agua. Se monetiza con patrocinios de ferias locales o marcas de filtros.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Mapa web colaborativo de cortes de agua",
-   "d": "Informa en tiempo real a vecinos afectados por fallas en bombas locales dónde hay camiones aljibe. Se financia mediante aportes voluntarios de los usuarios o comercios del sector.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Alertas locales de incendios y viento",
-   "d": "Avisa rápidamente a comunidades rurales sobre alertas rojas de incendios y dirección del viento según su zona exacta. Se sostiene con donaciones comunitarias y avisos de ferreterías de la comuna.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
