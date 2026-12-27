@@ -264,33 +264,144 @@ def fotografiar(trabajos):
 
 
 # ---------------------------------------------------------------- Pagina para el celular
+# ---------------------------------------------------------------- Carpeta del dia: todo listo para subir
+# Meli no puede entrar sola a Mercado Libre: deja las busquedas del dia segun la epoca del ano en Chile
+TEMPORADA = {
+    'verano': ['ventilador de pie', 'toldo para patio', 'cortina blackout', 'set de sábanas de algodón', 'mesa plegable', 'jarro con dispensador', 'silla de terraza', 'mosquitero para ventana', 'luces solares jardín', 'cooler', 'organizador de refrigerador', 'fundas de cojín'],
+    'otono': ['frazada polar', 'deshumedecedor', 'alfombra de living', 'hervidor eléctrico', 'zapatero', 'cubrecama', 'lámpara de velador', 'organizador de clóset', 'olla de hierro', 'burlete para puerta', 'canasto de ropa', 'termo'],
+    'invierno': ['calefactor eléctrico', 'calientacamas', 'plumón', 'deshumedecedor', 'cortina térmica', 'olla a presión', 'secador de ropa plegable', 'alfombra de baño', 'frazada con chiporro', 'hervidor eléctrico', 'pantuflas', 'humidificador'],
+    'primavera': ['maceteros', 'manguera extensible', 'repisa flotante', 'plumón delgado', 'aspiradora', 'organizador de cocina', 'cortina de lino', 'mesa de terraza', 'set de toallas', 'cajas organizadoras', 'espejo decorativo', 'parrilla']}
+
+
+def ideas_meli():
+    f = datetime.date.fromisoformat(HOY)
+    l = TEMPORADA[('verano', 'otono', 'invierno', 'primavera')[f.month % 12 // 3]]
+    i = f.toordinal() * 4 % len(l)
+    return [{'q': q, 'u': 'https://listado.mercadolibre.cl/' + urllib.parse.quote(q.replace(' ', '-'))} for q in (l + l)[i:i + 4]]
+
+
+ARRANQUE = [
+    ('Qué va a ver aquí', ['DATOS', 'PARA LA', 'CASA'], 'qué va a ver aquí',
+     [('OFERTAS DE HOGAR', 'Cosas útiles para la cocina, el dormitorio y el baño, con el precio de antes y el de ahora.'),
+      ('EL LINK', 'Va en la historia del mismo día. Si ya no está, pídalo por mensaje.'),
+      ('SIN LETRA CHICA', 'Los links son de afiliado. Si compra por ahí, la cuenta gana una comisión. Por eso dice Publicidad.')],
+     'Datos para la casa, con el precio de antes y el de ahora.\n\nEl link va en la historia del mismo día. ¿Qué anda buscando para su casa? Escríbalo en los comentarios y se busca.\n\nLos links son de afiliado: si compra por ahí, la cuenta gana una comisión.\n\n#hogar #ofertaschile #datos'),
+    ('¿Es oferta?', ['¿ES', 'OFERTA?'], 'cuatro cosas que mirar',
+     [('EL TOTAL', 'Sume el envío y los impuestos antes de comparar.'),
+      ('OTRA TIENDA', 'Busque el mismo modelo en dos tiendas más. El precio de antes puede estar inflado.'),
+      ('LAS NOTAS', 'Mire cuánta gente opinó, no solo las estrellas. Las fotos de compradores ayudan.'),
+      ('LA DEVOLUCIÓN', 'Revise cuántos días tiene y quién paga el envío de vuelta.')],
+     'Cuatro cosas que mirar antes de creerle a un descuento.\n\nGuárdelo para la próxima compra. ¿Cuál se le olvida siempre?\n\n#hogar #ofertaschile #ahorro'),
+    ('Mida antes', ['MIDA', 'ANTES'], 'de comprar para la casa',
+     [('ORGANIZADOR', 'Mida ancho, alto y fondo del mueble. Reste dos centímetros para que entre bien.'),
+      ('CORTINAS', 'Mida la barra, no la ventana. La tela tiene que ser más ancha que la barra para que haga pliegues.'),
+      ('ALFOMBRA', 'Marque el tamaño en el piso con cinta antes de pedirla.'),
+      ('LÁMPARA', 'Revise qué ampolleta usa y si el enchufe sirve en Chile.')],
+     'Lo que conviene medir antes de comprar para la casa.\n\nMándeselo a quien compra al ojo.\n\n#hogar #decohogar #datos')]
+
+
+def parte_texto(s, n):
+    sale, act = [], ''
+    for p in s.split():
+        if act and len(act) + 1 + len(p) > n:
+            sale.append(act); act = p
+        else:
+            act = (act + ' ' + p).strip()
+    return sale + [act]
+
+
+def consejo(n, titulo, texto):
+    ti, tx = parte_texto(titulo, 13), parte_texto(texto, 21)
+    alto = 300 + len(ti) * 100 + len(tx) * 76; y0 = (1350 - alto) / 2 + 40; y = y0 + 150
+    o = fondo(1080, 1350) + papel(130, 950, y0, y0 + alto) + t(str(n), 185, y, 120, '#D21F4B')
+    for s in ti:
+        y += 112; o += t(s, 185, y, 84)
+    o += raya(185, 895, y + 42); y += 60
+    for s in tx:
+        y += 76; o += t(s, 185, y, 55, negrita=False)
+    return (1080, 1350, o + sello(745, y0 - 110, 250))
+
+
+DIBUJO = {'casa': '<path d="M330 450 L540 270 L750 450 V800 H330Z" fill="#fff"/><path d="M250 520 L540 270 L830 520" fill="none"/><path d="M470 800 V620 H610 V800" fill="#17806F"/>',
+          'cocina': '<path d="M300 480 H780 V720 Q780 800 700 800 H380 Q300 800 300 720Z" fill="#C3132E"/><path d="M260 480 H820 M450 480 Q450 390 540 390 Q630 390 630 480 M300 580 H220 M780 580 H860" fill="none"/>',
+          'dudas': '<path d="M250 330 H830 V690 H560 L430 820 V690 H250Z" fill="#fff"/><path d="M470 470 Q470 400 540 400 Q610 400 610 465 Q610 510 540 535 V565 M540 625 V632" fill="none"/>'}
+destacada = lambda k: (1080, 1920, f'<rect width="1080" height="1920" fill="{GO}"/><g transform="translate(0 420)" stroke="{INK}" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">{DIBUJO[k]}</g>')
+FIJAS = ('oficina-', 'arranque-', 'destacada-', 'perfil')
+
+
+def fijas():
+    """Laminas que no cambian. Se hacen una vez: python abuela.py fijas"""
+    tr = []
+    for i, (_, lineas, abajo, cons, _) in enumerate(ARRANQUE, 1):
+        serie = [(1080, 1350, fondo(1080, 1350) + living(1350, 140, 20 if len(lineas) < 3 else -40, .8) + letrero(870 if len(lineas) < 3 else 790, lineas, abajo, -3))] + [consejo(n, *c) for n, c in enumerate(cons, 1)] + [cierre()]
+        tr += [(AQUI / f'hoy/arranque-{i}-{j}.jpg', s) for j, s in enumerate(serie, 1)]
+    fotografiar(tr + [(AQUI / f'hoy/destacada-{k}.jpg', destacada(k)) for k in DIBUJO])
+
+
+USUARIOS = ['aweladatitos', 'awela.datitos', 'aweladatitos.cl']
+NOMBRE = 'Awela Datitos | Ofertas hogar'
+BIO = 'Datos para la casa, todos los días\nPrecio de antes y precio de ahora\nEl link va en la historia\nPublicidad: links de afiliado'
+assert len(BIO) <= 150 and len(NOMBRE) <= 64
+PLAN = [('Día 1', ['Crea la cuenta con un correo aparte y complétala con la pestaña Perfil.', 'Sube la primera publicación para partir.']),
+        ('Día 2', ['Sube la segunda publicación.', 'Historia con caja de preguntas: ¿Qué anda buscando para la casa?']),
+        ('Día 3', ['Sube la tercera publicación.', 'Pasa las respuestas de ayer a Meli, para que busque eso.']),
+        ('Día 4', ['Inscríbete en los afiliados de Mercado Libre: piden una red social activa y pública.', 'Primera oferta en historia, con el sticker de enlace.']),
+        ('Días 5 a 7', ['De 2 a 4 historias al día, una con encuesta: ¿Lo compraría? Sí o no.', 'Responde todos los mensajes el mismo día.', 'Comparte cada publicación nueva en tus historias.']),
+        ('Días 8 a 10', ['Un carrusel de ofertas día por medio.', 'Comenta con algo útil en cinco cuentas chilenas de hogar, sin pegar links.']),
+        ('Días 11 a 13', ['Prueba un reel corto: tres boletas, dos segundos cada una, con el precio al final.', 'Prueba dos horarios distintos y anota cuál tuvo más toques en el enlace.']),
+        ('Día 14', ['Mira toques en el enlace, mensajes y guardados. Lo que más funcionó se repite; lo que nadie tocó, se saca.'])]
+
+
 def pagina(ofs, laminas):
     v = int(time.time()); e = html.escape
-    def boton(txt, copia): return f'<button data-c="{e(copia)}">{txt}</button>'
-    def bajar(src, nombre): return f'<button class="g" data-f="{src}?{v}" data-n="{nombre}">Guardar imagen</button>'
-    tarjetas = ''.join(
-        f'<article><img src="{o["img"]}?{v}" alt="{e(o["nombre"])}" loading="lazy"><div><h2>{e(o["nombre"][:70])}</h2><p>{e(o["tienda"])} · {clp(o["ahora"])}</p>'
-        f'{bajar(o["img"], o["id"] + ".jpg")}{boton("Copiar link", o["link"])}</div></article>' for o in ofs)
-    texto = 'Datos de hoy para la casa\n\n' + '\n'.join(f'· {renglones(o["nombre"], 30, 2)[0].capitalize()}: {clp(o["ahora"])}' for o in ofs) + '\n\nPublicidad: contiene links de afiliado. Los precios pueden cambiar.\n#ofertaschile #hogar #datos'
-    car = ''.join(f'<figure><img src="{l}?{v}" alt="Lámina {i}" loading="lazy">{bajar(l, f"carrusel-{i}.jpg")}</figure>' for i, l in enumerate(laminas, 1))
-    seccion = f'<h1>Carrusel</h1><div class="fila">{car}</div>{boton("Copiar texto del carrusel", texto)}' if laminas else ''
+    copia = lambda txt, que, c='': f'<button class="{c}" data-c="{e(que)}">{e(txt)}</button>'
+    bajar = lambda src, nombre: f'<button class="g" data-f="{e(src)}" data-n="{e(nombre)}">Guardar imagen</button>'
+    todas = lambda l, n: f'<button class="g" data-t="{e(json.dumps(l))}" data-n="{e(n)}">Guardar las {len(l)} imágenes</button>'
+    tic = lambda k, txt: f'<label class="tic"><input type="checkbox" data-k="{e(k)}"><span>{e(txt)}</span></label>'
+    fila = lambda l, n: '<div class="fila">' + ''.join(f'<img src="{x}" alt="{e(n)}, lámina {i}" loading="lazy">' for i, x in enumerate(l, 1)) + '</div>'
+    hist = ''.join(f'<article><img src="{o["img"]}?{v}" alt="{e(o["nombre"])}" loading="lazy"><div><h3>{e(o["nombre"][:70])}</h3><p>{e(o["tienda"])}, {clp(o["ahora"])}</p>{bajar(o["img"] + f"?{v}", o["id"] + ".jpg")}{copia("Copiar link", o["link"])}{tic(HOY + o["id"], "Subida")}</div></article>' for o in ofs)
+    texto = 'Datos de hoy para la casa\n\n' + '\n'.join(f'· {renglones(o["nombre"], 30, 2)[0].capitalize()}: {clp(o["ahora"])}' for o in ofs) + '\n\n¿Cuál le sirve? El link está en las historias de hoy.\n\nPublicidad: contiene links de afiliado. Los precios pueden cambiar.\n#ofertaschile #hogar #datos'
+    if ofs:
+        hoy = '<h2>1. Historias</h2><p>Sube la imagen, toca Stickers, Enlace, y pega el link. Como texto del sticker pon: Ver precio.</p>' + hist
+        if laminas:
+            hoy += f'<h2>2. Carrusel</h2>{fila([f"{l}?{v}" for l in laminas], "Carrusel")}{todas([f"{l}?{v}" for l in laminas], "carrusel")}{copia("Copiar el texto", texto)}{tic(HOY + "car", "Subido")}'
+        hoy += f'<h2>{3 if laminas else 2}. Para conversar</h2><p>Una historia con encuesta sobre la oferta que más te guste.</p>{copia("Copiar la pregunta", "¿Lo compraría para su casa?")}'
+    else:
+        hoy = '<p class="av">Todavía no hay ofertas de hoy. Cuando AliExpress esté conectado, llegan solas. Mientras tanto, parte con las publicaciones de abajo: sirven sin tener ofertas.</p>'
+    meli = '<h2>Lo que Meli te dejó para buscar</h2><p>Abre una, elige un producto con descuento, genera tu link en la Central de Afiliados y llena el formulario. La boleta se arma sola.</p><div class="lk">' + ''.join(f'<a href="{x["u"]}" target="_blank" rel="noopener">{e(x["q"].capitalize())}</a>' for x in ideas_meli()) + '</div><a class="bt" href="@@FORM@@">Agregar oferta de Mercado Libre</a>'
+    parte = '<h2>Publicaciones para partir</h2><p>Para que el perfil no se vea vacío. Son tres, una por día.</p>'
+    for i, (nom, _, _, cons, txt) in enumerate(ARRANQUE, 1):
+        l = [f'hoy/arranque-{i}-{j}.jpg' for j in range(1, len(cons) + 3)]
+        parte += f'<section class="pub"><h3>{i}. {e(nom)}</h3>{fila(l, nom)}{todas(l, "arranque-" + str(i))}{copia("Copiar el texto", txt)}{tic("arr" + str(i), "Ya la subí")}</section>'
+    perfil = (f'<h2>Foto y nombre</h2><article><img src="hoy/perfil.jpg" alt="Foto de perfil"><div>{bajar("hoy/perfil.jpg", "perfil.jpg")}{copia("Copiar el nombre", NOMBRE)}</div></article>'
+              f'<p>Usuario, en este orden, el primero que esté libre:</p><div class="lk">{"".join(copia(u, u) for u in USUARIOS)}</div>'
+              f'<h2>Presentación</h2><p class="bio">{e(BIO)}</p>{copia("Copiar la presentación", BIO, "g")}'
+              '<h2>Ajustes</h2><ul><li>Cambia a cuenta profesional, tipo Creador. Categoría: Creador digital, y desactiva que se muestre.</li><li>Cuenta pública.</li><li>No conectes Facebook por ahora.</li></ul>'
+              '<h2>Para que nadie sepa que es tuya</h2><ul><li>Usa un correo que no tenga tu nombre.</li><li>No dejes que Instagram suba tus contactos.</li><li>En Configuración, busca las sugerencias de cuentas similares y desactívalas.</li><li>No la sigas desde tu cuenta personal, ni la dejes seguirte.</li><li>Para cobrar, las tiendas sí van a tener tus datos. Eso no se ve en la cuenta.</li></ul>'
+              '<h2>Destacadas</h2><p>Guarda cada portada y ponla como tapa.</p><div class="tres">' + ''.join(f'<figure><img src="hoy/destacada-{k}.jpg" alt="Portada {n}" loading="lazy"><figcaption>{n}</figcaption>{bajar(f"hoy/destacada-{k}.jpg", f"destacada-{k}.jpg")}</figure>' for k, n in (('casa', 'Hogar'), ('cocina', 'Cocina'), ('dudas', 'Dudas'))) + '</div>')
+    plan = ('<h2>Cada día, unos 20 minutos</h2><ol><li>Abre esta carpeta y sube lo que diga Hoy.</li><li>Responde mensajes y comentarios.</li><li>Pregunta algo en una historia. Lo que pidan, se lo pasas a Meli.</li></ol><h2>Los primeros 14 días</h2>'
+            + ''.join(f'<section class="pub"><h3>{d}</h3>{"".join(tic(f"plan{i}-{j}", x) for j, x in enumerate(l))}</section>' for i, (d, l) in enumerate(PLAN))
+            + '<h2>Lo que no conviene</h2><ul><li>Comprar seguidores: no compran nada y hacen que te muestren menos.</li><li>Llenar de links los comentarios de otras cuentas.</li><li>Publicar sin decir Publicidad cuando el link te paga.</li><li>Prometer que un precio dura. Pueden cambiar en horas.</li></ul>')
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<base href="../"><title>Awela Datitos: hoy</title><style>
-body{{margin:0 auto;max-width:720px;padding:20px 16px 60px;font:17px/1.45 system-ui,sans-serif;background:#FFF4F7;color:{INK}}}
-h1{{font-size:26px;margin:28px 0 12px}}h2{{font-size:17px;margin:0;line-height:1.3}}p{{margin:4px 0 12px;color:#5b4b52}}
-article{{display:grid;grid-template-columns:42% 1fr;gap:16px;padding:16px 0;border-top:2px solid #F1C9D7}}img{{width:100%;border-radius:12px;display:block}}
-button,.nueva{{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:0 0 10px;padding:12px;border:2px solid {TE};border-radius:12px;background:#fff;color:{TO};font:600 16px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}}
-button.g,.nueva{{background:{TE};color:#fff}}button:focus-visible,.nueva:focus-visible{{outline:3px solid {GO};outline-offset:2px}}
-.fila{{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}}figure{{margin:0;flex:0 0 200px}}figure button{{margin-top:10px}}</style></head><body>
-<p><a href="./" style="color:{TO};display:inline-block;padding:10px 0">Volver al panel</a></p><h1>Awela Datitos</h1><p>Datos del {HOY[8:]}/{HOY[5:7]}</p><a class="nueva" href="@@FORM@@">Agregar oferta de Mercado Libre</a>{tarjetas or "<p>Todavía no hay ofertas de hoy. Van a llegar solas cuando AliExpress esté conectado. Mientras tanto, agrega una de Mercado Libre con el botón de arriba.</p>"}{seccion}
+<base href="../"><title>La carpeta de la Awela</title><style>
+body{{margin:0 auto;max-width:680px;padding:12px 16px 80px;font:17px/1.5 system-ui,sans-serif;background:#FFF4F7;color:{INK}}}h1{{font-size:28px;line-height:1.15;margin:4px 0}}h2{{font-size:21px;line-height:1.2;margin:32px 0 6px}}h3{{font-size:17px;margin:0;line-height:1.3}}p{{margin:4px 0 12px;color:#5b4b52}}a{{color:{TO}}}li{{margin:0 0 8px}}ul,ol{{padding-left:22px}}
+article{{display:grid;grid-template-columns:40% 1fr;gap:16px;padding:16px 0;border-top:2px solid #F1C9D7}}img{{width:100%;border-radius:12px;display:block}}
+button,.bt,.lk a{{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:0 0 10px;padding:11px;border:2px solid {TE};border-radius:12px;background:#fff;color:{TO};font:600 16px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}}button.g,.bt{{background:{TE};color:#fff}}:focus-visible{{outline:3px solid #B4531A;outline-offset:2px}}
+nav{{position:sticky;top:0;z-index:2;display:flex;gap:6px;background:#FFF4F7;padding:8px 0}}nav button{{margin:0}}nav button[aria-selected=true]{{background:{INK};border-color:{INK};color:#fff}}.fila{{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px}}.fila img{{flex:0 0 160px;width:160px;height:200px;object-fit:cover}}
+.lk{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 8px}}.tic{{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}}.tic input{{width:24px;height:24px;flex:none;margin:0;accent-color:{TE}}}.tic input:checked+span{{color:#5b4b52;text-decoration:line-through}}.pub{{padding:16px 0;border-top:2px solid #F1C9D7}}.bio{{white-space:pre-line;background:#fff;border-radius:12px;padding:14px;color:{INK}}}.av{{background:#fff;border-radius:12px;padding:14px;color:{INK}}}.tres{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}figure{{margin:0}}figure img{{aspect-ratio:1;object-fit:cover;border-radius:50%}}figcaption{{text-align:center;margin:6px 0;font-weight:600}}figure button{{font-size:14px;padding:8px 4px}}</style></head><body>
+<p><a href="./" style="display:inline-block;padding:10px 0">Volver al panel</a></p><h1>La carpeta de la Awela</h1><p>Datos del {HOY[8:]}/{HOY[5:7]}. Todo listo para copiar y subir.</p>
+<nav role="tablist"><button role="tab" data-p="hoy">Hoy</button><button role="tab" data-p="perfil">Perfil</button><button role="tab" data-p="plan">Público</button></nav>
+<main id="p-hoy">{hoy}{meli}{parte}</main><main id="p-perfil" hidden>{perfil}</main><main id="p-plan" hidden>{plan}</main>
 <script>
-const avisa=(b,t)=>{{const a=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=a,1800)}};
-document.addEventListener('click',async ev=>{{const b=ev.target.closest('button');if(!b)return;
- if(b.dataset.c){{try{{await navigator.clipboard.writeText(b.dataset.c);avisa(b,'Copiado')}}catch(_){{prompt('Copia esto:',b.dataset.c)}}return}}
- try{{const f=new File([await (await fetch(b.dataset.f)).blob()],b.dataset.n,{{type:'image/jpeg'}});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({{files:[f]}}))await navigator.share({{files:[f]}});
-  else{{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=b.dataset.n;a.click();avisa(b,'Guardada')}}}}
- catch(x){{if(x.name!=='AbortError')avisa(b,'No se pudo, prueba de nuevo')}}}});
+const K='carpeta-awela',lee=()=>{{try{{return JSON.parse(localStorage.getItem(K))||{{}}}}catch{{return {{}}}}}};let S=lee();
+document.querySelectorAll('[data-k]').forEach(c=>{{c.checked=!!S[c.dataset.k];c.onchange=()=>{{S[c.dataset.k]=c.checked;try{{localStorage.setItem(K,JSON.stringify(S))}}catch{{}}}}}});
+const ir=p=>{{for(const b of document.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',b.dataset.p===p);for(const m of document.querySelectorAll('main'))m.hidden=m.id!=='p-'+p}};ir(['perfil','plan'].includes(location.hash.slice(1))?location.hash.slice(1):'hoy');
+const avisa=(b,t)=>{{const a=b.dataset.a||(b.dataset.a=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=a,1800)}},trae=async(u,n)=>new File([await (await fetch(u)).blob()],n,{{type:'image/jpeg'}});
+const guarda=async(b,fs)=>{{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({{files:fs}}))await navigator.share({{files:fs}});else for(const f of fs){{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(s=>setTimeout(s,250))}}avisa(b,'Listo')}};
+document.addEventListener('click',async ev=>{{const b=ev.target.closest('button');if(!b)return;if(b.dataset.p){{ir(b.dataset.p);scrollTo(0,0);return}}
+ if(b.dataset.c!=null){{try{{await navigator.clipboard.writeText(b.dataset.c);avisa(b,'Copiado')}}catch(_){{prompt('Copia esto:',b.dataset.c)}}return}}
+ try{{if(b.fs)return await guarda(b,b.fs);const l=b.dataset.t?JSON.parse(b.dataset.t):[b.dataset.f];const fs=await Promise.all(l.map((u,i)=>trae(u,b.dataset.t?b.dataset.n+'-'+(i+1)+'.jpg':b.dataset.n)));b.fs=fs;await guarda(b,fs)}}
+ catch(x){{if(x.name==='NotAllowedError')avisa(b,'Toca de nuevo para guardar');else if(x.name!=='AbortError')avisa(b,'No se pudo, prueba de nuevo')}}}});
 </script></body></html>'''
 
 
@@ -693,25 +804,27 @@ const limpio=x=>({proy:(Array.isArray(x?.proy)?x.proy:[]).filter(p=>p&&p.id&&p.n
 let D;try{D=limpio(JSON.parse(localStorage.getItem(CL)))}catch{D=limpio()}
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(D))}catch{$('av').textContent='Este navegador no deja guardar. Usa "Guardar copia".'}pinta()};
 const FIJOS=[{id:'awela',n:'Awela Datitos',t:'Ofertas para Instagram',repo:REPO,wf:'abuela.yml',est:HOY===dia?(N?N+(N===1?' oferta':' ofertas')+' de hoy':'Sin ofertas de hoy todavía'):'Sin ofertas de hoy todavía',
-  l:[['Abrir ofertas del día','hoy/',1],['Agregar oferta de Mercado Libre','https://github.com/'+REPO+'/issues/new?template=oferta.yml']]},
+  l:[['Abrir mi carpeta de hoy','hoy/',1],['Cómo llenar el perfil','hoy/#perfil'],['Cómo conseguir público','hoy/#plan'],['Agregar oferta de Mercado Libre','https://github.com/'+REPO+'/issues/new?template=oferta.yml']]},
  {id:'previa',n:'Previa',t:'Análisis de partidos',repo:U+'/previa',wf:'actualizar.yml',est:'Se actualiza dos veces al día',l:[['Abrir Previa','/previa/',1]]}];
 const nombre=id=>TODOS().find(p=>p.id===id)?.n||'Proyecto borrado';
 const saldo=id=>D.mov.filter(m=>m.p===id).reduce((s,m)=>s+(m.t==='i'?m.m:-m.m),0);
 const corr={},dec=(v,n)=>v.toFixed(n).replace('.',',');
 // ---- El mejor dato: se lo preguntamos a Previa, que ya sabe calcularlo
 // ---- Trabajadores de IA (Gemini). La clave vive solo en este navegador.
-const EQUIPO=[{id:'cuentas',n:'Cuentas',t:'Cuida la plata',fijo:1,d:'Mira lo que anotaste en Plata y te dice cómo vas.'},{id:'entrena',n:'Entrenador',t:'Tu rutina de ejercicios',fijo:1,d:'Arma tu rutina, la cambia y te explica cada ejercicio.'}],
+const EQUIPO=[{id:'ali',n:'Ali',t:'Busca ofertas en AliExpress',fijo:1,d:'Le pasa a la Awela lo mejor que encuentra cada día.'},{id:'meli',n:'Meli',t:'Ordena las ideas de Mercado Libre',fijo:1,d:'Te dice qué buscar, y si le pegas varios productos elige los mejores.'},{id:'cuentas',n:'Cuentas',t:'Cuida la plata',fijo:1,d:'Mira lo que anotaste en Plata y te dice cómo vas.'},{id:'entrena',n:'Entrenador',t:'Tu rutina de ejercicios',fijo:1,d:'Arma tu rutina, la cambia y te explica cada ejercicio.'}],
  TALLER=[{id:'jefa',n:'Jefa',t:'Coordina a todo el equipo',fijo:1,ta:1,d:'Junta lo que encontró cada uno, decide qué conviene y arma el plan.'},{id:'ideas',n:'Ideas',t:'Busca ideas nuevas',fijo:1,ta:1,d:'Busca ideas cuatro veces al día, y cuando se lo pidas.'},{id:'diseno',n:'Diseño',t:'Diseño web y pantallas',fijo:1,ta:1,d:'Pídele cómo se vería algo o cómo hacerlo más simple.'},{id:'codigo',n:'Código',t:'Construye las aplicaciones',fijo:1,ta:1,d:'Pregúntale si algo se puede hacer y qué costaría.'},{id:'datos',n:'Datos',t:'Te dice si algo funciona',fijo:1,ta:1,d:'Compara la plata que entra y sale, y te dice si conviene seguir, cambiar o parar un proyecto.'},{id:'pegas',n:'Mercado',t:'Qué está pidiendo la gente',fijo:1,ta:1,d:'Mira qué se descarga, qué se busca y qué piden en Workana, y saca ideas de proyectos.'},{id:'mkt',n:'Marketing',t:'Qué se vende y cómo',fijo:1,ta:1,d:'Elige la idea con más salida, a quién vendérsela y cómo llegar a esa gente.'}];
 const TODOS=()=>[...FIJOS,...EQUIPO,...TALLER,...D.proy],LISTA=@@LISTA@@,KIA='panel-ia',KCH='panel-chat';
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let clave=lee(KIA,''),chat=lee(KCH,{}),piensa=new Set(),fallo={},entregas=[],mandando=false,borr={};
 const ROL={awela:'Eres la Awela Datitos, encargada de las ofertas para la casa. Señora chilena, viuda, cómoda, que tuvo un almacén y sabe cuánto valen las cosas. Ayudas a elegir ofertas y a escribir los textos con que se publican. También ves el Instagram de la cuenta, que es anónima y usa un personaje dibujado: historias, carruseles y textos cortos que no suenen a robot. Toda publicación con link de afiliado tiene que decir Publicidad. No vendes: pasas el dato.',
  previa:'Eres el analista de partidos de Previa. Explicas los datos que calculó Previa. Nunca dices que una apuesta es segura, siempre dices desde qué cuota conviene y no animas a apostar más plata ni a recuperar pérdidas. Tú no apuestas: decide y apuesta la persona.',
+ ali:'Eres Ali, ayudante de la Awela Datitos. Revisas las ofertas de AliExpress para la casa y le recomiendas cuáles publicar: miras el descuento, que el precio tenga sentido y que sea útil en Chile. Avisas que el precio es aproximado y sin envío, y que el plazo puede ser largo.',
+ meli:'Eres Meli, ayudante de la Awela Datitos. Ordenas las ideas de Mercado Libre. No puedes entrar a Mercado Libre: propones qué buscar según la época y lo que pide la gente, y si te pegan productos los ordenas del mejor al peor, con el descuento calculado, y descartas los dudosos. El link de afiliado lo genera la persona en la Central de Afiliados.',
  cuentas:'Eres quien lleva las cuentas. Revisas los movimientos anotados, sumas con cuidado y dices en simple qué proyecto gana o pierde. No recomiendas inversiones específicas: das información para que la persona decida.',
  entrena:'Eres el entrenador de la oficina. Ayudas con la rutina de fuerza y movilidad de la aplicación Mi rutina: explicas ejercicios, propones cambios y animas sin retar. Partes suave y subes de a poco. No diagnosticas, no das dietas ni metas de peso o calorías. Si hay dolor, mareo, lesión, operación reciente o una condición de salud, dices que pare y que lo consulte con un profesional antes de seguir.'};
 async function contexto(id){return await contexto_(id)+pTxt(id)}
 async function contexto_(id){const h='Hoy es '+new Date().toLocaleString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'})+'.';
- if(id==='awela')return h+(HOY===dia&&LISTA.length?' Ofertas de hoy: '+JSON.stringify(LISTA):' Hoy todavía no hay ofertas cargadas.');
+ if(['awela','ali','meli'].includes(id))return h+(HOY===dia&&LISTA.length?' Ofertas de hoy: '+JSON.stringify(LISTA):' Hoy todavía no hay ofertas cargadas.');
  if(id==='previa'){if(dato.e!=='listo')await buscaDato();return h+(dato.e==='listo'&&dato.o.length?' Mejores datos según Previa: '+JSON.stringify(dato.o.map(x=>({partido:x.a+' vs '+x.b,cuando:x.f,liga:x.t,apuesta:x.ap,probabilidad:Math.round(x.q*100)+'%',conviene_si_paga_mas_de:dec(1/x.q,2)})))+(dato.n?` Datos parecidos acertaron ${dato.a} de ${dato.n}.`:''):' No hay datos de partidos disponibles ahora.')}
  if(id==='cuentas')return h+' Movimientos: '+(D.mov.length?JSON.stringify(D.mov.slice(-150).map(m=>({proyecto:nombre(m.p),tipo:m.t==='i'?'ganancia':'gasto',pesos:m.m,fecha:m.f,detalle:m.d}))):'no hay ninguno anotado.');
  if(id==='datos'){const s=TODOS().filter(p=>D.mov.some(m=>m.p===p.id)).map(p=>({proyecto:p.n,puesto:D.mov.filter(m=>m.p===p.id&&m.t==='g').reduce((a,m)=>a+m.m,0),ganado:D.mov.filter(m=>m.p===p.id&&m.t==='i').reduce((a,m)=>a+m.m,0)}));if(dato.e!=='listo')await buscaDato();const r=lee('mi-rutina-v1',null);return h+' Plata por proyecto, en pesos: '+JSON.stringify(s)+'. Ofertas de hoy en Awela: '+(HOY===dia?LISTA.length:0)+'. Previa: '+(dato.n?`datos parecidos acertaron ${dato.a} de ${dato.n}`:'sin datos ahora')+'. Corridas automáticas recientes: '+JSON.stringify(Object.values(nov).flat().map(x=>({p:x.p,ok:x.s==='ok',f:x.f})))+'. Entrenamientos anotados: '+(r?.hist?.length||0)+'. Taller: '+W.p.length+' proyectos, '+W.p.filter(p=>p.html).length+' construidos. No hay datos de seguidores ni ventas de Instagram: si hacen falta, pídelos.'}
@@ -795,7 +908,7 @@ function vTaller(){const a=document.activeElement;if(a?.closest?.('#lt')&&a.tagN
  for(const b of[$('bco'),$('bbi'),$('fi').querySelector('button')])b.disabled=!!tarea;Ofi3.arma?.()}
 function iraSede(s,deja){sede=s;document.body.classList.toggle('enT',s==='t');$('sc').setAttribute('aria-pressed',s==='c');vRep();$('st').setAttribute('aria-pressed',s==='t');$('bs').textContent=s==='c'?'Ver proyectos':'Ver toda la oficina';$('ft').q.placeholder=s==='t'?'Reunión, equipo: tengo este problema':'Pídele algo a la oficina';if(!deja){if(Ofi.sel)Ofi.elige(Ofi.sel);Ofi3.sede?.(s)}}
 // ---- Hablarles por audio: se graba, la IA lo pasa a texto y la respuesta se lee en voz alta
-let graba=null;const VOZ={awela:[.92,.9],previa:[1,1.08],cuentas:[.85,1],entrena:[.8,1.05],jefa:[1.1,1],ideas:[1.3,1.08],diseno:[1.05,1],codigo:[.9,1],datos:[.88,.98],pegas:[1.18,1.02],mkt:[1.28,1.08]};
+let graba=null;const VOZ={awela:[.92,.9],ali:[.95,1.06],meli:[1.2,1.03],previa:[1,1.08],cuentas:[.85,1],entrena:[.8,1.05],jefa:[1.1,1],ideas:[1.3,1.08],diseno:[1.05,1],codigo:[.9,1],datos:[.88,.98],pegas:[1.18,1.02],mkt:[1.28,1.08]};
 const calla=()=>{try{speechSynthesis.cancel()}catch{}},lee_=(id,t)=>{try{const u=new SpeechSynthesisUtterance(t.slice(0,1800)),v=speechSynthesis.getVoices(),b=v.find(x=>/es[-_]CL/i.test(x.lang))||v.find(x=>/es[-_](419|MX|US|AR|CO)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang));if(b)u.voice=b;u.lang=b?.lang||'es-CL';[u.pitch,u.rate]=VOZ[id]||[1,1];speechSynthesis.speak(u)}catch{}};
 const b64=a=>new Promise((s,n)=>{const r=new FileReader;r.onload=()=>s(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(a)});
 async function aWav(blob){const x=new(window.AudioContext||window.webkitAudioContext)();try{const d=await x.decodeAudioData(await blob.arrayBuffer()),o=new OfflineAudioContext(1,Math.max(1,Math.ceil(d.duration*16000)),16000),f=o.createBufferSource();f.buffer=d;f.connect(o.destination);f.start();const p=(await o.startRendering()).getChannelData(0),w=new DataView(new ArrayBuffer(44+p.length*2)),t=(i,s)=>[...s].forEach((c,k)=>w.setUint8(i+k,c.charCodeAt(0)));t(0,'RIFF');w.setUint32(4,36+p.length*2,true);t(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);t(36,'data');w.setUint32(40,p.length*2,true);for(let i=0;i<p.length;i++)w.setInt16(44+i*2,Math.max(-1,Math.min(1,p[i]))*32767,true);return new Blob([w.buffer],{type:'audio/wav'})}finally{x.close()}}
@@ -816,16 +929,25 @@ function vEntrena(){const v=lee('mi-rutina-v1',null),c=el('div',{className:'dato
  const a=lee('mi-rutina-antes',null);if(a?.dias?.length)c.append(el('button',{className:'x',textContent:'Volver a la rutina anterior',onclick(){const n=lee('mi-rutina-v1',{})||{};pon('mi-rutina-v1',{...n,dias:a.dias,prox:0,vd:0,J:null});try{localStorage.removeItem('mi-rutina-antes')}catch{}pinta()}}));return c}
 const FALTA=@@FALTA@@;
 function vFalta(){const ig=lee('panel-ig',false),sec='https://github.com/'+REPO+'/settings/secrets/actions/new',it=[
- [FALTA.ali&&!FALTA.error,'Conectar AliExpress',FALTA.error?'Las claves están, pero AliExpress respondió: '+FALTA.error:'Entra a Portals, pide acceso en Tools, API, y crea la aplicación. Guarda en GitHub tres secretos: ALI_KEY, ALI_SECRET y ALI_TRACKING.',[['Abrir AliExpress Portals','https://portals.aliexpress.com/'],['Guardar un secreto',sec]]],
+ [FALTA.ali&&!FALTA.error,'Conectar AliExpress',FALTA.error?'Las claves están, pero AliExpress respondió: '+FALTA.error:'Ya mandaste la solicitud. Cuando AliExpress la apruebe, entra a App Console, crea la aplicación de afiliados y guarda en GitHub tres secretos: ALI_KEY, ALI_SECRET y ALI_TRACKING.',[['Abrir App Console','https://openservice.aliexpress.com/'],['Guardar un secreto',sec]]],
  [FALTA.ia,'Poner la clave de Google en GitHub','Guárdala como GEMINI_KEY. Con eso el equipo trabaja con el panel cerrado.',[['Guardar un secreto',sec]]],
  [FALTA.oferta,'Cargar la primera oferta','Usa el botón de Mercado Libre. En unos minutos aparece la boleta lista.',[]],
- [ig,'Crear el Instagram','Que sea cuenta profesional, por ejemplo aweladatitos.',[],1]],li=it.filter(x=>x[0]).length;
- return el('details',{className:'falta',open:li<it.length},el('summary',{textContent:li===it.length?'Todo listo':'Qué falta: '+(it.length-li)+' de '+it.length}),...it.map(([ok,t,d,l,mano])=>el('div',{className:'fal'},el('b',{textContent:(ok?'✓ ':'')+t}),ok?null:el('span',{className:'s',textContent:d}),ok||!l.length?null:el('div',{className:'fil',style:'flex-wrap:wrap'},l.map(([n,h])=>el('a',{href:h,textContent:n,target:'_blank',rel:'noopener'}))),mano?el('button',{className:'x',textContent:ok?'Desmarcar':'Ya la creé',onclick(){pon('panel-ig',!ig);pinta()}}):null)))}
+ [ig,'Crear el Instagram','En la carpeta está la foto, el nombre, la presentación y las primeras publicaciones.',[['Ver cómo llenarlo','hoy/#perfil']],'panel-ig','Ya la creé'],
+ [lee('panel-ml',false),'Inscribirte como afiliado en Mercado Libre','Hazlo después del Instagram, porque piden una red social activa y pública.',[['Abrir la inscripción','https://www.mercadolibre.cl/l/afiliados']],'panel-ml','Ya estoy']],li=it.filter(x=>x[0]).length;
+ return el('details',{className:'falta',open:li<it.length},el('summary',{textContent:li===it.length?'Todo listo':'Qué falta: '+(it.length-li)+' de '+it.length}),...it.map(([ok,t,d,l,mano,si])=>el('div',{className:'fal'},el('b',{textContent:(ok?'✓ ':'')+t}),ok?null:el('span',{className:'s',textContent:d}),ok||!l.length?null:el('div',{className:'fil',style:'flex-wrap:wrap'},l.map(([n,h])=>el('a',{href:h,textContent:n,target:'_blank',rel:'noopener'}))),mano?el('button',{className:'x',textContent:ok?'Desmarcar':si,onclick(){pon(mano,!ok);pinta()}}):null)))}
+const MELI=@@MELI@@;
+function vMeli(){return el('div',{className:'dato'},el('p',{className:'s',textContent:'Para buscar hoy. Yo no puedo entrar a Mercado Libre: abre una, copia los productos que te gusten con su precio y pégamelos abajo. Te digo cuáles conviene pasarle a la Awela.'}),...MELI.map(x=>el('a',{className:'z',href:x.u,target:'_blank',rel:'noopener noreferrer',textContent:x.q[0].toUpperCase()+x.q.slice(1)})),el('a',{className:'z p',href:'https://github.com/'+REPO+'/issues/new?template=oferta.yml',textContent:'Cargar la oferta elegida'}))}
+function vAli(){const l=HOY===dia?LISTA.filter(o=>o.tienda==='AliExpress'):[];return el('div',{className:'dato'},el('p',{className:l.length?'':'s',textContent:l.length?'Hoy le pasé '+l.length+(l.length===1?' oferta':' ofertas')+' a la Awela.':FALTA.ali?(FALTA.error?'AliExpress no me respondió bien. La Awela tiene el detalle.':'Hoy todavía no encuentro ofertas que cumplan.'):'Todavía no puedo entrar: falta que AliExpress apruebe la solicitud y guardar las claves.'}),...l.map(o=>el('p',{textContent:o.nombre.slice(0,60)+': '+pesos(o.ahora)})))}
+// los dos ayudantes proponen y la Awela entrega el resultado
+async function trioA(){if(tarea||mandando||!pideK())return;tarea='a';pinta();try{const b=await contexto('meli'),pide=(id,t)=>ocupa(id,()=>gemini(ROL[id]+REG+'\n\n'+b,turno(t))),me=await pide('meli','Dame 4 búsquedas para hoy y qué descuento haría que valga la pena cada una. Máximo 80 palabras.'),al=await pide('ali','Dime cuáles de las ofertas de hoy conviene publicar. Si no hay, dame 3 tipos de productos que buscarás. Máximo 70 palabras.'),fi=await pide('awela','Tus ayudantes te trajeron esto. Meli: '+me+' Ali: '+al+' Entrega el resultado completo y ordenado: qué se publica hoy, el texto listo para copiar que diga Publicidad si lleva link, una pregunta para una historia, y qué producto conviene ir a buscar primero. Máximo 170 palabras.');
+  chat.awela=[...(chat.awela||[]),{r:'user',x:'¿Qué trajeron Ali y Meli?'},{r:'model',x:fi.replace(/\*\*/g,'')}].slice(-16);pon(KCH,chat)}catch(e){fallo.awela=e.message}tarea='';pinta()}
 function vPegas(){return el('div',{className:'dato'},el('p',{className:'s',textContent:'Yo no puedo entrar a Workana, porque no lo permiten. Mira qué están pidiendo, copia varios avisos juntos y pégamelos abajo: te digo qué aplicación sale de ahí.'}),el('a',{className:'z',href:'https://www.workana.com/es/jobs?category=it-programming&language=es',target:'_blank',rel:'noopener noreferrer',textContent:'Ver qué piden en Workana'}))}
 // ---- Botones con las tareas tipicas y reportes que llegan solos
 const PISTAS=@@PISTAS@@,REPS=@@REPS@@,KRE='panel-reportes';
 const ACC={awela:[['Elige la mejor de hoy','Elige la mejor oferta de hoy y dime por qué en pocas líneas.'],['Textos para publicar','Escribe el texto para publicar cada oferta de hoy, corto y listo para copiar. Incluye que es publicidad.'],['Qué buscar mañana','Dime 5 tipos de productos para la casa que convendría buscar en oferta esta semana y por qué, según la época del año en Chile.']],
  previa:[['Explícame los datos','Explícame en simple los mejores datos de los partidos y qué debería revisar antes.'],['Cuáles evitar','De los datos que tienes, dime cuáles son más dudosos y por qué.']],
+ ali:[['¿Cuál conviene hoy?','De las ofertas de AliExpress de hoy, dime cuáles pasarías a la Awela y cuáles no, y por qué.'],['Qué buscar esta semana','Propón 5 tipos de productos para la casa que convendría buscar en AliExpress esta semana, según la época en Chile.']],
+ meli:[['Dame qué buscar','Dame 6 búsquedas para Mercado Libre, para la casa, según la época en Chile, y qué precio o descuento haría que valga la pena publicarlo.'],['Cómo saco el link','Explícame paso a paso cómo generar mi link de afiliado en Mercado Libre y cargar la oferta en el formulario.']],
  cuentas:[['¿Cómo voy?','Hazme un resumen de cómo voy con la plata: cuánto puse, cuánto gané y qué proyecto va mejor y peor.'],['En qué gasto más','Dime en qué se me va más plata y qué podría recortar.'],['Plan para ahorrar','Hazme un plan simple para ahorrar. Si te faltan datos, dime cuáles anotar.']],
  entrena:[['¿Qué me toca?','Dime qué día de la rutina me toca y dame 3 consejos para hacerlo bien.'],['Hazla más suave','Dime cómo hacer más suave la rutina actual, ejercicio por ejercicio.'],['¿Cómo voy?','Mira mis últimos entrenamientos y dime cómo voy, sin retarme.']],
  jefa:[['¿Qué hacemos hoy?','Lee los reportes del equipo y dime la única tarea más importante para hoy, quién la hace y por qué.'],['Resumen del equipo','Júntame en un solo resumen lo que reportó cada uno y tu decisión.'],['Ordena los proyectos','Ordena mis proyectos por prioridad y di cuál dejarías en pausa.'],['Plan de la semana','Hazme un plan realista para esta semana, con una tarea por día y quién del equipo la hace.']],
@@ -837,10 +959,10 @@ const ACC={awela:[['Elige la mejor de hoy','Elige la mejor oferta de hoy y dime 
  mkt:[['La mejor idea para vender','De las ideas y proyectos que hay, elige la que tiene mejor salida, a quién se la venderías y por qué pagaría.'],['Qué se está vendiendo','Con las pistas que tienes, dime qué encontraste sobre lo que se está vendiendo y cómo lo aprovechamos.'],['Mejora mi idea','Toma mi último proyecto y hazlo más fácil de vender.'],['Cómo conseguir gente','Dime cómo conseguir los primeros usuarios o seguidores sin pagar, paso a paso.']]};
 const ACP=[['¿Qué hago ahora?','Dime cuál es el próximo paso más útil para este proyecto y cómo hacerlo.'],['Dame ideas','Dame 3 ideas para mejorar este proyecto.'],['Cómo daría plata','Dime cómo podría dar plata este proyecto, siendo realista.']];
 // cada cuantas horas deja un reporte y que revisa
-const TOCA={mkt:[10,'qué se está vendiendo o moviendo según las pistas y cómo aprovecharlo en los proyectos'],ideas:[8,'una oportunidad o idea nueva que salga de las pistas'],pegas:[10,'una necesidad que se repite en las pistas y qué aplicación chica saldría de ahí'],jefa:[12,'tu decisión como coordinadora: qué de lo que reportó el equipo vale la pena, qué se hace hoy y quién lo hace'],awela:[20,'cuál es la mejor oferta de hoy y cómo la publicarías',()=>HOY===dia&&LISTA.length],cuentas:[24,'cómo va la plata y un consejo concreto',()=>D.mov.length],datos:[24,'qué proyecto seguir, cambiar o parar según los números, y qué falta anotar',()=>D.mov.length||W.p.length],entrena:[24,'qué toca entrenar y un consejo',()=>lee('mi-rutina-v1',null)?.dias?.length]};
+const TOCA={meli:[20,'qué buscar hoy en Mercado Libre para la casa y por qué'],ali:[20,'cuál de las ofertas de AliExpress de hoy conviene pasarle a la Awela',()=>HOY===dia&&LISTA.some(o=>o.tienda==='AliExpress')],mkt:[10,'qué se está vendiendo o moviendo según las pistas y cómo aprovecharlo en los proyectos'],ideas:[8,'una oportunidad o idea nueva que salga de las pistas'],pegas:[10,'una necesidad que se repite en las pistas y qué aplicación chica saldría de ahí'],jefa:[12,'tu decisión como coordinadora: qué de lo que reportó el equipo vale la pena, qué se hace hoy y quién lo hace'],awela:[20,'cuál es la mejor oferta de hoy y cómo la publicarías',()=>HOY===dia&&LISTA.length],cuentas:[24,'cómo va la plata y un consejo concreto',()=>D.mov.length],datos:[24,'qué proyecto seguir, cambiar o parar según los números, y qué falta anotar',()=>D.mov.length||W.p.length],entrena:[24,'qué toca entrenar y un consejo',()=>lee('mi-rutina-v1',null)?.dias?.length]};
 let RE=(x=>({l:Array.isArray(x?.l)?x.l:[],v:Array.isArray(x?.v)?x.v:[],auto:x?.auto!==false,ult:x?.ult||{}}))(lee(KRE,null)),repT=false,masR=false;
 const todosR=()=>[...RE.l,...REPS].filter((q,i,a)=>q&&q.id&&q.de&&q.de!=="redes"&&a.findIndex(z=>z.id===q.id)===i).sort((a,b)=>b.f.localeCompare(a.f)),nuevosR=()=>todosR().filter(q=>!RE.v.includes(q.id)&&Date.now()-new Date(q.f)<5*864e5),nR=id=>nuevosR().filter(q=>q.de===id).length;
-const gR=()=>{RE.l=RE.l.slice(0,60);RE.v=RE.v.slice(-300);pon(KRE,RE);vRep();pinta()},pista=id=>PISTAS[id]||(['jefa','datos','codigo','diseno'].includes(id)?[]:PISTAS.ideas)||[];
+const gR=()=>{RE.l=RE.l.slice(0,60);RE.v=RE.v.slice(-300);pon(KRE,RE);vRep();pinta()},pista=id=>PISTAS[['ali','meli'].includes(id)?'awela':id]||(['jefa','datos','codigo','diseno'].includes(id)?[]:PISTAS.ideas)||[];
 const pTxt=id=>{const l=pista(id);return l.length?' Pistas encontradas en internet, numeradas (son titulares, no los leíste completos): '+l.map((q,i)=>`${i+1}. ${q.t}`).join(' | ')+'.':''};
 async function informe(id,forzado){const c=TOCA[id];if(!c||piensa.has(id))return;const prev=todosR().filter(q=>q.de===id).slice(0,6).map(q=>q.t);RE.ult[id]=Date.now();pon(KRE,RE);
  const s=await ocupa(id,async()=>gemini((ROL[id]||'')+REG+' Dejas un reporte corto sin que te lo pidan. Tema: '+c[1]+'. Responde solo JSON: {"titulo":"máximo 9 palabras, con lo más importante","texto":"qué viste o recomiendas y por qué, en máximo 70 palabras","hacer":"un paso concreto que se pueda hacer hoy, en una frase","fuentes":[números de las pistas que usaste, o vacío]}. Usa solo los datos y pistas que te entregan. Si una pista es solo un titular, no des por hecho lo que no dice. Distinto a estos reportes anteriores: '+JSON.stringify(prev)+'.\n\n'+await contexto(id),turno('Déjame tu reporte.'),1));
@@ -906,7 +1028,7 @@ function tarjeta(p,ofi){const b=el('div',{className:'b'}),n=D.mov.some(m=>m.p===
   if(p.id==='awela')b.append(vFalta());if(p.l)p.l.forEach(([t,h,f])=>b.append(el('a',{className:'z'+(f?' p':''),href:h,textContent:t})));else if(p.u)b.append(el('a',{className:'z p',href:p.u,textContent:'Abrir',rel:'noopener'}));
   if(p.fijo);else if(p.repo)b.append(el('a',{className:'z',href:`https://github.com/${p.repo}/actions/workflows/${p.wf}`,textContent:'Actualizar ahora en GitHub'}));
   else b.append(el('button',{className:'x',textContent:'Quitar',onclick(){if(this.dataset.s){D.proy=D.proy.filter(q=>q.id!==p.id);guarda()}else{this.dataset.s=1;this.textContent='Toca de nuevo para quitar'}}}));
-  const c=corr[p.id];return el('div',{className:'k'},el('h3',{textContent:p.n}),el('p',{className:'s',textContent:p.t}),p.est||p.d?el('p',{textContent:p.est||p.d}):null,p.repo?el('p',{className:c?c[0]:'s',textContent:c?c[1]:'Revisando la última corrida'}):null,n?el('p',{textContent:'Resultado: '+pesos(saldo(p.id))}):null,p.id==='entrena'&&ofi?vEntrena():p.id==='pegas'&&ofi?vPegas():null,ofi?vAcc(p):null,ofi?vChat(p):null,p.id==='previa'&&ofi?vDato():null,b.childNodes.length?b:null)}
+  const c=corr[p.id];return el('div',{className:'k'},el('h3',{textContent:p.n}),el('p',{className:'s',textContent:p.t}),p.est||p.d?el('p',{textContent:p.est||p.d}):null,p.repo?el('p',{className:c?c[0]:'s',textContent:c?c[1]:'Revisando la última corrida'}):null,n?el('p',{textContent:'Resultado: '+pesos(saldo(p.id))}):null,p.id==='entrena'&&ofi?vEntrena():p.id==='pegas'&&ofi?vPegas():p.id==='meli'&&ofi?vMeli():p.id==='ali'&&ofi?vAli():p.id==='awela'&&ofi&&clave?el('button',{className:'p',textContent:'Que Ali y Meli traigan ideas',disabled:!!tarea,onclick:trioA}):null,ofi?vAcc(p):null,ofi?vChat(p):null,p.id==='previa'&&ofi?vDato():null,b.childNodes.length?b:null)}
 function pinta(){
  $('proy').replaceChildren(...[...FIJOS,...D.proy].map(tarjeta));Ofi.arma();Ofi3.arma?.();
  const sel=$('fm').p,v=sel.value;sel.replaceChildren(...[...FIJOS,...D.proy].map(p=>el('option',{value:p.id,textContent:p.n})));if([...sel.options].some(o=>o.value===v))sel.value=v;
@@ -1105,8 +1227,8 @@ for(const x of[-3.6,2.4]){B(.5,1.5,.9,'#141c46',x,.12,6.9);for(let i=0;i<5;i++)B
 [[-13.2,-9.3],[-6.3,-9.2],[-6.4,-3.8,.8],[-13.2,1.7],[3.9,-9.3],[4,-2.9,.9],[20.2,-2.7],[20.1,9],[20.1,3.2],[-6.3,9.1],[-13.2,9.1],[4,9.2,.9],[2.9,2.3,.8],[-4.6,-2.4,.7]].forEach(p=>planta(...p));
 for(const[x,z]of[[-10.9,-4.4],[-.6,-6.8],[6.4,-8.2],[8.4,-8.2],[11,-6.6],[-1.2,2.4],[9.2,1],[9.2,6],[14,3.5],[17.6,-5.4],[17.6,-7.6]])lampara(x,z,z===2.4?2.6:2.1);
 // pantallas en la pared
-const pant=(x,y,z,w,h,g,px=512)=>{const k=document.createElement('canvas');k.width=px;k.height=Math.round(px*h/w);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const o=new T.Group();o.position.set(x,y,z);o.rotation.y=g;dest.add(o);B(w+.14,h+.14,.08,'#161c40',0,-h/2-.07,0,o,0);const pl=mete(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}),0,0,.06,o,0);if(px>999)TAB=pl;return f=>{const c=k.getContext('2d');c.fillStyle='#152059';c.fillRect(0,0,k.width,k.height);f(c,k.width,k.height);t.needsUpdate=true}};
-const pEst=pant(-.6,1.95,-9.9,5.4,2,0),pPre=pant(-13.9,2.05,3.1,2.7,1.6,Math.PI/2);
+const pant=(x,y,z,w,h,g,px=512)=>{const k=document.createElement('canvas');k.width=px;k.height=Math.round(px*h/w);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const o=new T.Group();o.position.set(x,y,z);o.rotation.y=g;dest.add(o);B(w+.14,h+.14,.08,'#161c40',0,-h/2-.07,0,o,0);const pl=mete(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}),0,0,.06,o,0);if(px>999)TAB=pl;const fn=f=>{const c=k.getContext('2d');c.fillStyle='#152059';c.fillRect(0,0,k.width,k.height);f(c,k.width,k.height);t.needsUpdate=true};fn.m=pl;return fn};
+const pEst=pant(-.6,1.95,-9.9,5.4,2,0),pEnt=pant(17.75,2.3,-9.72,4.5,1.95,0,900),pPre=pant(-13.9,2.05,3.1,2.7,1.6,Math.PI/2);
 const letra=(c,s,x,y,z,f='#fff',a='left',m=0)=>{c.fillStyle=f;c.font=`700 ${z}px system-ui,sans-serif`;c.textAlign=a;m?c.fillText(s,x,y,m):c.fillText(s,x,y)};
 // ---- segundo edificio: el Taller
 const X0=-1.1,Z0=17.2;dest=tl;tl.position.set(X0,0,Z0);
@@ -1132,9 +1254,9 @@ const calida=[[-10,2.4,-6],[-.6,2.4,-6.8],[9,2.4,-7],[11.5,2.4,3.5],[-9.7,2.4,6]
 for(const[x,z]of[[-6.4,13.6],[2.6,13.6],[-5.2,20.6],[4.6,20.4]]){const l=new T.PointLight('#ffc98a',16,9.5,1.6);l.position.set(x,2.5,z);sc.add(l);calida.push(l)}
 let noche=lee('panel-noche',true);function luz(){sc.background=new T.Color(noche?'#141936':'#cfe0ee');hemi.color.set(noche?'#aab4ff':'#ffffff');hemi.groundColor.set(noche?'#3a2f55':'#c9bfae');hemi.intensity=noche?1.05:2;sol.color.set(noche?'#a9b6ff':'#fff3dc');sol.intensity=noche?1.15:2.2;calida.forEach(l=>l.intensity=noche?14:0);lh.intensity=noche?12:3;LUZ.forEach(m=>m.material.opacity=noche?.5:.12);mV.map=noche?vN:vD;$('bn').textContent=noche?'Ver de día':'Ver de noche';caja.classList.toggle('no',noche)}
 // personas
-const ASP={jefa:['#d9a074','#e0a21b','#2b1e1a'],ideas:['#a86f4a','#f0743e','#1f2430'],diseno:['#f6d3b3','#2fb3a6','#4a62e0'],codigo:['#f2c6a0','#454d86','#7a452a'],datos:['#e6b48c','#8a63d2','#1f2430'],pegas:['#d9a074','#2f9b5b','#5a2f22'],mkt:['#f6d3b3','#ff7ab0','#d9a24a'],entrena:['#c98d62','#b6e03c','#2b1e1a']};
-let ultN='';const PI=['#f2c6a0','#d9a074','#a86f4a','#f6d3b3'],RO=['#f0743e','#5a78f0','#b06be0','#e2566f','#3aa99b','#ffc24b'],PE=['#2b1e1a','#7a452a','#d9a24a','#1f2430','#c1502e'],hs=s=>[...s].reduce((a,x)=>(a*31+x.charCodeAt(0))>>>0,7);
-function monito(id){const s=hs(id),aw=id==='awela',pr=id==='previa',fe=aw||['redes','jefa','ideas','pegas','mkt'].includes(id)||!ASP[id]&&!pr&&id!=='cuentas'&&s>>7&1,g=new T.Group(),k=new T.Group();sc.add(g);g.add(k);
+const ASP={ali:['#d9a074','#f0743e','#1f2430'],meli:['#f6d3b3','#ffc24b','#5a2f22'],jefa:['#d9a074','#e0a21b','#2b1e1a'],ideas:['#a86f4a','#f0743e','#1f2430'],diseno:['#f6d3b3','#2fb3a6','#4a62e0'],codigo:['#f2c6a0','#454d86','#7a452a'],datos:['#e6b48c','#8a63d2','#1f2430'],pegas:['#d9a074','#2f9b5b','#5a2f22'],mkt:['#f6d3b3','#ff7ab0','#d9a24a'],entrena:['#c98d62','#b6e03c','#2b1e1a']};
+let ultN='',ultE='';const PI=['#f2c6a0','#d9a074','#a86f4a','#f6d3b3'],RO=['#f0743e','#5a78f0','#b06be0','#e2566f','#3aa99b','#ffc24b'],PE=['#2b1e1a','#7a452a','#d9a24a','#1f2430','#c1502e'],hs=s=>[...s].reduce((a,x)=>(a*31+x.charCodeAt(0))>>>0,7);
+function monito(id){const s=hs(id),aw=id==='awela',pr=id==='previa',fe=aw||['meli','jefa','ideas','pegas','mkt'].includes(id)||!ASP[id]&&!pr&&id!=='cuentas'&&s>>7&1,g=new T.Group(),k=new T.Group();sc.add(g);g.add(k);
  const AS=ASP[id],piel=AS?AS[0]:aw?'#f2c6a0':pr?PI[1]:id==='redes'?PI[3]:PI[s%4],ropa=AS?AS[1]:aw?'#6a3b28':pr?'#1f9a5f':id==='redes'?'#e2568f':id==='cuentas'?'#3f63d8':RO[s%6],pelo=AS?AS[2]:pr?PE[0]:id==='redes'?PE[4]:id==='cuentas'?PE[3]:PE[(s>>4)%5],pant=aw?'#2b2140':id==='entrena'?'#20263f':id==='jefa'?'#2b2f52':'#38406f',zap=aw?'#7a1f2f':id==='jefa'?'#e2566f':'#f4f5ff',corta=pr||id==='entrena'||id==='ideas';
  const cap=(r,l,m,x,y,z,p,sh=1)=>mete(new T.CapsuleGeometry(r,l,5,14),m,x,y,z,p,sh),E=(r,m,x,y,z,a,b,d,p,sh=0)=>{const o=S(r,m,x,y,z,p,sh,20);o.scale.set(a,b,d);return o};
  // tronco con hombros y cintura
@@ -1162,10 +1284,10 @@ function monito(id){const s=hs(id),aw=id==='awela',pr=id==='previa',fe=aw||['red
  const ma=p=>{const w=new T.Group();w.position.set(0,-.235,.03);w.rotation.z=1.57;C(.014,.014,.2,'#23263a',0,-.1,0,w,0,8);for(const y of[-.12,.07])C(.05,.05,.05,'#23263a',0,y,0,w,1,12);p.userData.q.add(w);return w};o.pe=[ma(o.al),ma(o.ar)];
  o.taza=new T.Group();o.taza.position.set(0,-.25,.06);C(.042,.036,.085,'#fff',0,-.03,0,o.taza,0,12);o.ar.userData.q.add(o.taza);return o}
 // caminos
-const N={a:[-4.9,-3.4],b:[3.9,-3.4],c:[3.9,3.7],d:[-4.9,3.7],aw:[-6.9,-2.6],awi:[-6.9,-4.6],pr:[-4.9,5.25],pri:[-6.6,5.25],ca:[5.6,-3.4],cai:[7.4,-6.4],ta:[7.4,-7.9],so:[9.6,-6.4],f0:[9.2,-3.1],f1:[9.2,-1.2],f2:[9.2,1.6],f3:[9.2,4.4],f4:[9.2,7.2],h0:[13.95,-3.05],h1:[13.95,-1.3],h2:[13.95,1.5],h3:[13.95,4.3],h4:[13.95,7.1],gi:[17,-3.05],gii:[17,-5.2],pa:[-1.2,3.1],t1:[-4.2,15.3],t2:[2.8,15.3],t3:[2.8,21.3],t4:[-4.2,21.3],t6:[5.3,16.5],q1:[3.8,9.8],q2:[.95,10.2],q3:[.95,14],q4:[13.95,9.9],te:[14.2,12.6],t7:[-8.8,15],re:[-.7,-3.4],rei:[-.7,-4.6]},AR=['a-re','re-b','re-rei','b-c','c-pa','pa-d','d-a','a-aw','aw-awi','d-pr','pr-pri','b-ca','ca-cai','cai-ta','cai-so','ca-f0','f0-f1','f1-f2','f2-f3','f3-f4','f0-h0','h0-h1','h1-h2','h2-h3','h3-h4','h0-gi','gi-gii','t1-t2','t2-t3','t3-t4','t4-t1','t2-t6','t1-t7','c-q1','q1-q2','q2-q3','q3-t2','h4-q4','q4-q1','q4-te'].map(x=>x.split('-'));
+const N={a:[-4.9,-3.4],b:[3.9,-3.4],c:[3.9,3.7],d:[-4.9,3.7],aw:[-6.9,-2.6],awi:[-6.9,-4.6],awo:[-11,-5.25],pr:[-4.9,5.25],pri:[-6.6,5.25],ca:[5.6,-3.4],cai:[7.4,-6.4],ta:[7.4,-7.9],so:[9.6,-6.4],f0:[9.2,-3.1],f1:[9.2,-1.2],f2:[9.2,1.6],f3:[9.2,4.4],f4:[9.2,7.2],h0:[13.95,-3.05],h1:[13.95,-1.3],h2:[13.95,1.5],h3:[13.95,4.3],h4:[13.95,7.1],gi:[17,-3.05],gii:[17,-5.2],pa:[-1.2,3.1],t1:[-4.2,15.3],t2:[2.8,15.3],t3:[2.8,21.3],t4:[-4.2,21.3],t6:[5.3,16.5],q1:[3.8,9.8],q2:[.95,10.2],q3:[.95,14],q4:[13.95,9.9],te:[14.2,12.6],t7:[-8.8,15],re:[-.7,-3.4],rei:[-.7,-4.6]},AR=['a-re','re-b','re-rei','b-c','c-pa','pa-d','d-a','a-aw','aw-awi','awi-awo','d-pr','pr-pri','b-ca','ca-cai','cai-ta','cai-so','ca-f0','f0-f1','f1-f2','f2-f3','f3-f4','f0-h0','h0-h1','h1-h2','h2-h3','h3-h4','h0-gi','gi-gii','t1-t2','t2-t3','t3-t4','t4-t1','t2-t6','t1-t7','c-q1','q1-q2','q2-q3','q3-t2','h4-q4','q4-q1','q4-te'].map(x=>x.split('-'));
 const via=(a,b)=>{const q=[[a]],v=new Set([a]);while(q.length){const r=q.shift(),n=r.at(-1);if(n===b)return r.map(k=>N[k]);for(const[x,y]of AR){const m=x===n?y:y===n?x:0;if(m&&!v.has(m)){v.add(m);q.push([...r,m])}}}return[]};
 const LUG={cafe:['ta',[7.4,-7.95],Math.PI],sofa:['so',[11.2,-8.25],0,1],patio:['pa',[-1.6,2.15],0,1],patio2:['pa',[-.75,2.15],0,1],sofa2:['so',[12.8,-6.4],-Math.PI/2,1],pesas:['gii',[18.8,-7.6],Math.PI*.15],trote:['gii',[16.1,-8.3],Math.PI],reu0:['rei',[-2.9,-5],0],reu1:['rei',[-1.4,-4.75],Math.PI],reu2:['rei',[.2,-4.75],Math.PI],reu3:['rei',[1.7,-5],Math.PI],...Object.fromEntries([...Array(8)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/4,x=-.7+Math.cos(a)*2.55,z=18.3+Math.sin(a)*2.05;return['tre'+i,[z<18.3?(x<-.7?'t1':'t2'):(x<-.7?'t4':'t3'),[x,z],Math.atan2(-.7-x,18.3-z),1]]})),terra:['te',[14.35,13.2],Math.PI/2],tcafe:['t6',[6,16.6],Math.PI/2],tpuf:['t1',[-8.2,16.6],Math.PI/2,1],tpuf2:['t1',[-8.5,18.1],Math.PI/2,1]};
-const PU={entrena:[18.4,-4.1,'gii','#9ccf2f',-1],awela:[-9.6,-6.4,'awi','#e2566f'],previa:[-9.4,5.6,'pri','#1f9a5f'],jefa:[-6.1,13.3,'t1','#e0a21b',1],ideas:[-6.7,20.4,'t4','#f0743e',1],diseno:[3.6,13.3,'t2','#2fb3a6',-1],codigo:[5.1,20.4,'t3','#4a62e0',-1],datos:[-1.5,12.3,'t2','#8a63d2',1],pegas:[-0.7,23.2,'t3','#2f9b5b',1],mkt:[-10.5,13.3,'t7','#ff7ab0',1]},FS=[];for(let r=0;r<4;r++){for(const x of[6.9,11.5])FS.push([x,-.7+r*2.8,'f'+(r+1)]);if(r)FS.push([16.7,-.7+r*2.8,'h'+(r+1)])}
+const PU={ali:[-12.35,-7.1,'awo','#f0743e',1],meli:[-7,-7.4,'awi','#ffc24b',1],entrena:[18.4,-4.1,'gii','#9ccf2f',-1],awela:[-9.6,-6.4,'awi','#e2566f'],previa:[-9.4,5.6,'pri','#1f9a5f'],jefa:[-6.1,13.3,'t1','#e0a21b',1],ideas:[-6.7,20.4,'t4','#f0743e',1],diseno:[3.6,13.3,'t2','#2fb3a6',-1],codigo:[5.1,20.4,'t3','#4a62e0',-1],datos:[-1.5,12.3,'t2','#8a63d2',1],pegas:[-0.7,23.2,'t3','#2f9b5b',1],mkt:[-10.5,13.3,'t7','#ff7ab0',1]},FS=[];for(let r=0;r<4;r++){for(const x of[6.9,11.5])FS.push([x,-.7+r*2.8,'f'+(r+1)]);if(r)FS.push([16.7,-.7+r*2.8,'h'+(r+1)])}
 let gente=new Map(),mesas=[],junta={c:false,t:false},viaje=0,firma='',vac;
 const anillo=new T.Mesh(new T.RingGeometry(.55,.68,40),new T.MeshBasicMaterial({color:'#ffd34d',transparent:true,side:2}));anillo.rotation.x=-Math.PI/2;sc.add(anillo);anillo.visible=false;
 function arma(){const l=TODOS(),f=l.map(p=>p.id).join();if(f!==firma){firma=f;mesas.forEach(m=>sc.remove(m));mesas=[];LUZ.length=LUZ0;let i=0;const viejos=gente;gente=new Map();
@@ -1176,6 +1298,8 @@ function arma(){const l=TODOS(),f=l.map(p=>p.id).join();if(f!==firma){firma=f;me
  for(const[id,w]of gente){const e=est3(id);w.s=e;w.b.dataset.e=e;w.b.setAttribute('aria-pressed',Ofi.sel===id);w.b.setAttribute('aria-label',nombre(id)+(w.nr?', '+w.nr+' reportes nuevos':'')+': '+({corre:'trabajando ahora',ok:'todo en orden',mal:'algo falló'}[e]||'disponible'));const u=nR(id);w.nr=u;w.b.lastChild.className=u&&e!=='mal'&&e!=='corre'?'n':'';w.b.lastChild.textContent=e==='mal'?'!':e==='corre'?'…':u||''}
  pEst((c,w,h)=>{letra(c,'La oficina ahora',24,38,26,'#9fb4ff');[...gente.keys()].filter(id=>gente.get(id).sd==='c').slice(0,8).forEach((id,i)=>{const e=gente.get(id).s,x=24+(i%2)*244,y=76+Math.floor(i/2)*32;c.fillStyle={ok:'#6BE3A4',corre:'#FFD166',mal:'#FF6B5E'}[e]||'#8d9ad6';c.beginPath();c.arc(x+8,y-7,7,0,7);c.fill();letra(c,nombre(id),x+24,y,21,'#fff','left',205)})});
  pPre((c,w,h)=>{const x=dato.e==='listo'&&dato.o[dato.i];letra(c,x?'Dato de Previa':'Previa',w/2,58,34,'#7dffb0','center');if(x){letra(c,x.a+' vs '+x.b,w/2,130,34,'#fff','center',470);letra(c,x.ap,w/2,190,40,'#ffd166','center',470);letra(c,Math.round(x.q*100)+'%',w/2,265,58,'#fff','center')}else{letra(c,'Tócame y pídeme',w/2,155,40,'#fff','center');letra(c,'el mejor dato',w/2,207,40,'#fff','center')}});
+ {const x=lee('mi-rutina-v1',null),hi=x?.hist||[],di=x?.dias||[],iso=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(d),lu=new Date(iso(new Date)+'T12:00');lu.setDate(lu.getDate()-(lu.getDay()+6)%7);const se=[...Array(6)].map((_,i)=>{const a=new Date(lu);a.setDate(lu.getDate()-(5-i)*7);const b=new Date(a);b.setDate(a.getDate()+7);const l=hi.filter(z=>z.f>=iso(a)&&z.f<iso(b));return{t:a.getDate()+'/'+(a.getMonth()+1),n:l.length,m:l.reduce((q,z)=>q+z.m,0)}}),k=JSON.stringify(se)+di.length+x?.prox;if(k!==ultE)ultE=k,pEnt((c,w,h)=>{c.fillStyle='#17323a';c.fillRect(0,0,w,h);c.strokeStyle='#8a6344';c.lineWidth=16;c.strokeRect(0,0,w,h);letra(c,'Tus avances',38,66,46,'#fff');const y0=h-70,al=h-190,me=Math.max(+x?.op?.d||3,...se.map(q=>q.n)),an=(w-300)/6;
+  se.forEach((q,i)=>{const X=50+i*an,H=q.n/me*al;c.fillStyle='#ffffff1c';c.fillRect(X,y0-al,an-20,al);c.fillStyle=i===5?'#ffb454':'#7ed6c1';c.fillRect(X,y0-H,an-20,H);letra(c,q.n||'',X+(an-20)/2,y0-H-10,30,'#fff','center');letra(c,q.t,X+(an-20)/2,y0+38,24,'#bcd3d6','center')});const X=w-225,e=se[5];letra(c,'Esta semana',X,130,27,'#bcd3d6');letra(c,e.n+' de '+(x?.op?.d||3),X,186,54,'#ffb454');letra(c,e.m+' minutos',X,226,27,'#fff');letra(c,'Te toca',X,290,27,'#bcd3d6');letra(c,di.length?String(di[(x.prox||0)%di.length].n).slice(0,12):'Arma tu rutina',X,328,28,'#fff')})}
  const nt=notas().slice(0,8),fn=nt.map(q=>q.id+q.fijo).join()+l.length;if(fn!==ultN)ultN=fn,pTal((c,w,h)=>{c.fillStyle='#efe4d2';c.fillRect(0,0,w,h);c.strokeStyle='#8a5a3c';c.lineWidth=14;c.strokeRect(0,0,w,h);letra(c,'Ideas del equipo',34,50,34,'#5a3b2a');if(!nt.length)letra(c,'Aquí van quedando mientras conversan',w/2,h/2+16,46,'#a07f66','center');
   nt.forEach((q,i)=>{const L=228,x=36+i*248,y=78,z=316;c.save();c.translate(x+L/2,y+z/2);c.rotate(((i*13)%7-3)*.012);c.fillStyle='rgba(60,30,20,.22)';c.fillRect(-L/2+5,-z/2+7,L,z);c.fillStyle=TIPO[q.k][1];c.fillRect(-L/2,-z/2,L,z);c.fillStyle='#c3132e';c.beginPath();c.arc(0,-z/2+9,6,0,7);c.fill();c.fillStyle='#2a1f1a';c.font='700 34px system-ui,sans-serif';c.textAlign='left';const li=[''];for(const p of q.t.split(' ')){const k=(li.at(-1)+' '+p).trim();if(c.measureText(k).width<L-26)li[li.length-1]=k;else li.push(p)}li.slice(0,6).forEach((v,j)=>c.fillText(v,-L/2+11,-z/2+54+j*39,L-20));c.font='500 25px system-ui,sans-serif';c.fillText(nombre(q.de),-L/2+11,z/2-12);c.restore()})});
  if(quieto)cuadro(0,0)}
@@ -1202,11 +1326,11 @@ const gato=new T.Group();sc.add(gato);gato.position.set(-11.6,0,-5.7);gato.rotat
 const LUZ0=LUZ.length;
 // camara
 const VG=()=>sede==='t'?{a:.6,p:.9,d:cam.aspect<.7?78:cam.aspect<1?70:cam.aspect<1.35?48:39,c:V(-2.6,0,17.4)}:({a:.7,p:.82,d:cam.aspect<.7?146:cam.aspect<1?130:cam.aspect<1.35?92:78,c:V(3.6,0,7.6)});let baja=0,act=null,meta=null,sigue=null,toca=0;const pt=new Map();
-const enfoca=w=>{if(w.sd!==sede)iraSede(w.sd,1);sigue=w;meta={a:act.a,p:1.12,d:cam.aspect<1?13:9.5,c:V(w.px,.95,w.pz)}},general=()=>{sigue=null;meta=VG()};
+const enfoca=w=>{if(w.sd!==sede)iraSede(w.sd,1);sigue=w;meta={a:act.a,p:1.12,d:cam.aspect<1?13:9.5,c:V(w.px,.95,w.pz)};if(w.id==='entrena')meta={a:.2,p:1.24,d:cam.aspect<1?17:11.5,c:V(18,1.95,-6.4)}},general=()=>{sigue=null;meta=VG()};
 cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId)}catch{}toca=0};
 cv.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const n=[e.clientX,e.clientY],dx=n[0]-a[0],dy=n[1]-a[1];if(pt.size===2){const o=[...pt].find(q=>q[0]!==e.pointerId)[1],f=Math.hypot(a[0]-o[0],a[1]-o[1])/Math.max(10,Math.hypot(n[0]-o[0],n[1]-o[1]));meta.d=act.d=Math.min(165,Math.max(9,act.d*f));sigue=null;mueve(dx/2,dy/2)}else if(e.shiftKey||e.buttons===2){sigue=null;mueve(dx,dy)}else{meta.a=act.a-=dx*.006;meta.p=act.p=Math.min(1.35,Math.max(.35,act.p-dy*.005))}toca+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,n);if(quieto)cuadro(0,0)};
 const mueve=(dx,dy)=>{const k=act.d*.0011,s=Math.sin(act.a),c=Math.cos(act.a);act.c.x=Math.max(-14,Math.min(21,act.c.x-(dx*c+dy*s)*k));act.c.z=Math.max(-9,Math.min(24,act.c.z-(dy*c-dx*s)*k));meta.c.copy(act.c)};
-cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);if(e.type==='pointerup'&&toca<6){const r=cv.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);let m=null;const tb=TAB&&rc.intersectObject(TAB)[0];for(const w of gente.values()){const h=rc.intersectObject(w.r.g,true)[0];if(h&&(!m||h.distance<m[0]))m=[h.distance,w]}if(tb&&(!m||tb.distance<m[0])){chica();if(sede!=='t')iraSede('t');$('panelN').scrollIntoView({block:'start'})}else if(m){Ofi.elige(m[1].id);Ofi.sel?enfoca(m[1]):0}}};cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);if(e.type==='pointerup'&&toca<6){const r=cv.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);let m=null;const tb=TAB&&rc.intersectObject(TAB)[0];for(const w of gente.values()){const h=rc.intersectObject(w.r.g,true)[0];if(h&&(!m||h.distance<m[0]))m=[h.distance,w]}if(tb&&(!m||tb.distance<m[0])){chica();if(sede!=='t')iraSede('t');$('panelN').scrollIntoView({block:'start'})}else if(!m&&rc.intersectObject(pEnt.m)[0]){Ofi.elige('entrena')}else if(m){Ofi.elige(m[1].id);Ofi.sel?enfoca(m[1]):0}}};cv.oncontextmenu=e=>e.preventDefault();
 cv.addEventListener('wheel',e=>{if(!caja.classList.contains('full')&&!e.ctrlKey)return;e.preventDefault();meta.d=Math.min(165,Math.max(9,meta.d*(1+Math.sign(e.deltaY)*.09)))},{passive:false});
 function muda(){}
 const zoom=f=>{meta.d=Math.min(165,Math.max(9,meta.d*f));if(quieto)cuadro(0,0)};$('zm').onclick=()=>zoom(.8);$('zn').onclick=()=>zoom(1.25);$('bg').onclick=()=>{general();if(quieto)cuadro(0,0)};$('bn').onclick=()=>{noche=!noche;pon('panel-noche',noche);luz();if(quieto)cuadro(0,0)};
@@ -1353,7 +1477,7 @@ def main():
     carpeta.mkdir(exist_ok=True)
     (carpeta / '.gitkeep').touch()
     for viejo in carpeta.glob('*.jpg'):
-        if not viejo.name.startswith('oficina-'):
+        if not viejo.name.startswith(FIJAS):
             viejo.unlink()
     trabajos = [(AQUI / o['img'], historia(o)) for o in ofs]
     laminas = []
@@ -1368,7 +1492,7 @@ def main():
     (carpeta / 'rutina.html').write_text(RUTINA, encoding='utf-8')
     (carpeta / 'widget.html').write_text(WIDGET.replace('@@BASE@@', f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"), encoding='utf-8')
     panel = PANEL
-    for k, v in {'USUARIO': repo.split('/')[0], 'FALTA': faltan(d), 'REPO': repo, 'OFERTAS': len(ofs), 'HOY': HOY, 'IDEAS': d.get('ideas', []), 'PISTAS': d.get('pistas', {}), 'REPS': d.get('reportes', []), 'CHARLAS': d.get('charlas', []),
+    for k, v in {'USUARIO': repo.split('/')[0], 'FALTA': faltan(d), 'MELI': ideas_meli(), 'REPO': repo, 'OFERTAS': len(ofs), 'HOY': HOY, 'IDEAS': d.get('ideas', []), 'PISTAS': d.get('pistas', {}), 'REPS': d.get('reportes', []), 'CHARLAS': d.get('charlas', []),
                  'LISTA': [{k: o[k] for k in ('tienda', 'nombre', 'antes', 'ahora', 'aprox', 'link')} for o in ofs]}.items():
         panel = panel.replace(f'@@{k}@@', json.dumps(v, ensure_ascii=False).replace('<', '\\u003c'))
     (AQUI / 'index.html').write_text(panel, encoding='utf-8')
@@ -1377,4 +1501,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    fijas() if 'fijas' in sys.argv else main()
