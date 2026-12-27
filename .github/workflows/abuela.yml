@@ -1,7 +1,7 @@
 name: Abuela
 on:
   schedule:
-    - cron: '43 11 * * *'
+    - cron: '43 5,11,17,23 * * *'
   workflow_dispatch:
   issues:
     types: [opened, edited]
@@ -28,6 +28,7 @@ jobs:
           ALI_KEY: ${{ secrets.ALI_KEY }}
           ALI_SECRET: ${{ secrets.ALI_SECRET }}
           ALI_TRACKING: ${{ secrets.ALI_TRACKING }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
         run: python abuela.py ${{ github.event_name == 'issues' && 'formulario' || '' }}
       - name: Guardar
         run: |
