@@ -564,6 +564,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Calculadora de multas por uso de agua",
+   "d": "Ayuda a agricultores y dueños de parcelas a calcular posibles multas por superar normas de riego según la zona. Funciona como una web simple sin servidor y se monetiza con publicidad automática.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Simulador de autonomía para bombas de agua",
+   "d": "Permite calcular cuánto dura un tanque de agua y qué generador se necesita ante cortes imprevistos en sectores rurales. Ideal para familias preocupadas por cortes de suministro, monetizado con enlaces de afiliados.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Calculadora de raciones y ahorro en alimentos",
+   "d": "Ayuda a familias chilenas a planificar compras ante la escasez de ciertos productos agrícolas locales y la inflación. Una web interactiva que se mantiene sola y genera ingresos mediante anuncios.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Calculadora de costos para postular a empleos",
    "d": "Ayuda a trabajadores chilenos a calcular el costo real de postular a ofertas remotas extranjeras, evaluando comisiones de cobro y tiempos de transferencia, monetizando con enlaces de afiliados de servicios financieros.",
    "o": "Encontrada el 27/12",
@@ -686,24 +704,6 @@
   {
    "t": "Calculadora de costos para postular a fondos",
    "d": "Ayuda a pymes y personas a calcular presupuestos y requisitos para fondos concursables estatales, cobrando una pequeña comisión por cada planilla lista para descargar sin intervención de la dueña.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Generador de contratos de arriendo simples",
-   "d": "Permite a arrendadores redactar contratos de arriendo actualizados a la ley chilena completando un formulario web, generando ingresos automáticos al descargar el documento en PDF.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Planificador de menú semanal contra la inflación",
-   "d": "Crea menús familiares económicos basados en verduras de estación y productos seguros disponibles en ferias libres, monetizando mediante la venta de recetarios descargables en PDF.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de huerta segura según agua",
-   "d": "Ayuda a pequeños horticultores a saber si el agua de su zona sirve para regar verduras. Funciona sola en una página web y se monetiza con publicidad automática o donaciones.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
