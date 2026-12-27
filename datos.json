@@ -129,6 +129,46 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T08:58:09Z",
+   "de": "mkt",
+   "f": "2026-12-27T08:58:09Z",
+   "t": "Productos rosas y descuentos para motivar compras",
+   "x": "La pista muestra el éxito de cosméticos rosas pensados para videos cortos y grandes descuentos navideños en Amazon. Recomiendo enfocar la cuenta de Instagram en mostrar ofertas de productos estéticos para la casa con rebajas llamativas, aprovechando el interés por compras visuales y económicas.",
+   "h": "Publicar una historia destacando un producto rosa con descuento.",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T08:58:09Z",
+   "de": "pegas",
+   "f": "2026-12-27T08:58:09Z",
+   "t": "Miniseries y dramas dominan las preferencias móviles",
+   "x": "Las pistas muestran que las aplicaciones gratuitas más descargadas en Chile son de miniseries y dramas cortos para celulares. Esto revela una necesidad de entretenimiento rápido y continuo. Una aplicación chica centrada en historias breves o interacción con personajes ilustrados podría capturar este público.",
+   "h": "Diseñar la interfaz básica para una app de microhistorias con el personaje dibujado.",
+   "s": [
+    {
+     "t": "Aplicación gratis n° 1 en Chile: ReelShort: ¡Miniseries Ya!",
+     "u": "https://apps.apple.com/cl/app/reelshort-miniseries-ya/id1636235979"
+    },
+    {
+     "t": "Aplicación gratis n° 2 en Chile: BlinkDrama - Minidramas HD",
+     "u": "https://apps.apple.com/cl/app/blinkdrama-minidramas-hd/id6768593043"
+    },
+    {
+     "t": "Aplicación gratis n° 3 en Chile: DramaBox - Series en Línea",
+     "u": "https://apps.apple.com/cl/app/dramabox-series-en-l%C3%ADnea/id6445905219"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T08:55:15Z",
    "de": "mkt",
    "f": "2026-12-27T08:55:15Z",
@@ -527,46 +567,28 @@
      "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T06:11:40Z",
-   "de": "mkt",
-   "f": "2026-12-27T06:11:40Z",
-   "t": "Productos rosas y descuentos que la rompen en videos",
-   "x": "Las pistas muestran que los productos rosas y llamativos son un éxito viral para videos cortos, y que los descuentos grandes en Amazon llaman la atención antes de Navidad. Para la cuenta de Instagram, recomiendo mostrar ofertas de cosas estéticas o con buenos descuentos usando al personaje dibujado para atrapar miradas en poco tiempo.",
-   "h": "Publica una historia destacando una oferta llamativa con el personaje.",
-   "s": [
-    {
-     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
-    },
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T06:11:40Z",
-   "de": "pegas",
-   "f": "2026-12-27T06:11:40Z",
-   "t": "Crear una app de registro para proveedores regionales",
-   "x": "Las pistas muestran que las pymes proveedoras de la minería en regiones enfrentan desafíos para hacer negocios y necesitan transformación digital. Esto revela la necesidad de una aplicación chica que ayude a ordenar los datos de contacto y requerimientos de estos proveedores de forma simple.",
-   "h": "Diseña un esquema básico para una app de notas y contactos para pymes.",
-   "s": [
-    {
-     "t": "Programa Impulsa Atacama apoyará transformación digital de 20 pymes proveedoras de la minería - Minería Chilena",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDZlS3pCazJ4WEpaQ3NuTWNEYWdybzhENW5oUkxXNERPRlJ3NUVGX3dOdTNWbE9mbEhfTVgzVFVOYmh6a0VxVFctSFhHa3BOdUVNWVpFOEh3SDktc2FaUWJXRlU4QkJOOFN5US10N21fQU1nRmdwODlLci1JSm0zWGpiQzhTX296LUZLQjJTU2VIUHhXRDNZOE5VUDMyME5oYVVzUzlRS2dQUkdpT0twbmg2QQ?oc=5"
-    },
-    {
-     "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
-     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Calculadora de seguridad para calidad hídrica",
+   "d": "Ayuda a agricultores y vecinos a verificar niveles permitidos de minerales en el agua de riego. Se monetiza mediante publicidad programática en la web y resulta útil ante informes de contaminación en ríos o cuencas locales.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de itinerarios de abastecimiento seguro",
+   "d": "Crea calendarios de gestión para familias que sufren cortes frecuentes de agua o servicios básicos. Permite organizar compras y reservas de suministros esenciales de forma simple, monetizando a través de enlaces de afiliados a productos de emergencia.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Directorio web de mantención preventiva casera",
+   "d": "Guía práctica con pasos sencillos para mantener equipos críticos como bombas de agua o calefactores antiguos. Se monetiza mediante anuncios automáticos, ayudando a evitar fallas técnicas en momentos donde no hay soporte técnico disponible.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de raciones por escasez de agua",
    "d": "Ayuda a familias chilenas a racionar el agua potable almacenada tras cortes imprevistos en la zona. Funciona sola en la web ingresando litros y personas, y puede generar ingresos mediante publicidad contextual o donaciones.",
@@ -690,24 +712,6 @@
   {
    "t": "Checklist web de mantencion para equipos antiguos",
    "d": "Guia paso a paso para limpiar y acelerar computadores viejos que ya no reciben actualizaciones del sistema. Ideal para estudiantes y oficinas chicas, monetiza con enlaces a repuestos economicos.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Calculadora de multas por riego irregular",
-   "d": "Ayuda a agricultores locales a calcular posibles sanciones según la norma de metales en el agua de riego. Funciona sola en la web, sin atención, cobrando por reportes detallados en PDF.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Comparador de empleos remotos internacionales",
-   "d": "Lista ofertas de trabajo desde la casa para gente en Chile que busca sueldos altos afuera. Funciona con enlaces de afiliados y publicidad sin que tengas que atender a nadie.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Simulador de multas por riego",
-   "d": "Ayuda a agricultores urbanos y dueños de huertas a calcular el riesgo de contaminantes en el agua de regadío según los reportes oficiales. Funciona con datos públicos y genera ingresos mediante espacio publicitario para filtros de agua.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
