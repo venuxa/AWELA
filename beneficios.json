@@ -1,38 +1,726 @@
 {
  "revisado": "2026-12-27",
  "bencina": [
-  {"dias":[0],"monto":"$150 por litro","quien":"Crédito Banco Consorcio","donde":"Aramco, con la app","nota":"Tope $10.000 al mes","hasta":"2026-12-31"},
-  {"dias":[0],"monto":"$100 por litro","quien":"Cencosud Scotiabank Mastercard","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[0],"monto":"$50 por litro","quien":"Mercado Pago","donde":"Shell, con la app","nota":"Una carga al mes","hasta":"2026-12-31"},
-  {"dias":[1],"monto":"$200 por litro","quien":"Hites Visa crédito","donde":"Aramco","nota":"Tope $10.000 al mes","hasta":"2026-12-31"},
-  {"dias":[1],"monto":"$100 por litro","quien":"Lider Bci","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[1],"monto":"$100 por litro","quien":"Itaú Legend","donde":"Copec","nota":"Con código del banco","hasta":"2026-12-31"},
-  {"dias":[2],"monto":"$100 a $150 por litro","quien":"Banco Ripley","donde":"Aramco","nota":"Según categoría","hasta":"2026-12-31"},
-  {"dias":[2],"monto":"$100 por litro","quien":"Crédito Banco Falabella","donde":"Shell","nota":"Dos cargas al mes","hasta":"2026-12-31"},
-  {"dias":[2],"monto":"Hasta $50 por litro","quien":"Visa Scotiabank","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[3],"monto":"Hasta $200 por litro","quien":"Scotiabank","donde":"Shell, con la app","nota":"Según la tarjeta","hasta":"2026-12-31"},
-  {"dias":[3],"monto":"$150 por litro","quien":"ABC Visa crédito","donde":"Aramco","nota":"Tope $10.000 al mes","hasta":"2026-12-31"},
-  {"dias":[3],"monto":"7% de vuelta","quien":"Crédito Bci","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[4],"monto":"Hasta $300 por litro","quien":"Tenpo","donde":"Shell y Aramco, con la app","nota":"Tope $4.000 por día","hasta":"2026-12-31"},
-  {"dias":[4],"monto":"$200 por litro","quien":"Crédito Coopeuch","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[4],"monto":"$100 por litro","quien":"Dale Coopeuch","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[5],"monto":"$100 a $150 por litro","quien":"SBpay crédito","donde":"Aramco","nota":"$150 pagando con la app","hasta":"2026-12-31"},
-  {"dias":[5],"monto":"$100 por litro","quien":"Crédito Machbank","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"},
-  {"dias":[6],"monto":"$150 por litro","quien":"Spin Visa","donde":"Aramco","nota":"Tope $10.000 al mes","hasta":"2026-12-31"},
-  {"dias":[6],"monto":"$100 por litro","quien":"Crédito Banco BICE","donde":"Shell, con la app","nota":"Una carga al mes","hasta":"2026-12-31"},
-  {"dias":[6],"monto":"$100 por litro","quien":"BICE Limitless","donde":"Copec, con la app","nota":"","hasta":"2026-12-31"}
+  {
+   "dias": [
+    0
+   ],
+   "monto": "$150 por litro",
+   "quien": "Crédito Banco Consorcio",
+   "donde": "Aramco, con la app",
+   "nota": "Tope $10.000 al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "$100 por litro",
+   "quien": "Cencosud Scotiabank Mastercard",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "$50 por litro",
+   "quien": "Mercado Pago",
+   "donde": "Shell, con la app",
+   "nota": "Una carga al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "$200 por litro",
+   "quien": "Hites Visa crédito",
+   "donde": "Aramco",
+   "nota": "Tope $10.000 al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "$100 por litro",
+   "quien": "Lider Bci",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "$100 por litro",
+   "quien": "Itaú Legend",
+   "donde": "Copec",
+   "nota": "Con código del banco",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "$100 a $150 por litro",
+   "quien": "Banco Ripley",
+   "donde": "Aramco",
+   "nota": "Según categoría",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "$100 por litro",
+   "quien": "Crédito Banco Falabella",
+   "donde": "Shell",
+   "nota": "Dos cargas al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "Hasta $50 por litro",
+   "quien": "Visa Scotiabank",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "Hasta $200 por litro",
+   "quien": "Scotiabank",
+   "donde": "Shell, con la app",
+   "nota": "Según la tarjeta",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "$150 por litro",
+   "quien": "ABC Visa crédito",
+   "donde": "Aramco",
+   "nota": "Tope $10.000 al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "7% de vuelta",
+   "quien": "Crédito Bci",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "Hasta $300 por litro",
+   "quien": "Tenpo",
+   "donde": "Shell y Aramco, con la app",
+   "nota": "Tope $4.000 por día",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "$200 por litro",
+   "quien": "Crédito Coopeuch",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "$100 por litro",
+   "quien": "Dale Coopeuch",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    5
+   ],
+   "monto": "$100 a $150 por litro",
+   "quien": "SBpay crédito",
+   "donde": "Aramco",
+   "nota": "$150 pagando con la app",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    5
+   ],
+   "monto": "$100 por litro",
+   "quien": "Crédito Machbank",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "$150 por litro",
+   "quien": "Spin Visa",
+   "donde": "Aramco",
+   "nota": "Tope $10.000 al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "$100 por litro",
+   "quien": "Crédito Banco BICE",
+   "donde": "Shell, con la app",
+   "nota": "Una carga al mes",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    6
+   ],
+   "monto": "$100 por litro",
+   "quien": "BICE Limitless",
+   "donde": "Copec, con la app",
+   "nota": "",
+   "hasta": "2026-12-31"
+  }
  ],
  "cine": [
-  {"dias":[4],"monto":"2x1 en entradas","quien":"Banco Ripley Mastercard","donde":"Cinépolis","nota":"Con código, no en festivos","hasta":"2026-12-31"},
-  {"dias":[3,4,5,6],"monto":"50% en 2D","quien":"Tarjetas Bci","donde":"Cinépolis","nota":"Hasta 4 entradas","hasta":"2026-12-31"},
-  {"dias":[0,1,2],"monto":"Entrada a $3.600","quien":"Clientes Entel","donde":"Cinemark","nota":"Código en la app, no estrenos","hasta":"2026-12-31"},
-  {"dias":[3,4,5,6],"monto":"Entrada a $4.300","quien":"Clientes Entel","donde":"Cinemark","nota":"Código en la app, no estrenos","hasta":"2026-12-31"},
-  {"dias":[0,1,2,3,5,6],"monto":"30% en 2D","quien":"Tarjetas BancoEstado","donde":"Cineplanet","nota":"Todos los días","hasta":"2026-12-31"},
-  {"dias":[0,1,2],"monto":"50% en entradas","quien":"Copec Pay","donde":"Cinépolis, por internet","nota":"Cupones limitados","hasta":"2027-03-31"},
-  {"dias":[3,4,5,6],"monto":"40% en 2D y 3D","quien":"Clientes WOM","donde":"Cinépolis, por internet","nota":"Un código al mes","hasta":"2027-03-31"}
+  {
+   "dias": [
+    4
+   ],
+   "monto": "2x1 en entradas",
+   "quien": "Banco Ripley Mastercard",
+   "donde": "Cinépolis",
+   "nota": "Con código, no en festivos",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "50% en 2D",
+   "quien": "Tarjetas Bci",
+   "donde": "Cinépolis",
+   "nota": "Hasta 4 entradas",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2
+   ],
+   "monto": "Entrada a $3.600",
+   "quien": "Clientes Entel",
+   "donde": "Cinemark",
+   "nota": "Código en la app, no estrenos",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Entrada a $4.300",
+   "quien": "Clientes Entel",
+   "donde": "Cinemark",
+   "nota": "Código en la app, no estrenos",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "monto": "30% en 2D",
+   "quien": "Tarjetas BancoEstado",
+   "donde": "Cineplanet",
+   "nota": "Todos los días",
+   "hasta": "2026-12-31"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2
+   ],
+   "monto": "50% en entradas",
+   "quien": "Copec Pay",
+   "donde": "Cinépolis, por internet",
+   "nota": "Cupones limitados",
+   "hasta": "2027-03-31"
+  },
+  {
+   "dias": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "40% en 2D y 3D",
+   "quien": "Clientes WOM",
+   "donde": "Cinépolis, por internet",
+   "nota": "Un código al mes",
+   "hasta": "2027-03-31"
+  }
  ],
  "fuentes": {
-  "bencina": [["24 Horas","https://www.24horas.cl/amp/te-sirve/descuentos-bencina-gasolina-del-mes-segun-dia-semana"],["BioBioChile","https://www.biobiochile.cl/noticias/servicios/toma-nota/2026/12/02/como-ahorrar-bencina-en-diciembre-hasta-300-de-descuento-por-litro-en-las-principales-estaciones.shtml"]],
-  "cine": [["Club Entel","https://www.entel.cl/beneficios/descuentos/cine/cinemark-presencial"],["Descuentos.cl","https://descuentos.cl/comercio/cinepolis"]]
- }
+  "bencina": [
+   [
+    "24 Horas",
+    "https://www.24horas.cl/amp/te-sirve/descuentos-bencina-gasolina-del-mes-segun-dia-semana"
+   ],
+   [
+    "BioBioChile",
+    "https://www.biobiochile.cl/noticias/servicios/toma-nota/2026/12/02/como-ahorrar-bencina-en-diciembre-hasta-300-de-descuento-por-litro-en-las-principales-estaciones.shtml"
+   ]
+  ],
+  "cine": [
+   [
+    "Club Entel",
+    "https://www.entel.cl/beneficios/descuentos/cine/cinemark-presencial"
+   ],
+   [
+    "Descuentos.cl",
+    "https://descuentos.cl/comercio/cinepolis"
+   ]
+  ],
+  "comida": [
+   [
+    "Banco de Chile",
+    "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+   ],
+   [
+    "Buzka",
+    "https://buzka.cl/descuentos/categoria/comidarapida"
+   ]
+  ],
+  "super": [
+   [
+    "Meganoticias",
+    "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html"
+   ],
+   [
+    "Pangui",
+    "https://panguiapp.com/descuentos/supermercado"
+   ]
+  ],
+  "farmacia": [
+   [
+    "Salcobrand",
+    "https://salcobrand.cl/beneficios-caja-los-andes"
+   ],
+   [
+    "Portal Beneficios",
+    "https://portalbeneficios.cl/beneficios/caja-los-andes"
+   ]
+  ],
+  "cupones": [
+   [
+    "Descuento Flash",
+    "https://descuentoflash.cl/cupones/rappi/"
+   ],
+   [
+    "Meganoticias",
+    "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html"
+   ]
+  ],
+  "rata": [
+   [
+    "Desafío Latam",
+    "https://cajalosandes.desafiolatam.com/postular"
+   ],
+   [
+    "RedSalud",
+    "https://www.redsalud.cl/informacion-pacientes/convenios/convenio-caja-de-compensacion-los-andes"
+   ],
+   [
+    "Abastible",
+    "https://abastible.cl/gas-cilindro/convenios-y-beneficios/caja-los-andes/"
+   ]
+  ]
+ },
+ "comida": [
+  {
+   "dias": [
+    0
+   ],
+   "monto": "40% menos",
+   "quien": "CMR Falabella",
+   "donde": "McDonald's",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "30% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Wendy's",
+   "nota": "Solo en el local",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Domino's",
+   "nota": "En el local o por internet",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    1
+   ],
+   "monto": "40% menos",
+   "quien": "CMR Falabella",
+   "donde": "Papa John's",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://buzka.cl/descuentos/categoria/comidarapida"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Doggis",
+   "nota": "Por la app o el tótem",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "40% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Juan Maestro",
+   "nota": "Por la app o el tótem",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "30% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Dunkin'",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    3
+   ],
+   "monto": "30% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "KFC",
+   "nota": "Solo en el local",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "30% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "Starbucks",
+   "nota": "Solo en el local, no aeropuerto",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "30% menos",
+   "quien": "Tarjetas Banco de Chile",
+   "donde": "China Wok",
+   "nota": "Solo en el local",
+   "hasta": "2026-12-31",
+   "u": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto"
+  }
+ ],
+ "super": [
+  {
+   "dias": [
+    1,
+    2,
+    3
+   ],
+   "monto": "30% en productos elegidos",
+   "quien": "BancoEstado y Rutpay",
+   "donde": "Unimarc",
+   "nota": "Con Club Unimarc. Tope $10.000",
+   "hasta": "2026-12-31",
+   "u": "https://supermercadoaldia.cl/noticias/unimarc-y-bancoestado-ofrecen-30-de-descuento-para-cenas-festivas"
+  },
+  {
+   "dias": [
+    4
+   ],
+   "monto": "10% sin tope",
+   "quien": "Tarjeta ABC y La Polar",
+   "donde": "Unimarc.cl",
+   "nota": "Solo por internet",
+   "hasta": "2026-12-31",
+   "u": "https://panguiapp.com/descuentos/supermercado"
+  },
+  {
+   "dias": [
+    0
+   ],
+   "monto": "6% menos",
+   "quien": "Banco Ripley",
+   "donde": "Unimarc",
+   "nota": "En el local. Con tope",
+   "hasta": "2026-12-31",
+   "u": "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "5% menos",
+   "quien": "Cencosud Scotiabank",
+   "donde": "Jumbo y Santa Isabel",
+   "nota": "Por internet con cupón",
+   "hasta": "2026-12-31",
+   "u": "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html",
+   "sf": 1
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "6% menos",
+   "quien": "Lider Bci",
+   "donde": "Lider",
+   "nota": "Todos los días",
+   "hasta": "2026-12-31",
+   "u": "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html",
+   "sf": 1
+  }
+ ],
+ "farmacia": [
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Hasta 45% menos",
+   "quien": "Caja Los Andes",
+   "donde": "Salcobrand",
+   "nota": "Productos elegidos",
+   "hasta": "2026-12-31",
+   "u": "https://salcobrand.cl/beneficios-caja-los-andes"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "45% en genéricos",
+   "quien": "Caja Los Andes",
+   "donde": "Cruz Verde",
+   "nota": "En el local, con carnet",
+   "hasta": "2026-12-31",
+   "u": "https://portalbeneficios.cl/beneficios/caja-los-andes"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Precio rebajado",
+   "quien": "Fonasa, solo con su RUT",
+   "donde": "Ahumada y Salcobrand",
+   "nota": "Sin inscribirse",
+   "hasta": "2026-12-31",
+   "u": "https://www.biobiochile.cl/noticias/servicios/toma-nota/2026/05/28/fonasa-recuerda-que-tiene-descuentos-en-mas-de-12-mil-medicamentos-conoce-como-activar-el-beneficio.shtml"
+  }
+ ],
+ "cupones": [
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "50% primera compra",
+   "quien": "Tarjeta Lider Bci",
+   "donde": "Rappi",
+   "nota": "Tope $6.500. Desde $12.000",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/rappi/",
+   "cupon": "HOLALIDERBCI"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30% en toda la app",
+   "quien": "Crédito Banco BICE",
+   "donde": "Rappi",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://descuentoflash.cl/cupones/rappi/",
+   "cupon": "BSRAPPIDIC26"
+  },
+  {
+   "dias": [
+    2
+   ],
+   "monto": "5% por internet",
+   "quien": "Cencosud Scotiabank",
+   "donde": "Jumbo",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://www.meganoticias.cl/dato-util/539321-descuentos-supermercados-ahorro-medios-de-pago-tarjetas-23-12-2026.html",
+   "sf": 1,
+   "cupon": "TCENCO"
+  }
+ ],
+ "rata": [
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Curso de IA a $15.000",
+   "quien": "Caja Los Andes",
+   "donde": "Desafío Latam",
+   "nota": "Copago único. Mayores de 18",
+   "hasta": "2026-12-31",
+   "u": "https://cajalosandes.desafiolatam.com/postular",
+   "sf": 1
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Urgencia dental a $100",
+   "quien": "Caja Los Andes",
+   "donde": "RedSalud",
+   "nota": "Hasta agotar cupos",
+   "hasta": "2026-12-31",
+   "u": "https://www.redsalud.cl/informacion-pacientes/convenios/convenio-caja-de-compensacion-los-andes"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "30% en zapatillas marcadas",
+   "quien": "Clientes Entel",
+   "donde": "Nike.cl",
+   "nota": "",
+   "hasta": "2026-12-31",
+   "u": "https://www.nike.cl/sale-zapatillas",
+   "sf": 1
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "Hasta $4.500 en gas",
+   "quien": "Caja Los Andes",
+   "donde": "Abastible",
+   "nota": "Dos al mes, según el cilindro",
+   "hasta": "2026-12-31",
+   "u": "https://abastible.cl/gas-cilindro/convenios-y-beneficios/caja-los-andes/"
+  }
+ ]
 }
