@@ -246,6 +246,27 @@ def foto(url):
     return f'data:{tipo};base64,' + base64.b64encode(datos).decode()
 
 
+
+def mejor_previa(base):
+    """Le pregunta a la oficina publicada, que ya sabe calcularlo. Si falla, el resto sigue."""
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            nav = pw.chromium.launch(); pag = nav.new_page()
+            pag.goto(base, timeout=60000)
+            x = pag.evaluate("""async()=>{for(let i=0;i<3&&dato.e!=='listo';i++){if(dato.e!=='busca')buscaDato();for(let j=0;j<60&&dato.e!=='listo'&&dato.e!=='error';j++)await new Promise(r=>setTimeout(r,500))}
+              if(dato.e!=='listo')return null;const f=m=>m&&({ap:m.ap,a:m.a,b:m.b,f:m.f,q:+m.q.toFixed(3),c:m.c||0}),b=combiP();return{m:f(mejorP()),k:b&&{c:+b.c.toFixed(2),q:+b.q.toFixed(3),l:b.l.map(f)}}}""")
+            nav.close(); return x
+    except Exception as e:
+        print('  Previa no respondio:', str(e)[:120]); return None
+
+
+def resumen_widget(d, base):
+    return {'f': HOY, 'ideas': [{'t': i['t'], 'd': i['d']} for i in d.get('ideas', [])][:24],
+            'rep': [{'id': r['id'], 'de': r['de'], 't': r['t'], 'f': r['f']} for r in d.get('reportes', [])][:6],
+            'pub': sum(len(l) for l in beneficios(datetime.date.fromisoformat(HOY)).values()), 'previa': mejor_previa(base)}
+
+
 def fotografiar(trabajos):
     from playwright.sync_api import sync_playwright
     letra = LETRA
@@ -2156,6 +2177,8 @@ def main():
                  'LISTA': [{k: o[k] for k in ('tienda', 'nombre', 'antes', 'ahora', 'aprox', 'link')} for o in ofs]}.items():
         panel = panel.replace(f'@@{k}@@', json.dumps(v, ensure_ascii=False).replace('<', '\\u003c'))
     (AQUI / 'index.html').write_text(panel, encoding='utf-8')
+    if 'formulario' not in sys.argv:
+        (carpeta / 'panel.json').write_text(json.dumps(resumen_widget(d, f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"), ensure_ascii=False), encoding='utf-8')
     aviso(d, ofs)
     DATOS.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'Listo: {len(ofs)} ofertas, {len(laminas)} laminas.')
