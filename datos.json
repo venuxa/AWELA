@@ -133,6 +133,46 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T07:00:02Z",
+   "de": "mkt",
+   "f": "2026-12-27T07:00:02Z",
+   "t": "Productos virales para videos cortos y rebajas navideñas",
+   "x": "Vemos que los productos rosas y vistosos la rompen en videos cortos por su estética, y los chollos con grandes descuentos en Amazon son superventas. Te recomendamos enfocar las publicaciones de la cuenta en ofertas llamativas que sirvan para mostrar en pocos segundos, aprovechando la fiebre por las rebajas antes de las fiestas.",
+   "h": "Publicar una oferta de un producto estético con gran descuento en Instagram",
+   "s": [
+    {
+     "t": "El éxito viral de los productos rosas de Medicube: “Están pensados para lucirse en un vídeo de 15 segundos” - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMlBUWU5rTDdZSzhzcl9zMmphUGJTMVU0LVU0ekpvT1ExYXV1SVZueGNmRzgxZ2hxZm9mQ2RFR25lYkd1QlVrZDNLU211S3JPeVhvR0VHS1NDbVp1Y1NSTE1PNVh5V2o0RDJ4RU1XZGhkeHdfZHpmeDRFMU5kTE1ibmFaeHlPbXVhbnI4TkhucTNyZDN6aUFhZlhLTHczMTE2SWlTMmVic3ZLeUhEUjV2MV9tSEJpZkpxLTlUMVAyZml3WlRNSXBVbzZSb29MNXF2MHZsLTd6Z19zamN3eVVzUHVWUnQ2RlBf0gH8AUFVX3lxTE9mQVVMYUt5TUtBRFhkN0puVThRazE5VDVyLWNpNlVGQkdscXVfX3NremZKRnVmYlVMVm5Qa2g2VFQycXE4bzE0dWtTbDVnSURnUVo1MU1lemFVRzVWLUIySkFHeE55OXExNDJOQS1nUTZxTzV3bHlmaGFBdzd6Mk9oQkU2bkpMWTRCU3JFS214cktsQ1NCdFFPV08zSXhyWHVqRWMzczNFNWhYODZlQmFFcjlseXRodVJHWWJPWF9DM3V3NDRLWUdpdThsenVMT01HNVpkX0k4TklrTEdlbmVVUy1IaW5KS0RJa0tKbEdCRTZxT2hKYXExajFscg?oc=5"
+    },
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T07:00:02Z",
+   "de": "pegas",
+   "f": "2026-12-27T07:00:02Z",
+   "t": "Aplicaciones de transporte y utilidad lideran pago en Chile",
+   "x": "Encontramos que las aplicaciones de pago más descargadas en Chile incluyen herramientas de transporte y mapas como metros y simuladores de vehículos, además de alarmas sísmicas. Esto repite una necesidad constante de información útil y práctica para el día a día. Sugerimos armar una app chica que entregue alertas rápidas o datos útiles de tránsito.",
+   "h": "Diseñar la interfaz básica para una app chica de datos útiles y movilidad",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 2 en Chile: EmergeNYC Sirens & Horns Pro",
+     "u": "https://apps.apple.com/cl/app/emergenyc-sirens-horns-pro/id1570996001"
+    },
+    {
+     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
+     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
+    },
+    {
+     "t": "Aplicación de pago n° 6 en Chile: Rio de Janeiro Metro",
+     "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T06:51:20Z",
    "de": "mkt",
    "f": "2026-12-27T06:51:20Z",
@@ -487,42 +527,28 @@
      "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
     }
    ]
-  },
-  {
-   "id": "mkt-2026-12-27T04:10:46Z",
-   "de": "mkt",
-   "f": "2026-12-27T04:10:46Z",
-   "t": "Aprovecha chollos y descuentazos antes de Navidad en Instagram",
-   "x": "Vemos que los chollos de Amazon con grandes descuentos atraen harto en esta época previa a Navidad. Para la cuenta de ofertas para la casa, te sugiero armar reels mostrando productos rebajados que sirvan de regalo y que destaquen el porcentaje de ahorro.",
-   "h": "Publica una historia en Instagram destacando un producto para la casa con descuento navideño.",
-   "s": [
-    {
-     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
-     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pegas-2026-12-27T04:10:46Z",
-   "de": "pegas",
-   "f": "2026-12-27T04:10:46Z",
-   "t": "Crea una app simple para conectar pymes con minería",
-   "x": "Las pistas muestran un programa para apoyar la transformación digital de pymes proveedoras de la minería y el desafío de hacer negocios en 2027. Una app chica que sirva como directorio o vitrina digital para estas empresas resolvería la necesidad de visibilidad frente a las grandes mineras.",
-   "h": "Diseña en un papel un menú simple para una app que liste proveedores mineros.",
-   "s": [
-    {
-     "t": "Programa Impulsa Atacama apoyará transformación digital de 20 pymes proveedoras de la minería - Minería Chilena",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDZlS3pCazJ4WEpaQ3NuTWNEYWdybzhENW5oUkxXNERPRlJ3NUVGX3dOdTNWbE9mbEhfTVgzVFVOYmh6a0VxVFctSFhHa3BOdUVNWVpFOEh3SDktc2FaUWJXRlU4QkJOOFN5US10N21fQU1nRmdwODlLci1JSm0zWGpiQzhTX296LUZLQjJTU2VIUHhXRDNZOE5VUDMyME5oYVVzUzlRS2dQUkdpT0twbmg2QQ?oc=5"
-    },
-    {
-     "t": "Proveedores regionales y grandes empresas: El desafío de la Pymes para hacer negocios en 2027 - G5noticias",
-     "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQT0VuajRJc19YVmNqdW5JNjRscE5xQURVY1Y4bmQ5ZGtHb1hvZll1TmtuaVZLMzkwWlRhdVR0VERTZUh6V0RRcEtOWWd6OU42UWdHQjlpNXNTVmN4Y3duMktsX0tVLWpzRUFZOFRZZ3FVTm5FSVE0R0p4cmg5SDFnSGlYZ0MzSGVROGlHVW5pMERxVDNvOGtkODl6eDZ1NDZxaXBXOENQTzdESEV6eGlCc0diY0djc2FJUmNZVkVPdTl1amot?oc=5"
-    }
-   ]
   }
  ],
  "charlas": [],
  "ideas": [
+  {
+   "t": "Simulador de multas por riego",
+   "d": "Ayuda a agricultores urbanos y dueños de huertas a calcular el riesgo de contaminantes en el agua de regadío según los reportes oficiales. Funciona con datos públicos y genera ingresos mediante espacio publicitario para filtros de agua.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Generador de reclamos por cortes de agua",
+   "d": "Permite a vecinos afectados por roturas de matriz generar el documento exacto y los plazos legales para exigir compensación a las sanitarias. Es una herramienta automática gratuita que se monetiza con donaciones voluntarias de los usuarios.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Verificador de metales en agua de riego",
+   "d": "Herramienta web interactiva para pequeños productores agrícolas que compara los niveles de minerales reportados en ríos con la normativa vigente. Da tranquilidad al comprador y se sostiene con publicidad de insumos agrícolas.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
   {
    "t": "Calculadora de costos para postular a fondos",
    "d": "Ayuda a pymes y personas a calcular presupuestos y requisitos para fondos concursables estatales, cobrando una pequeña comisión por cada planilla lista para descargar sin intervención de la dueña.",
@@ -646,24 +672,6 @@
   {
    "t": "Mapa web de zonas de seguridad",
    "d": "Muestra rutas de evacuación y puntos de encuentro comunales actualizados por la comunidad. Funciona sin servidor web complejo y genera ingresos mediante patrocinios de empresas de seguridad privada.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Directorio web de centros veterinarios solidarios",
-   "d": "Ayuda a dueños de mascotas a encontrar clínicas con atención económica o gratuita en su comuna. Se monetiza cobrando a veterinarias por destacar su información de contacto o sumando donaciones voluntarias.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Buscador de ferreterías abiertas y stock",
-   "d": "Permite ubicar ferreterías cercanas y consultar disponibilidad de herramientas para reparaciones urgentes en el hogar. Se financia con suscripciones mensuales para que los negocios locales aparezcan primero en las búsquedas.",
-   "o": "Encontrada el 27/12",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Mapa web de puntos de reciclaje electrónicos",
-   "d": "Orienta a vecinos sobre dónde desechar computadores y celulares viejos de forma segura en su sector. Genera ingresos mediante convenios con empresas de reciclaje que necesitan atraer material tecnológico.",
    "o": "Encontrada el 27/12",
    "f": "2026-12-27"
   }
