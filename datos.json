@@ -133,6 +133,34 @@
  },
  "reportes": [
   {
+   "id": "mkt-2026-12-27T05:02:15Z",
+   "de": "mkt",
+   "f": "2026-12-27T05:02:15Z",
+   "t": "Aprovecha descuentos navideños para la cuenta de casa",
+   "x": "La pista muestra chollos en Amazon antes de Navidad con grandes descuentos. Recomiendo armar carruseles con el personaje dibujado mostrando estas ofertas para atrapar a quienes buscan ahorrar en estas fechas.",
+   "h": "Publicar un carrusel con tres ofertas navideñas de la pista.",
+   "s": [
+    {
+     "t": "Los mejores chollos de Amazon antes de Navidad: superventas con hasta un 72% de descuento - EL PAÍS",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDdrTE1OY0VfRjJBXzBNMm5FdVlLVDBqZXRfVDVQUk9wT3hBdGFHSVgtSkRLQlVGanpPVmxtOXdKX3VpS1U3dGZMVTMyeFUwRzhBNGVJRjMxLXFOQWE4YnJmSnpubFRnRjhtNDRyWnFhVXdNN2pwT1hDX1JCeWtELUhhT0djV2ZyU3RiTjhYM0trVG5ZbkZPU1VFMNIBrwFBVV95cUxNelIwUHpQTkhoX2t6VnNVYnRWSjd3ci1hRFQ4YUpVTHlmYi1DcWdQWVJvZV91Qm9lb2ZMLWkyUldYaXlxNktsWDdHeFJSaUlTYmZvWWtQR0o4T0c1VENpRjZoYjlJelJ2a2hmSUJVY01wZzVqNEZhY2F3cDBkU2VNU2syVjRlRjVOUWFaaWQ0ZXZRaDVSeEZEdERXWkRxNWV0UUVZYnFpbEtsQkJqUHpr?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pegas-2026-12-27T05:02:15Z",
+   "de": "pegas",
+   "f": "2026-12-27T05:02:15Z",
+   "t": "Sismo Detector guia la creacion de app util",
+   "x": "Entre las aplicaciones de pago lidera un detector de sismos en Chile. Esto repite la necesidad constante de estar alerta ante movimientos telúricos. Una app chica que avise sismos o guarde datos de emergencia seria util.",
+   "h": "Diseñar la interfaz basica de una app de alertas rapidas.",
+   "s": [
+    {
+     "t": "Aplicación de pago n° 4 en Chile: Sismo Detector",
+     "u": "https://apps.apple.com/cl/app/sismo-detector/id1449893235"
+    }
+   ]
+  },
+  {
    "id": "mkt-2026-12-27T04:59:29Z",
    "de": "mkt",
    "f": "2026-12-27T04:59:29Z",
@@ -260,6 +288,24 @@
  "charlas": [],
  "ideas": [
   {
+   "t": "Calculadora de stock de agua embotellada",
+   "d": "Ayuda a familias chilenas a calcular cuántos litros de agua potable necesitan almacenar según los integrantes del hogar ante cortes de suministro. Se monetiza mediante enlaces de afiliado a supermercados que venden bidones.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Directorio web de huertos urbanos locales",
+   "d": "Conecta a personas que quieren cultivar sus propios alimentos en casa con proveedores de semillas y tierra de hoja limpia en la comuna. Genera ingresos cobrando una pequeña comisión a los viveros por aparecer destacados.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Planificador web de mochilas de emergencia",
+   "d": "Permite armar un listado personalizado con los elementos esenciales que exige la normativa para casos de evacuación o sismos. Se financia recomendando productos útiles a través de enlaces con pago por comisión.",
+   "o": "Encontrada el 27/12",
+   "f": "2026-12-27"
+  },
+  {
    "t": "Directorio de huertas y productores locales",
    "d": "Ayuda a vecinos a encontrar verduras de confianza fuera de zonas con alerta hídrica. Es una web estática con listados por comuna que se monetiza con aportes de los mismos feriantes para destacar.",
    "o": "Encontrada el 27/12",
@@ -350,6 +396,46 @@
    "nota": "Hasta el 27/12 a las 13:00",
    "hasta": "2026-12-27",
    "u": "https://store.epicgames.com/es-ES/free-games"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "$4.390",
+   "antes": "$43.900",
+   "pct": 90,
+   "quien": "Steam",
+   "donde": "Mass Effect Legendary",
+   "nota": "",
+   "hasta": "2026-12-27",
+   "sf": 1,
+   "u": "https://store.steampowered.com/app/1328670/"
+  },
+  {
+   "dias": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "monto": "$1.330",
+   "antes": "$13.300",
+   "pct": 90,
+   "quien": "Steam",
+   "donde": "Tomb Raider",
+   "nota": "",
+   "hasta": "2026-12-27",
+   "sf": 1,
+   "u": "https://store.steampowered.com/app/203160/"
   }
  ],
  "productos": {
@@ -365,15 +451,15 @@
      5,
      6
     ],
-    "monto": "$25.990",
-    "antes": "$54.990",
-    "pct": 53,
+    "monto": "$34.990",
+    "antes": "$64.990",
+    "pct": 46,
     "quien": "Blockstore",
-    "donde": "Gangsta Wallride Mid Unisex Gris",
+    "donde": "Converse Chuck Taylor Hi Print Mujer",
     "nota": "Revise tallas y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
-    "u": "https://www.blockstore.cl/products/zapatillas-gangsta-wallride-mid-unisex-gris-gass2501"
+    "u": "https://www.blockstore.cl/products/zapatilla-converse-chuck-taylor-hi-print-mujer-cafe-a19181c"
    },
    {
     "dias": [
@@ -385,15 +471,15 @@
      5,
      6
     ],
-    "monto": "$25.990",
-    "antes": "$54.990",
-    "pct": 53,
+    "monto": "$47.990",
+    "antes": "$89.990",
+    "pct": 47,
     "quien": "Blockstore",
-    "donde": "Palladium Palla Ace Chukka Unisex Rojo",
+    "donde": "New Balance N574 Hombre Negro",
     "nota": "Revise tallas y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
-    "u": "https://www.blockstore.cl/products/zapatilla-palladium-palla-ace-chukka-unisex-rojo-pa79142656m"
+    "u": "https://www.blockstore.cl/products/zapatilla-new-balance-n574-hombre-negro-un574vgt"
    },
    {
     "dias": [
@@ -405,15 +491,15 @@
      5,
      6
     ],
-    "monto": "$27.990",
-    "antes": "$49.990",
-    "pct": 44,
+    "monto": "$34.990",
+    "antes": "$54.990",
+    "pct": 36,
     "quien": "Blockstore",
-    "donde": "Gangsta Citizen Unisex Negro",
+    "donde": "Converse Chuck Taylor Hi Minions Junior",
     "nota": "Revise tallas y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
-    "u": "https://www.blockstore.cl/products/zapatilla-gangsta-citizen-hombre-negro-gafw2412"
+    "u": "https://www.blockstore.cl/products/zapatilla-converse-chuck-t-hi-minions-junior-negro-a21406c"
    }
   ],
   "casa": [
@@ -431,7 +517,7 @@
     "antes": "$159.990",
     "pct": 44,
     "quien": "Kitchen House",
-    "donde": "Freidora de Aire Grand Edition 14 Litros FAG",
+    "donde": "Freidora de Aire Grand Edition",
     "nota": "Revise stock y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
@@ -451,7 +537,7 @@
     "antes": "$79.990",
     "pct": 44,
     "quien": "Kitchen House",
-    "donde": "Hervidor Inteligente Onix HIO08L Kitchen It",
+    "donde": "Hervidor Inteligente Onix HIO08L",
     "nota": "Revise stock y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
@@ -471,7 +557,7 @@
     "antes": "$49.990",
     "pct": 44,
     "quien": "Kitchen House",
-    "donde": "Hervidor Eléctrico Control de Temperatura 1 ",
+    "donde": "Hervidor Eléctrico Control",
     "nota": "Revise stock y despacho",
     "hasta": "2026-12-27",
     "sf": 1,
