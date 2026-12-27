@@ -209,4 +209,6 @@ async function pide(k,q){let ul='Prueba en un rato.';for(const m of['gemini-3.5-
   if(r.ok)return JSON.parse((await r.json()).candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'');ul=r.status===429?'Se acabó el cupo gratis por ahora. Prueba en un rato.':'La IA falló. Revisa la clave en la oficina o prueba en un rato.'}throw Error(ul)}
 $('hoja').addEventListener('close',()=>{ab=-1;pinta()});for(const i of['hoja','mini'])$(i).addEventListener('click',e=>{if(e.target===$(i)&&i==='mini')$(i).close()});
 pinta();
+
+if(self!==top)document.addEventListener('click',e=>{if(e.target.closest('a[href="../"]')){e.preventDefault();top.document.getElementById('pcx')?.click()}});
 </script></body></html>
