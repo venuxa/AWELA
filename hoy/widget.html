@@ -14,7 +14,7 @@ async function foto(n) {
   try { const r = new Request(BASE + n); r.timeoutInterval = 12; const i = await r.loadImage(); fm.writeImage(guarda(n), i); return i; }
   catch (e) { return fm.fileExists(guarda(n)) ? fm.readImage(guarda(n)) : null; }
 }
-const NOMBRE = { awela: 'Awela', previa: 'Previa', ali: 'Ali', meli: 'Meli', beni: 'Beni', cuentas: 'Cuentas', entrena: 'Entrenador', jefa: 'Jefa', ideas: 'Ideas', diseno: 'Diseño', codigo: 'Código', datos: 'Datos', pegas: 'Mercado', mkt: 'Marketing' };
+const NOMBRE = { awela: 'Awela', previa: 'Previa', revi: 'Elisa', ali: 'Ali', meli: 'Meli', beni: 'Beni', cuentas: 'Cuentas', entrena: 'Entrenador', jefa: 'Jefa', ideas: 'Ideas', diseno: 'Diseño', codigo: 'Código', datos: 'Datos', pegas: 'Mercado', mkt: 'Marketing' };
 const tam = config.widgetFamily || 'large', chico = tam === 'small', grande = tam === 'large' || tam === 'extraLarge';
 const d = await datos(BASE + 'datos.json', 'datos.json') || {};
 const usuario = BASE.split('/')[2].split('.')[0];
