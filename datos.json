@@ -26,20 +26,20 @@
     "u": "https://apps.apple.com/cl/app/rio-de-janeiro-metro/id594831690"
    },
    {
-    "t": "Aplicación de pago n° 3 en Chile: Procreate Pocket",
+    "t": "Aplicación de pago n° 3 en Chile: Shadowrocket",
+    "u": "https://apps.apple.com/cl/app/shadowrocket/id932747118"
+   },
+   {
+    "t": "Aplicación de pago n° 4 en Chile: Procreate Pocket",
     "u": "https://apps.apple.com/cl/app/procreate-pocket/id916366645"
    },
    {
-    "t": "Aplicación de pago n° 4 en Chile: BerryFilm - Korean Style Cam",
+    "t": "Aplicación de pago n° 5 en Chile: BerryFilm - Korean Style Cam",
     "u": "https://apps.apple.com/cl/app/berryfilm-korean-style-cam/id6741474933"
    },
    {
-    "t": "Aplicación de pago n° 5 en Chile: The Last Elevator!",
-    "u": "https://apps.apple.com/cl/app/the-last-elevator/id6850168516"
-   },
-   {
-    "t": "Aplicación de pago n° 6 en Chile: Face Witness",
-    "u": "https://apps.apple.com/cl/app/face-witness/id6822738484"
+    "t": "Aplicación de pago n° 6 en Chile: Chord Lab",
+    "u": "https://apps.apple.com/cl/app/chord-lab/id6832087760"
    },
    {
     "t": "Aplicación gratis n° 1 en Chile: BlinkDrama - Minidramas HD",
@@ -54,16 +54,16 @@
     "u": "https://apps.apple.com/cl/app/capcut-edita-videos-y-fotos/id1500855883"
    },
    {
-    "t": "Aplicación gratis n° 4 en Chile: Claude by Anthropic",
+    "t": "Aplicación gratis n° 4 en Chile: ecert Verify",
+    "u": "https://apps.apple.com/cl/app/ecert-verify/id6754342890"
+   },
+   {
+    "t": "Aplicación gratis n° 5 en Chile: Rutpay: Tu nueva forma de pago",
+    "u": "https://apps.apple.com/cl/app/rutpay-tu-nueva-forma-de-pago/id6504832530"
+   },
+   {
+    "t": "Aplicación gratis n° 6 en Chile: Claude by Anthropic",
     "u": "https://apps.apple.com/cl/app/claude-by-anthropic/id6473753684"
-   },
-   {
-    "t": "Aplicación gratis n° 5 en Chile: Mercado Libre: Compras Online",
-    "u": "https://apps.apple.com/cl/app/mercado-libre-compras-online/id463624852"
-   },
-   {
-    "t": "Aplicación gratis n° 6 en Chile: ChatGPT",
-    "u": "https://apps.apple.com/cl/app/chatgpt/id6448311069"
    }
   ],
   "pegas": [
@@ -762,13 +762,13 @@
    ],
    "monto": "GRATIS",
    "quien": "Epic Games Store",
-   "donde": "Another Crab's Treasure",
-   "nota": "Hasta el 31/12 a las 13:00",
-   "hasta": "2026-12-31",
+   "donde": "PAYDAY 3",
+   "nota": "Hasta el 7/1 a las 13:00",
+   "hasta": "2027-01-07",
    "u": "https://store.epicgames.com/es-ES/free-games",
-   "nota5": 4.6,
-   "dice": "Muy recomendado: 92 de 100",
-   "votos": "18 mil opiniones"
+   "nota5": 2.3,
+   "dice": "Con dudas: 46 de 100",
+   "votos": "57 mil opiniones"
   },
   {
    "dias": [
