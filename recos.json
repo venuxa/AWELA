@@ -1,4 +1,8 @@
 {"l":[
+{"id":"2027-01-04|Estoril|Maritimo|ta6.5","a":"Estoril","b":"Maritimo","f":"2027-01-04T17:15","t":"Liga de Portugal","g":"Tiros al arco","k":"ta6.5","ap":"Más de 6,5 tiros al arco","q":0.802,"c":0,"du":[],"d":"2027-01-01","ev":"si"},
+{"id":"2027-01-04|Estoril|Maritimo|co7.5","a":"Estoril","b":"Maritimo","f":"2027-01-04T17:15","t":"Liga de Portugal","g":"Córners","k":"co7.5","ap":"Más de 7,5 córners","q":0.677,"c":0,"du":["No tengo las bajas de Estoril ni de Maritimo."],"d":"2027-01-01","ev":"si","cb":1},
+{"id":"2027-01-04|Estoril|Maritimo|co6.5","a":"Estoril","b":"Maritimo","f":"2027-01-04T17:15","t":"Liga de Portugal","g":"Córners","k":"co6.5","ap":"Más de 6,5 córners","q":0.803,"c":0,"du":[],"d":"2027-01-01","ev":"si"},
+{"id":"2027-01-04|Betis|Alaves|ta7.5","a":"Betis","b":"Alaves","f":"2027-01-04T17:00","t":"LaLiga","g":"Tiros al arco","k":"ta7.5","ap":"Más de 7,5 tiros al arco","q":0.79,"c":0,"du":["No tengo las bajas de Betis ni de Alaves."],"d":"2027-01-01","ev":"si","cb":1},
 {"id":"2027-01-03|Lens|Paris SG|ta7.5","a":"Lens","b":"Paris SG","f":"2027-01-03T16:45","t":"Ligue 1","g":"Tiros al arco","k":"ta7.5","ap":"Más de 7,5 tiros al arco","q":0.806,"c":0,"du":[],"d":"2026-12-30","ev":"si"},
 {"id":"2027-01-03|Lens|Paris SG|co7.5","a":"Lens","b":"Paris SG","f":"2027-01-03T16:45","t":"Ligue 1","g":"Córners","k":"co7.5","ap":"Más de 7,5 córners","q":0.702,"c":0,"du":["No tengo las bajas de Lens ni de Paris SG."],"d":"2027-01-01","ev":"si","cb":1},
 {"id":"2027-01-03|Lens|Paris SG|X2","a":"Lens","b":"Paris SG","f":"2027-01-03T16:45","t":"Ligue 1","g":"Doble oportunidad","k":"X2","ap":"Paris SG o empate","q":0.695,"c":0,"du":["No tengo las bajas de Lens ni de Paris SG."],"d":"2026-12-31","ev":"si","cb":1},
